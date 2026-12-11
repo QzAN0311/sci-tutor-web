@@ -9,15 +9,17 @@
   - **เคมี (170 โจทย์ + สรุปเนื้อหา 2 บท + บทตัวอย่าง ม.5):** โมลและสูตรเคมี (บทที่ 4), สารละลาย (บทที่ 5), กรด-เบสและการไทเทรต (MDX)
 - **ระบบฝึกทำโจทย์ (`PracticeWorkspace`):** สลับชุดโจทย์ ค้นหา กรองหัวข้อ ตรวจคำตอบตัวเลขทันที พร้อมเฉลยวิธีทำทีละขั้นตอน
 - **ห้องทดลองเสมือน (`SimulationRegistry`):** `ProjectileLab`, `DilutionLab` ($C_1V_1 = C_2V_2$) และ `TitrationCurveLab`
-- **ชีทสรุป PDF (`PdfSheetViewer`):** พิมพ์/บันทึกเป็น PDF จากหน้าสรุปบทเรียนได้ทันที
+- **ชีทสรุป PDF (`PdfSheetViewer`):** ให้บริการไฟล์ PDF สำเร็จรูปขนาด A4 ที่จัดหน้าแบบไม่ตัดครึ่งหัวข้อ/บล็อกไว้ใน `public/sheets/` (เปิดอ่านในหน้าเว็บ เปิดแท็บใหม่ หรือดาวน์โหลดได้ทันที)
 
 ## โครงสร้างโปรเจกต์
 
 ```plaintext
 sci-tutor-web/
 ├── content/                         # บทเรียน MDX (รองรับ KaTeX และ \ce{...})
+├── public/sheets/                   # ไฟล์ชีทสรุป PDF สำเร็จรูป (ฟิสิกส์ 4 บท + เคมี 3 บท)
 ├── scripts/
-│   └── extract-legacy-content.mjs   # สคริปต์สกัดเนื้อหาและโจทย์ 410 ข้อเป็น JSON
+│   ├── extract-legacy-content.mjs   # สคริปต์สกัดเนื้อหาและโจทย์ 410 ข้อเป็น JSON
+│   └── generate-lesson-pdfs.mjs     # สคริปต์สร้างไฟล์ PDF สำเร็จรูปลง public/sheets/
 ├── src/
 │   ├── proxy.ts                     # Next.js 16 Proxy (redirect /login -> /courses)
 │   ├── data/extracted/*.json        # เนื้อหาและโจทย์ที่สกัดแล้ว 6 บท (410 ข้อ)
@@ -36,7 +38,7 @@ npm run dev
 
 เปิดเบราว์เซอร์ไปที่ [http://localhost:3000](http://localhost:3000)
 
-*(หากต้องการสกัดข้อมูลจากคลังต้นฉบับใหม่อีกครั้ง ให้รัน `npm run extract`)*
+*(หากต้องการสกัดข้อมูลใหม่อีกครั้ง ให้รัน `npm run extract` และหากต้องการสร้างไฟล์ PDF สำเร็จรูปใหม่ขณะที่เซิร์ฟเวอร์รันอยู่บนพอร์ต 3000 ให้รัน `npm run generate-pdfs`)*
 
 ## การนำขึ้น GitHub และ Deploy ออนไลน์ (Vercel)
 

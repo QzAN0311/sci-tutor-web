@@ -231,7 +231,48 @@ body {
   height: auto;
 }
 
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 15mm 14mm;
+}
+
+.sci-section-card,
+.sci-lesson-header,
+.sci-callout-block,
+.sci-mdx-block > blockquote,
+.sci-notes-prose .formula-box,
+.sci-notes-prose .formula-grid,
+.sci-notes-prose .note-tip,
+.sci-notes-prose .info-callout,
+.sci-notes-prose .condition-grid,
+.sci-notes-prose .cond-box,
+.sci-notes-prose .atomic-mass-card,
+.sci-notes-prose .table-wrap,
+.sci-notes-prose table,
+.sci-notes-prose tr,
+.sci-notes-prose .svg-wrap,
+.sci-notes-prose .hub-diagram-wrap,
+.katex-display {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sci-section-header,
+.sci-mdx-block h2,
+.sci-mdx-block h3,
+h1,
+h2,
+h3 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
 @media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   header,
   footer,
   .no-print {
@@ -240,5 +281,21 @@ body {
 
   body {
     background: #ffffff !important;
+  }
+
+  .sci-lesson-header,
+  .sci-section-card,
+  .sci-mdx-block {
+    box-shadow: none !important;
+    padding: 1rem 1.25rem !important;
+    margin-bottom: 0.9rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-notes-prose .formula-box,
+  .sci-notes-prose .table-wrap,
+  .sci-notes-prose .hub-diagram-wrap,
+  .katex-display {
+    overflow: visible !important;
   }
 }

@@ -26,7 +26,7 @@ interface LessonViewProps {
   mdxContent?: ReactNode;
   mdxDuration?: string;
   extractedBundle?: ExtractedLessonBundle | null;
-  signedPdfUrl?: string | null;
+  pdfUrl?: string | null;
   backHref: string;
   backLabel: string;
   rootCrumbHref: string;
@@ -43,7 +43,7 @@ export function LessonView({
   mdxContent,
   mdxDuration,
   extractedBundle,
-  signedPdfUrl,
+  pdfUrl,
   backHref,
   backLabel,
   rootCrumbHref,
@@ -89,7 +89,7 @@ export function LessonView({
       </nav>
 
       {/* Lesson Header */}
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <header className="sci-lesson-header rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -199,7 +199,7 @@ export function LessonView({
           )}
 
           {mdxContent && (
-            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <article className="sci-mdx-block rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
               {mdxContent}
             </article>
           )}
@@ -219,10 +219,13 @@ export function LessonView({
         <SimulationRegistry simulationKey={lessonMeta.simulationKey} />
       )}
 
-      {/* PDF / Print Bar */}
+      {/* Pre-prepared PDF Sheet Bar */}
       <PdfSheetViewer
         lessonTitle={lessonMeta.title}
-        signedPdfUrl={signedPdfUrl}
+        pdfUrl={
+          pdfUrl ??
+          (lessonMeta.sheetPdfPath ? `/sheets/${lessonMeta.sheetPdfPath}` : null)
+        }
       />
 
       {/* Back Link */}

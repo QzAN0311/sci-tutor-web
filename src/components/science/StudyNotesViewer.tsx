@@ -61,9 +61,9 @@ export function StudyNotesViewer({ sections }: StudyNotesViewerProps) {
           <section
             key={section.id}
             id={`note-${section.id}`}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+            className="sci-section-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
           >
-            <div className="mb-4 border-b border-slate-100 pb-3">
+            <div className="sci-section-header mb-4 border-b border-slate-100 pb-3">
               <span className="inline-block rounded-md bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
                 หัวข้อ {section.code}
               </span>

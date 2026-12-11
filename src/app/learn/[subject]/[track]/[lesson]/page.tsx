@@ -79,6 +79,7 @@ export default async function LearnLessonPage({ params }: LearnLessonPageProps) 
         mdxContent={mdxResult?.content}
         mdxDuration={mdxResult?.frontmatter.duration}
         extractedBundle={extractedBundle}
+        pdfUrl={lessonMeta.sheetPdfPath ? `/sheets/${lessonMeta.sheetPdfPath}` : null}
         backHref="/courses"
         backLabel="กลับไปหน้าสารบัญบทเรียน"
         rootCrumbHref="/courses"
