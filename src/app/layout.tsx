@@ -49,19 +49,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav className="flex items-center gap-1 text-sm font-medium text-slate-600 sm:gap-2">
               <Link
                 href="/"
-                className="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 sm:px-3"
+                className="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-indigo-600 sm:px-3"
               >
                 หน้าแรก
               </Link>
               <Link
                 href="/courses"
-                className="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 sm:px-3"
+                className="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-indigo-600 sm:px-3"
               >
                 สารบัญบทเรียน
               </Link>
               <Link
                 href="/dashboard"
-                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow-xs transition hover:bg-indigo-700"
+                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow-xs transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-700"
               >
                 ศูนย์รวมบทเรียน
               </Link>
@@ -73,8 +73,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 sm:text-sm">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            SciTutor MVP (Phase 1) — สื่อการสอนฟิสิกส์และเคมี ม.4–ม.6
-            ด้วย Next.js, Tailwind CSS, MDX และ KaTeX/mhchem
+            SciTutor — สื่อการสอนฟิสิกส์และเคมี ม.4–ม.6 ด้วย Next.js, Tailwind
+            CSS, MDX และ KaTeX/mhchem
           </div>
         </footer>
       </body>

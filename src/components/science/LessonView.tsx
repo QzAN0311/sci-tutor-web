@@ -137,12 +137,18 @@ export function LessonView({
       </header>
 
       {/* Workspace Tabs */}
-      <div className="no-print flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+      <div
+        role="tablist"
+        aria-label="มุมมองบทเรียน"
+        className="no-print flex items-center gap-2 overflow-x-auto whitespace-nowrap rounded-2xl border border-slate-200 bg-white p-2 shadow-xs"
+      >
         {hasNotes && (
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "notes"}
             onClick={() => setActiveTab("notes")}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${
               activeTab === "notes"
                 ? "bg-indigo-600 text-white shadow-xs"
                 : "text-slate-700 hover:bg-slate-100"
@@ -156,8 +162,10 @@ export function LessonView({
         {hasPractice && (
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "practice"}
             onClick={() => setActiveTab("practice")}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${
               activeTab === "practice"
                 ? "bg-indigo-600 text-white shadow-xs"
                 : "text-slate-700 hover:bg-slate-100"
@@ -171,8 +179,10 @@ export function LessonView({
         {hasLab && (
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "lab"}
             onClick={() => setActiveTab("lab")}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${
               activeTab === "lab"
                 ? "bg-indigo-600 text-white shadow-xs"
                 : "text-slate-700 hover:bg-slate-100"

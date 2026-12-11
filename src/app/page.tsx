@@ -196,16 +196,17 @@ export default function HomePage() {
               สื่อจำลองเชิงโต้ตอบ
             </h3>
             <p className="mt-1.5 text-sm text-slate-600">
-              เตรียมจุดเชื่อมต่อ Interactive Labs (เตรียมเชื่อมในเฟสที่ 3)
+              ปรับค่าตัวแปรแบบเรียลไทม์ผ่าน ProjectileLab, DilutionLab และ
+              TitrationCurveLab
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-5">
             <FileText className="h-6 w-6 text-amber-600" />
             <h3 className="mt-3 font-semibold text-slate-900">
-              ชีทสรุปและคลังข้อสอบ
+              ชีทสรุปและคลังข้อสอบ PDF
             </h3>
             <p className="mt-1.5 text-sm text-slate-600">
-              รองรับไฟล์ PDF และแบบฝึกหัดรายบุคคลบน Supabase ในเฟสที่ 2–3
+              เปิดอ่านและดาวน์โหลดชีทสรุปพร้อมชุดแบบฝึกหัดขนาด A4 ทั้ง 23 ไฟล์ได้ทันที
             </p>
           </div>
         </div>
