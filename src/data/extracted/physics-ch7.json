@@ -1,0 +1,1024 @@
+{
+  "subjectId": "physics",
+  "trackSlug": "mechanics",
+  "lessonSlug": "projectile-motion",
+  "chapterCode": "บทที่ 7",
+  "title": "การเคลื่อนที่แนวโค้ง (โพรเจกไทล์และวงกลม)",
+  "subtitle": "การเคลื่อนที่แบบโพรเจกไทล์ การเคลื่อนที่แบบวงกลม แรงสู่ศูนย์กลาง ทางโค้งลาดเอียง และวงกลมแนวดิ่ง",
+  "gradeLevel": "ม.4",
+  "noteFormat": "html",
+  "sections": [
+    {
+      "id": "7.1",
+      "code": "7.1",
+      "shortTitle": "7.1 การเคลื่อนที่แบบโพรเจกไทล์",
+      "title": "7.1 การเคลื่อนที่แบบโพรเจกไทล์ (Projectile Motion)",
+      "subtitle": "หัวข้อที่ 7.1",
+      "notesHtml": "<p>\r\n            ตามหลักสูตร สสวท. <strong>การเคลื่อนที่แบบโพรเจกไทล์</strong> คือ การเคลื่อนที่ของวัตถุเป็นแนวโค้งพาราโบลาภายใต้แรงโน้มถ่วงของโลกเพียงอย่างเดียว\r\n            (ไม่คิดแรงต้านอากาศ) หัวใจสำคัญคือ <strong>การเคลื่อนที่ในแนวระดับ (แกน X) และแนวดิ่ง (แกน Y) เป็นอิสระต่อกัน</strong> แต่ใช้ <strong>เวลา (t) เดียวกัน</strong>\r\n          </p>\r\n\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>แนวระดับ (แกน X): ความเร็วคงที่ (<span class=\"math\">a<sub>x</sub> = 0</span>)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>v</i><sub>x</sub> = <i>u</i><sub>x</sub> = <i>u</i> cos &theta;\r\n                &nbsp;|&nbsp;\r\n                <i>s</i><sub>x</sub> = <i>u</i><sub>x</sub> <i>t</i>\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>แนวดิ่ง (แกน Y): ความเร่งคงที่ (<span class=\"math\">a<sub>y</sub> = &minus;g</span>)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>u</i><sub>y</sub> = <i>u</i> sin &theta;\r\n                &nbsp;|&nbsp;\r\n                <i>s</i><sub>y</sub> = <i>u</i><sub>y</sub><i>t</i> &minus; <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span><i>gt</i><sup>2</sup>\r\n              </div>\r\n            </div>\r\n          </div>\r\n\r\n          <p><strong>สูตรลัดเฉพาะกรณีจุดเริ่มต้นและจุดตกอยู่บนระดับเดียวกัน</strong></p>\r\n          <div class=\"formula-box math\">\r\n            <i>T</i> = <span class=\"frac\"><span class=\"num\">2<i>u</i> sin &theta;</span><span class=\"den\"><i>g</i></span></span>\r\n            &nbsp;&nbsp;,&nbsp;&nbsp;\r\n            <i>H</i><sub>max</sub> = <span class=\"frac\"><span class=\"num\"><i>u</i><sup>2</sup> sin<sup>2</sup> &theta;</span><span class=\"den\">2<i>g</i></span></span>\r\n            &nbsp;&nbsp;,&nbsp;&nbsp;\r\n            <i>R</i> = <span class=\"frac\"><span class=\"num\"><i>u</i><sup>2</sup> sin(2&theta;)</span><span class=\"den\"><i>g</i></span></span>\r\n          </div>\r\n\r\n          <div class=\"condition-grid\">\r\n            <div class=\"cond-box cond-info\">\r\n              <strong>ณ จุดสูงสุด</strong>\r\n              ความเร็วแนวดิ่งเป็นศูนย์ (<span class=\"math\">v<sub>y</sub> = 0</span>) แต่ความเร็วยังไม่เป็นศูนย์ โดย <span class=\"math\">v<sub>min</sub> = u<sub>x</sub> = u cos &theta;</span>\r\n            </div>\r\n            <div class=\"cond-box cond-pos\">\r\n              <strong>มุมยิง 45&deg; และมุมคู่เติมเต็ม</strong>\r\n              ยิงมุม <strong>45&deg;</strong> ได้ระยะไกลสุด (<span class=\"math\">R<sub>max</sub> = u<sup>2</sup>/g</span>) และมุมรวมกันได้ 90&deg; (เช่น 30&deg; กับ 60&deg;) ตกไกลเท่ากัน\r\n            </div>\r\n            <div class=\"cond-box cond-zero\">\r\n              <strong>ยิงแนวระดับจากที่สูง (<span class=\"math\">&theta; = 0&deg;</span>)</strong>\r\n              <span class=\"math\">u<sub>y</sub> = 0</span> เวลาตกขึ้นกับความสูงเท่านั้น (<span class=\"math\">h = &frac12;gt<sup>2</sup></span>)\r\n            </div>\r\n          </div>\r\n\r\n          <!-- ภาพที่ 1 แบบเคลื่อนไหวและโต้ตอบได้ (โพรเจกไทล์) -->"
+    },
+    {
+      "id": "7.2",
+      "code": "7.2",
+      "shortTitle": "7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ",
+      "title": "7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ (Uniform Circular Motion)",
+      "subtitle": "หัวข้อที่ 7.2",
+      "notesHtml": "<p>\r\n            เป็นการเคลื่อนที่ของวัตถุเป็นรูปวงกลมด้วย <strong>อัตราเร็วคงตัว</strong> แต่ <strong>ทิศทางของความเร็วเปลี่ยนตลอดเวลา</strong>\r\n            จึงเกิดความเร่งและแรงลัพธ์ที่พุ่งเข้าสู่ศูนย์กลางวงกลมตลอดเวลา (ตั้งฉากกับทิศการเคลื่อนที่เสมอ)\r\n          </p>\r\n\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>อัตราเร็วเชิงเส้น (<span class=\"math\">v</span>) และเชิงมุม (<span class=\"math\">&omega;</span>)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                &omega; = <span class=\"frac\"><span class=\"num\">2&pi;</span><span class=\"den\"><i>T</i></span></span> = 2&pi;<i>f</i>\r\n                &nbsp;|&nbsp;\r\n                <i>v</i> = &omega;<i>r</i> = <span class=\"frac\"><span class=\"num\">2&pi;<i>r</i></span><span class=\"den\"><i>T</i></span></span>\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>ความเร่งและแรงสู่ศูนย์กลาง</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>a</i><sub>c</sub> = <span class=\"frac\"><span class=\"num\"><i>v</i><sup>2</sup></span><span class=\"den\"><i>r</i></span></span> = &omega;<sup>2</sup><i>r</i>\r\n                &nbsp;|&nbsp;\r\n                <i>F</i><sub>c</sub> = <span class=\"frac\"><span class=\"num\"><i>mv</i><sup>2</sup></span><span class=\"den\"><i>r</i></span></span> = <i>m</i>&omega;<sup>2</sup><i>r</i>\r\n              </div>\r\n            </div>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong>T</strong> = คาบ (เวลาที่ใช้เคลื่อนที่ครบ 1 รอบ, วินาที) และ <strong>f</strong> = ความถี่ (จำนวนรอบใน 1 วินาที, Hz) โดย <span class=\"math\">T = 1/f</span></li>\r\n            <li><strong>งานเนื่องจากแรงสู่ศูนย์กลางเป็นศูนย์ (<span class=\"math\">W = 0</span>):</strong> เพราะทิศของ <span class=\"math vec\">F</span><sub>c</sub> ตั้งฉากกับความเร็ว <span class=\"math vec\">v</span> ตลอดเวลา แรงนี้จึงเปลี่ยนเฉพาะทิศทางไม่ทำให้อัตราเร็วเปลี่ยน</li>\r\n          </ul>\r\n\r\n          <!-- ภาพที่ 2 แบบเคลื่อนไหวได้ (วงกลมสม่ำเสมอ) -->"
+    },
+    {
+      "id": "7.3",
+      "code": "7.3",
+      "shortTitle": "7.3 การประยุกต์วงกลมในแนวระดับ",
+      "title": "7.3 การประยุกต์วงกลมในแนวระดับ (ถนนโค้งและลูกตุ้มกรวย)",
+      "subtitle": "หัวข้อที่ 7.3",
+      "notesHtml": "<p>\r\n            ในการเลี้ยวโค้งของรถหรือการแกว่งวัตถุเป็นกรวย แรงลัพธ์ในแนวระดับต้องทำหน้าที่เป็น<strong>แรงสู่ศูนย์กลาง</strong> ส่วนแรงในแนวดิ่งสมดุลกัน (<span class=\"math\">&Sigma;F<sub>y</sub> = 0</span>):\r\n          </p>\r\n\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>1) ถนนโค้งราบ (แรงเสียดทานสถิต = <span class=\"math\">F<sub>c</sub></span>)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>v</i><sub>max</sub> = &radic;(&mu;<sub>s</sub><i>gr</i>)\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>2) ถนนโค้งยกเอียง &amp; ลูกตุ้มกรวย (มุม <span class=\"math\">&theta;</span>)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                tan(&theta;) = <span class=\"frac\"><span class=\"num\"><i>v</i><sup>2</sup></span><span class=\"den\"><i>rg</i></span></span>\r\n              </div>\r\n            </div>\r\n          </div>\r\n\r\n          <!-- ภาพที่ 3 แบบโต้ตอบได้ (ความปลอดภัยการเข้าโค้งถนนราบ) -->"
+    },
+    {
+      "id": "7.4",
+      "code": "7.4",
+      "shortTitle": "7.4 วงกลมในแนวดิ่งและการโคจรของดาวเทียม",
+      "title": "7.4 วงกลมในแนวดิ่งและการโคจรของดาวเทียม",
+      "subtitle": "หัวข้อที่ 7.4",
+      "notesHtml": "<h3>ก) การเคลื่อนที่วงกลมในแนวดิ่ง (Vertical Circular Motion)</h3>\r\n          <p>\r\n            เมื่อวัตถุเคลื่อนที่เป็นวงกลมในแนวดิ่ง อัตราเร็วของวัตถุจะ<strong>ไม่คงที่</strong> (เร็วสุดที่จุดต่ำสุด และช้าสุดที่จุดสูงสุด)\r\n            โดยสามารถใช้ <strong>กฎการอนุรักษ์พลังงานกล</strong> ร่วมกับ <strong>สมการแรงสู่ศูนย์กลาง</strong>:\r\n          </p>\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>ณ จุดต่ำสุด (แรงตึงมากที่สุด)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>T</i><sub>ล่าง</sub> &minus; <i>mg</i> = <span class=\"frac\"><span class=\"num\"><i>mv</i><sup>2</sup></span><span class=\"den\"><i>r</i></span></span>\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>ณ จุดสูงสุด (อัตราเร็วต่ำสุดครบรอบ)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>T</i><sub>บน</sub> + <i>mg</i> = <span class=\"frac\"><span class=\"num\"><i>mv</i><sup>2</sup></span><span class=\"den\"><i>r</i></span></span>\r\n                &nbsp;&rArr;&nbsp;\r\n                <i>v</i><sub>min</sub> = &radic;(<i>gr</i>)\r\n              </div>\r\n            </div>\r\n          </div>\r\n\r\n          <div class=\"info-callout\">\r\n            <strong>เชื่อมโยงกับบทที่ 5:</strong> การหาความสัมพันธ์ระหว่างอัตราเร็วที่จุดต่ำสุดกับจุดสูงสุดของวงกลมแนวดิ่ง (เช่น รถไฟเหาะ)\r\n            คำนวณได้โดยตรงจาก <strong>กฎการอนุรักษ์พลังงานกล</strong> (<span class=\"math\">&frac12;mv<sub>ล่าง</sub><sup>2</sup> = &frac12;mv<sub>บน</sub><sup>2</sup> + mg(2r)</span>)\r\n            \r\n          </div>\r\n\r\n          <h3>ข) การโคจรของดาวเทียมรอบโลก</h3>\r\n          <p>\r\n            แรงดึงดูดระหว่างมวลตามกฎของนิวตัน (<span class=\"math\">F<sub>G</sub> = GMm / r<sup>2</sup></span>) ทำหน้าที่เป็นแรงสู่ศูนย์กลางให้ดาวเทียมโคจรรอบโลก:\r\n          </p>\r\n          <div class=\"formula-box math\">\r\n            <i>v</i> = &radic;<span style=\"text-decoration:overline;\">(<i>GM</i> / <i>r</i>)</span>\r\n            &nbsp;&nbsp;,&nbsp;&nbsp;\r\n            <i>T</i><sup>2</sup> = <span class=\"frac\"><span class=\"num\">4&pi;<sup>2</sup></span><span class=\"den\"><i>GM</i></span></span> <i>r</i><sup>3</sup>\r\n            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;\r\n            <i>T</i><sup>2</sup> &prop; <i>r</i><sup>3</sup>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong>ดาวเทียมค้างฟ้า (Geostationary Satellite):</strong> โคจรในระนาบเส้นศูนย์สูตรด้วยคาบเท่ากับการหมุนรอบตัวเองของโลก (<strong>T = 24 ชั่วโมง</strong>) จึงดูเหมือนลอยนิ่งเหนือตำแหน่งเดิมบนโลกตลอดเวลา</li>\r\n          </ul>"
+    }
+  ],
+  "problemSets": [
+    {
+      "id": "set1",
+      "label": "ชุดที่ 1 (พื้นฐาน สสวท.)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch7",
+          "heading": "บทที่ 7 การเคลื่อนที่แนวโค้ง (โพรเจกไทล์และวงกลม) — ชุดที่ 1 (พื้นฐาน สสวท.)",
+          "problems": [
+            {
+              "id": "ch7-set1-1",
+              "num": "1",
+              "badge": "โพรเจกไทล์แนวระดับ (หาเวลาตก)",
+              "topicLabel": "โพรเจกไทล์แนวระดับ (หาเวลาตก)",
+              "promptHtml": "ยิงลูกบอลออกไปในแนวระดับด้วยความเร็ว 15 เมตร/วินาที จากยอดหน้าผาสูง 20 เมตร ลูกบอลจะใช้เวลากี่วินาทีจึงจะตกถึงพื้นด้านล่าง (กำหนด g = 10 m/s²)",
+              "expectedAnswer": 2,
+              "unit": "s",
+              "givenHtml": "u<sub>x</sub> = 15 m/s, u<sub>y</sub> = 0 (ยิงแนวระดับ), h = 20 m, g = 10 m/s²",
+              "formulaHtml": "s<sub>y</sub> = u<sub>y</sub>t + &frac12;gt<sup>2</sup> &rArr; h = &frac12;gt<sup>2</sup>",
+              "stepsHtml": [
+                "แยกพิจารณาการเคลื่อนที่ในแนวดิ่ง ซึ่งความเร็วต้นในแนวดิ่งเป็นศูนย์ (u<sub>y</sub> = 0)",
+                "แทนค่าลงในสมการแนวดิ่ง: 20 = &frac12; &times; 10 &times; t<sup>2</sup>",
+                "20 = 5t<sup>2</sup> &rArr; t<sup>2</sup> = 4 &rArr; t = 2 s"
+              ],
+              "finalAnswer": "2 วินาที (s)"
+            },
+            {
+              "id": "ch7-set1-2",
+              "num": "2",
+              "badge": "โพรเจกไทล์แนวระดับ (หาระยะตก)",
+              "topicLabel": "โพรเจกไทล์แนวระดับ (หาระยะตก)",
+              "promptHtml": "จากข้อที่ 1 เมื่อยิงลูกบอลในแนวระดับด้วยความเร็ว 15 เมตร/วินาที จากหน้าผาสูง 20 เมตร ลูกบอลจะตกห่างจากฐานหน้าผาในแนวราบกี่เมตร",
+              "expectedAnswer": 30,
+              "unit": "m",
+              "givenHtml": "u<sub>x</sub> = 15 m/s (คงที่ตลอดการเคลื่อนที่), เวลาตกจากข้อ 1 คือ t = 2 s",
+              "formulaHtml": "s<sub>x</sub> = u<sub>x</sub> &middot; t",
+              "stepsHtml": [
+                "ในแนวระดับไม่มีแรงกระทำ (ไม่คิดแรงต้านอากาศ) ความเร็วแนวระดับจึงคงที่เท่ากับ 15 m/s",
+                "คำนวณระยะตกแนวราบ: s<sub>x</sub> = 15 &times; 2 = 30 m"
+              ],
+              "finalAnswer": "30 เมตร (m)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:360px;\">\n        <svg viewBox=\"0 0 320 175\" width=\"100%\" height=\"155\" aria-label=\"แผนภาพโพรเจกไทล์จากหน้าผา ข้อ 2\">\n          <rect x=\"20\" y=\"45\" width=\"60\" height=\"105\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\" />\n          <line x1=\"20\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#0f172a\" stroke-width=\"3\" />\n          <path d=\"M 80 45 Q 190 45 255 150\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\" />\n          <circle cx=\"80\" cy=\"45\" r=\"5\" fill=\"#dc2626\" />\n          <circle cx=\"255\" cy=\"150\" r=\"5\" fill=\"#16a34a\" />\n          <text x=\"50\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">h=20 m</text>\n          <text x=\"140\" y=\"36\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">uₓ = 15 m/s</text>\n          <text x=\"168\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\">sₓ = 30 m (t = 2 s)</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch7-set1-3",
+              "num": "3",
+              "badge": "ความเร็วขณะกระทบพื้น",
+              "topicLabel": "ความเร็วขณะกระทบพื้น",
+              "promptHtml": "จากสถานการณ์เดียวกัน (ยิงแนวระดับ u<sub>x</sub> = 15 เมตร/วินาที จากหน้าผาสูง 20 เมตร ใช้เวลาตก 2 วินาที) ขณะลูกบอลกระทบพื้นจะมีอัตราเร็วลัพธ์เท่าใด",
+              "expectedAnswer": 25,
+              "unit": "m/s",
+              "givenHtml": "v<sub>x</sub> = u<sub>x</sub> = 15 m/s, u<sub>y</sub> = 0, t = 2 s, g = 10 m/s²",
+              "formulaHtml": "v<sub>y</sub> = u<sub>y</sub> + gt และ v = &radic;(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)",
+              "stepsHtml": [
+                "หาความเร็วในแนวดิ่งขณะกระทบพื้น: v<sub>y</sub> = 0 + (10 &times; 2) = 20 m/s",
+                "ความเร็วในแนวระดับคงเดิม: v<sub>x</sub> = 15 m/s",
+                "รวมความเร็วลัพธ์ (ตั้งฉากกัน): v = &radic;(15<sup>2</sup> + 20<sup>2</sup>) = &radic;(225 + 400) = &radic;625 = 25 m/s"
+              ],
+              "finalAnswer": "25 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-4",
+              "num": "4",
+              "badge": "ความเร็วที่จุดสูงสุด",
+              "topicLabel": "ความเร็วที่จุดสูงสุด",
+              "promptHtml": "ขว้างก้อนหินขึ้นจากพื้นด้วยความเร็วต้น 20 เมตร/วินาที ทำมุม 60 องศากับแนวระดับ ณ จุดสูงสุดของการเคลื่อนที่ ก้อนหินจะมีความเร็วเท่าใด (cos 60° = 0.5)",
+              "expectedAnswer": 10,
+              "unit": "m/s",
+              "givenHtml": "u = 20 m/s, &theta; = 60°, ที่จุดสูงสุด v<sub>y</sub> = 0",
+              "formulaHtml": "ณ จุดสูงสุด v = u<sub>x</sub> = u cos(&theta;)",
+              "stepsHtml": [
+                "ที่จุดสูงสุด ความเร็วในแนวดิ่งเป็นศูนย์ (v<sub>y</sub> = 0) เหลือเพียงความเร็วในแนวระดับเท่านั้น",
+                "คำนวณความเร็วแนวระดับ: v = u cos 60° = 20 &times; 0.5 = 10 m/s"
+              ],
+              "finalAnswer": "10 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-5",
+              "num": "5",
+              "badge": "เวลาทั้งหมดในการเคลื่อนที่",
+              "topicLabel": "เวลาทั้งหมดในการเคลื่อนที่",
+              "promptHtml": "เตะลูกฟุตบอลจากพื้นด้วยความเร็วต้น 30 เมตร/วินาที ทำมุม 30 องศากับแนวระดับ ลูกฟุตบอลจะลอยอยู่ในอากาศนานกี่วินาทีก่อนตกถึงพื้นระดับเดียวกัน (sin 30° = 0.5)",
+              "expectedAnswer": 3,
+              "unit": "s",
+              "givenHtml": "u = 30 m/s, &theta; = 30°, g = 10 m/s²",
+              "formulaHtml": "T = 2u sin(&theta;) / g",
+              "stepsHtml": [
+                "หาองค์ประกอบความเร็วต้นแนวดิ่ง: u<sub>y</sub> = u sin 30° = 30 &times; 0.5 = 15 m/s",
+                "เวลาขึ้นถึงจุดสูงสุด t<sub>ขึ้น</sub> = u<sub>y</sub> / g = 15 / 10 = 1.5 s",
+                "เวลาทั้งหมดบนอากาศ (ขึ้น + ลง): T = 2 &times; 1.5 = 3 s"
+              ],
+              "finalAnswer": "3 วินาที (s)"
+            },
+            {
+              "id": "ch7-set1-6",
+              "num": "6",
+              "badge": "ความสูงสูงสุดของโพรเจกไทล์",
+              "topicLabel": "ความสูงสูงสุดของโพรเจกไทล์",
+              "promptHtml": "ยิงปืนใหญ่ขึ้นจากพื้นราบด้วยความเร็วต้น 50 เมตร/วินาที ทำมุม 53 องศากับแนวระดับ กระสุนจะขึ้นไปได้สูงสุดกี่เมตร (sin 53° = 0.8, g = 10 m/s²)",
+              "expectedAnswer": 80,
+              "unit": "m",
+              "givenHtml": "u = 50 m/s, &theta; = 53°, sin 53° = 0.8, g = 10 m/s²",
+              "formulaHtml": "H<sub>max</sub> = (u sin &theta;)<sup>2</sup> / (2g)",
+              "stepsHtml": [
+                "หาความเร็วต้นแนวดิ่ง: u<sub>y</sub> = 50 &times; 0.8 = 40 m/s",
+                "แทนค่าในสมการความสูงสูงสุด: H<sub>max</sub> = 40<sup>2</sup> / (2 &times; 10) = 1,600 / 20 = 80 m"
+              ],
+              "finalAnswer": "80 เมตร (m)"
+            },
+            {
+              "id": "ch7-set1-7",
+              "num": "7",
+              "badge": "พิสัยไกลสุด (มุม 45°)",
+              "topicLabel": "พิสัยไกลสุด (มุม 45°)",
+              "promptHtml": "นักกีฬาทุ่มน้ำหนักจากระดับพื้นด้วยความเร็วต้น 20 เมตร/วินาที โดยทำมุม 45 องศากับแนวระดับ เพื่อให้ได้ระยะทางไกลที่สุด วัตถุจะตกไกลกี่เมตร",
+              "expectedAnswer": 40,
+              "unit": "m",
+              "givenHtml": "u = 20 m/s, &theta; = 45°, sin 90° = 1, g = 10 m/s²",
+              "formulaHtml": "R = u<sup>2</sup> sin(2&theta;) / g",
+              "stepsHtml": [
+                "มุม 45° ให้ค่า sin(2&theta;) = sin 90° = 1 ซึ่งเป็นพิสัยแนวราบไกลที่สุด",
+                "แทนค่า: R = (20)<sup>2</sup> &times; 1 / 10 = 400 / 10 = 40 m"
+              ],
+              "finalAnswer": "40 เมตร (m)"
+            },
+            {
+              "id": "ch7-set1-8",
+              "num": "8",
+              "badge": "ระยะตกแนวราบ (มุม 37°)",
+              "topicLabel": "ระยะตกแนวราบ (มุม 37°)",
+              "promptHtml": "ยิงลูกธนูจากพื้นด้วยความเร็วต้น 25 เมตร/วินาที ทำมุม 37 องศากับแนวระดับ ลูกธนูจะตกห่างจากจุดยิงบนพื้นระดับเดียวกันกี่เมตร (sin 37° = 0.6, cos 37° = 0.8)",
+              "expectedAnswer": 60,
+              "unit": "m",
+              "givenHtml": "u = 25 m/s, &theta; = 37°, sin 37° = 0.6, cos 37° = 0.8",
+              "formulaHtml": "T = 2u<sub>y</sub> / g และ R = u<sub>x</sub> &middot; T",
+              "stepsHtml": [
+                "แตกความเร็วต้น: u<sub>x</sub> = 25 &times; 0.8 = 20 m/s และ u<sub>y</sub> = 25 &times; 0.6 = 15 m/s",
+                "หาเวลาทั้งหมด: T = 2(15) / 10 = 3 s",
+                "หาระยะตกแนวราบ: R = u<sub>x</sub> &middot; T = 20 &times; 3 = 60 m"
+              ],
+              "finalAnswer": "60 เมตร (m)"
+            },
+            {
+              "id": "ch7-set1-9",
+              "num": "9",
+              "badge": "ความถี่ของการหมุน",
+              "topicLabel": "ความถี่ของการหมุน",
+              "promptHtml": "ใบพัดของมอเตอร์หมุนสม่ำเสมอได้ 300 รอบ ในเวลา 10 วินาที ใบพัดนี้มีความถี่ของการหมุนกี่เฮิรตซ์ (Hz)",
+              "expectedAnswer": 30,
+              "unit": "Hz",
+              "givenHtml": "จำนวนรอบ N = 300 รอบ, เวลา t = 10 s",
+              "formulaHtml": "f = จำนวนรอบ / เวลา",
+              "stepsHtml": [
+                "ความถี่คือจำนวนรอบที่หมุนได้ใน 1 วินาที: f = 300 / 10 = 30 รอบ/วินาที (Hz)"
+              ],
+              "finalAnswer": "30 เฮิรตซ์ (Hz)"
+            },
+            {
+              "id": "ch7-set1-10",
+              "num": "10",
+              "badge": "อัตราเร็วเชิงเส้นและเชิงมุม",
+              "topicLabel": "อัตราเร็วเชิงเส้นและเชิงมุม",
+              "promptHtml": "ล้อจักรยานหมุนด้วยอัตราเร็วเชิงมุม 4 เรเดียน/วินาที จุดที่ขอบล้อซึ่งอยู่ห่างจากแกนหมุน 0.25 เมตร จะมีอัตราเร็วเชิงเส้นกี่เมตร/วินาที",
+              "expectedAnswer": 1,
+              "unit": "m/s",
+              "givenHtml": "&omega; = 4 rad/s, r = 0.25 m",
+              "formulaHtml": "v = &omega; &middot; r",
+              "stepsHtml": [
+                "แทนค่าลงในสมการความสัมพันธ์ v = &omega;r: v = 4 &times; 0.25 = 1 m/s"
+              ],
+              "finalAnswer": "1 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-11",
+              "num": "11",
+              "badge": "ความเร่งสู่ศูนย์กลาง",
+              "topicLabel": "ความเร่งสู่ศูนย์กลาง",
+              "promptHtml": "รถยนต์เคลื่อนที่เข้าโค้งวงกลมรัศมี 40 เมตร ด้วยอัตราเร็วคงที่ 20 เมตร/วินาที รถยนต์มีความเร่งสู่ศูนย์กลางเท่าใด",
+              "expectedAnswer": 10,
+              "unit": "m/s²",
+              "givenHtml": "r = 40 m, v = 20 m/s",
+              "formulaHtml": "a<sub>c</sub> = v<sup>2</sup> / r",
+              "stepsHtml": [
+                "แทนค่าลงในสมการความเร่งสู่ศูนย์กลาง: a<sub>c</sub> = (20)<sup>2</sup> / 40 = 400 / 40 = 10 m/s²"
+              ],
+              "finalAnswer": "10 เมตร/วินาที² (m/s²)"
+            },
+            {
+              "id": "ch7-set1-12",
+              "num": "12",
+              "badge": "แรงสู่ศูนย์กลาง (จาก v)",
+              "topicLabel": "แรงสู่ศูนย์กลาง (จาก v)",
+              "promptHtml": "ผูกจุกยางมวล 0.5 กิโลกรัม กับเชือกยาว 2 เมตร แล้วแกว่งให้เคลื่อนที่เป็นวงกลมในแนวระดับด้วยอัตราเร็วคงที่ 6 เมตร/วินาที ต้องใช้แรงสู่ศูนย์กลางกี่นิวตัน",
+              "expectedAnswer": 9,
+              "unit": "N",
+              "givenHtml": "m = 0.5 kg, r = 2 m, v = 6 m/s",
+              "formulaHtml": "F<sub>c</sub> = mv<sup>2</sup> / r",
+              "stepsHtml": [
+                "แทนค่าลงในสมการแรงสู่ศูนย์กลาง: F<sub>c</sub> = (0.5 &times; 6<sup>2</sup>) / 2",
+                "F<sub>c</sub> = (0.5 &times; 36) / 2 = 18 / 2 = 9 N"
+              ],
+              "finalAnswer": "9 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set1-13",
+              "num": "13",
+              "badge": "แรงสู่ศูนย์กลาง (จาก ω)",
+              "topicLabel": "แรงสู่ศูนย์กลาง (จาก ω)",
+              "promptHtml": "วางเหรียญมวล 0.2 กิโลกรัม บนแผ่นเสียงที่กำลังหมุนด้วยอัตราเร็วเชิงมุม 5 เรเดียน/วินาที โดยเหรียญอยู่ห่างจากจุดศูนย์กลาง 0.5 เมตร แรงเสียดทานสถิตที่ทำหน้าที่เป็นแรงสู่ศูนย์กลางมีขนาดกี่นิวตัน",
+              "expectedAnswer": 2.5,
+              "unit": "N",
+              "givenHtml": "m = 0.2 kg, &omega; = 5 rad/s, r = 0.5 m",
+              "formulaHtml": "F<sub>c</sub> = m&omega;<sup>2</sup>r",
+              "stepsHtml": [
+                "คำนวณแรงสู่ศูนย์กลางในรูปอัตราเร็วเชิงมุม: F<sub>c</sub> = 0.2 &times; (5)<sup>2</sup> &times; 0.5",
+                "F<sub>c</sub> = 0.2 &times; 25 &times; 0.5 = 2.5 N"
+              ],
+              "finalAnswer": "2.5 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set1-14",
+              "num": "14",
+              "badge": "อัตราเร็วสูงสุดก่อนเชือกขาด",
+              "topicLabel": "อัตราเร็วสูงสุดก่อนเชือกขาด",
+              "promptHtml": "เชือกเส้นหนึ่งยาว 2 เมตร ทนแรงดึงได้สูงสุด 100 นิวตัน นำมาผูกวัตถุมวล 2 กิโลกรัม แล้วเหวี่ยงเป็นวงกลมในแนวระดับ (ไม่คิดผลของแรงโน้มถ่วง) จะเหวี่ยงได้ด้วยอัตราเร็วมากที่สุดกี่เมตร/วินาทีโดยเชือกไม่ขาด",
+              "expectedAnswer": 10,
+              "unit": "m/s",
+              "givenHtml": "r = 2 m, m = 2 kg, F<sub>c,max</sub> = T<sub>max</sub> = 100 N",
+              "formulaHtml": "T<sub>max</sub> = mv<sub>max</sub><sup>2</sup> / r",
+              "stepsHtml": [
+                "แรงตึงเชือกทำหน้าที่เป็นแรงสู่ศูนย์กลาง: 100 = (2 &times; v<sub>max</sub><sup>2</sup>) / 2",
+                "v<sub>max</sub><sup>2</sup> = 100 &rArr; v<sub>max</sub> = 10 m/s"
+              ],
+              "finalAnswer": "10 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-15",
+              "num": "15",
+              "badge": "ถนนโค้งราบ",
+              "topicLabel": "ถนนโค้งราบ",
+              "promptHtml": "รถยนต์เลี้ยวบนถนนโค้งราบที่มีรัศมีความโค้ง 50 เมตร หากสัมประสิทธิ์ความเสียดทานสถิตระหว่างยางรถกับถนนเท่ากับ 0.8 รถยนต์จะเลี้ยวโค้งได้อย่างปลอดภัยด้วยอัตราเร็วสูงสุดกี่เมตร/วินาที (g = 10 m/s²)",
+              "expectedAnswer": 20,
+              "unit": "m/s",
+              "givenHtml": "r = 50 m, &mu;<sub>s</sub> = 0.8, g = 10 m/s²",
+              "formulaHtml": "v<sub>max</sub> = &radic;(&mu;<sub>s</sub>gr)",
+              "stepsHtml": [
+                "แรงเสียดทานสถิตสูงสุดทำหน้าที่เป็นแรงสู่ศูนย์กลาง: &mu;<sub>s</sub>mg = mv<sub>max</sub><sup>2</sup> / r",
+                "จะได้ v<sub>max</sub> = &radic;(&mu;<sub>s</sub>gr) = &radic;(0.8 &times; 10 &times; 50) = &radic;400 = 20 m/s"
+              ],
+              "finalAnswer": "20 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-16",
+              "num": "16",
+              "badge": "ถนนโค้งยกเอียง",
+              "topicLabel": "ถนนโค้งยกเอียง",
+              "promptHtml": "ออกแบบถนนโค้งรัศมี 40 เมตร โดยยกขอบถนนด้านนอกให้พื้นถนนเอียงทำมุม 45 องศากับแนวระดับ เพื่อไม่ให้รถต้องอาศัยแรงเสียดทานในการเลี้ยว ควรกำหนดอัตราเร็วที่เหมาะสมกี่เมตร/วินาที (tan 45° = 1, g = 10 m/s²)",
+              "expectedAnswer": 20,
+              "unit": "m/s",
+              "givenHtml": "r = 40 m, &theta; = 45°, tan 45° = 1, g = 10 m/s²",
+              "formulaHtml": "tan(&theta;) = v<sup>2</sup> / (rg) &rArr; v = &radic;(rg tan &theta;)",
+              "stepsHtml": [
+                "องค์ประกอบของแรงปฏิกิริยา N sin&theta; ทำหน้าที่เป็นแรงสู่ศูนย์กลาง และ N cos&theta; = mg จึงได้ tan&theta; = v<sup>2</sup> / (rg)",
+                "แทนค่า: v = &radic;(40 &times; 10 &times; tan 45°) = &radic;400 = 20 m/s"
+              ],
+              "finalAnswer": "20 เมตร/วินาที (m/s)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:350px;\">\n        <svg viewBox=\"0 0 300 175\" width=\"100%\" height=\"155\" aria-label=\"ถนนโค้งยกเอียง ข้อ 16\">\n          <line x1=\"30\" y1=\"145\" x2=\"270\" y2=\"145\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\" />\n          <line x1=\"30\" y1=\"145\" x2=\"255\" y2=\"55\" stroke=\"#0f172a\" stroke-width=\"4\" />\n          <rect x=\"132\" y=\"74\" width=\"42\" height=\"24\" rx=\"4\" transform=\"rotate(-21.8, 153, 86)\" fill=\"#93c5fd\" stroke=\"#1e3a8a\" stroke-width=\"2\" />\n          <line x1=\"153\" y1=\"86\" x2=\"128\" y2=\"28\" stroke=\"#16a34a\" stroke-width=\"2.5\" />\n          <text x=\"122\" y=\"24\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\">N</text>\n          <line x1=\"153\" y1=\"86\" x2=\"153\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"2.5\" />\n          <text x=\"162\" y=\"130\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">mg</text>\n          <text x=\"84\" y=\"138\" font-size=\"11\" font-weight=\"700\">θ = 45°</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch7-set1-17",
+              "num": "17",
+              "badge": "ลูกตุ้มกรวย (Conical Pendulum)",
+              "topicLabel": "ลูกตุ้มกรวย (Conical Pendulum)",
+              "promptHtml": "แกว่งลูกตุ้มนาฬิกาให้เคลื่อนที่เป็นวงกลมในแนวระดับ (ลูกตุ้มกรวย) โดยมีรัศมีวงกลม 1.2 เมตร และเส้นเชือกกางทำมุม 37 องศากับแนวดิ่ง จงหาอัตราเร็วของลูกตุ้ม (tan 37° = 3/4, g = 10 m/s²)",
+              "expectedAnswer": 3,
+              "unit": "m/s",
+              "givenHtml": "r = 1.2 m, &theta; = 37°, tan 37° = 0.75, g = 10 m/s²",
+              "formulaHtml": "tan(&theta;) = v<sup>2</sup> / (rg) &rArr; v = &radic;(rg tan &theta;)",
+              "stepsHtml": [
+                "จากสมดุลแนวดิ่ง T cos&theta; = mg และแรงสู่ศูนย์กลางแนวระดับ T sin&theta; = mv<sup>2</sup>/r จะได้ tan&theta; = v<sup>2</sup>/(rg)",
+                "แทนค่า: v = &radic;(1.2 &times; 10 &times; 0.75) = &radic;(12 &times; 0.75) = &radic;9 = 3 m/s"
+              ],
+              "finalAnswer": "3 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-18",
+              "num": "18",
+              "badge": "วงกลมแนวดิ่ง (จุดต่ำสุด)",
+              "topicLabel": "วงกลมแนวดิ่ง (จุดต่ำสุด)",
+              "promptHtml": "ผูกวัตถุมวล 2 กิโลกรัม กับเชือกยาว 1 เมตร แล้วแกว่งเป็นวงกลมในแนวดิ่ง ขณะที่วัตถุผ่านจุดต่ำสุดมีความเร็ว 4 เมตร/วินาที แรงดึงเชือกในขณะนั้นมีค่ากี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 52,
+              "unit": "N",
+              "givenHtml": "m = 2 kg, r = 1 m, v = 4 m/s, g = 10 m/s²",
+              "formulaHtml": "ณ จุดต่ำสุด: T &minus; mg = mv<sup>2</sup> / r &rArr; T = mg + mv<sup>2</sup> / r",
+              "stepsHtml": [
+                "ที่จุดต่ำสุด แรงดึงเชือกชี้ขึ้นเข้าสู่ศูนย์กลาง ส่วนน้ำหนัก mg ชี้ลงออกนอกวงกลม",
+                "ตั้งสมการแรงสู่ศูนย์กลาง: T = (2 &times; 10) + (2 &times; 4<sup>2</sup>) / 1 = 20 + 32 = 52 N"
+              ],
+              "finalAnswer": "52 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set1-19",
+              "num": "19",
+              "badge": "วงกลมแนวดิ่ง (จุดสูงสุด)",
+              "topicLabel": "วงกลมแนวดิ่ง (จุดสูงสุด)",
+              "promptHtml": "รถไฟเหาะแล่นตีลังกาเป็นวงกลมในแนวดิ่งที่มีรัศมี 10 เมตร ณ จุดสูงสุดของราง รถไฟต้องมีอัตราเร็วอย่างน้อยที่สุดกี่เมตร/วินาทีจึงจะไม่หลุดร่วงลงมาจากราง (g = 10 m/s²)",
+              "expectedAnswer": 10,
+              "unit": "m/s",
+              "givenHtml": "r = 10 m, g = 10 m/s², ณ อัตราเร็วต่ำสุดที่จุดสูงสุด แรงปฏิกิริยาจากราง N = 0",
+              "formulaHtml": "ณ จุดสูงสุด: mg + N = mv<sup>2</sup>/r &rArr; v<sub>min</sub> = &radic;(gr)",
+              "stepsHtml": [
+                "ที่อัตราเร็ววิกฤตต่ำสุด รางไม่กดรถ (N = 0) น้ำหนัก mg ทำหน้าที่เป็นแรงสู่ศูนย์กลางทั้งหมด",
+                "mg = mv<sub>min</sub><sup>2</sup> / r &rArr; v<sub>min</sub> = &radic;(gr) = &radic;(10 &times; 10) = 10 m/s"
+              ],
+              "finalAnswer": "10 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set1-20",
+              "num": "20",
+              "badge": "ดาวเทียม (กฎเคปเลอร์ T² ∝ r³)",
+              "topicLabel": "ดาวเทียม (กฎเคปเลอร์ T² ∝ r³)",
+              "promptHtml": "ดาวเทียม A โคจรเป็นวงกลมรอบโลกที่รัศมีวงโคจร r โดยมีคาบการโคจร 2 ชั่วโมง หากดาวเทียม B โคจรรอบโลกที่รัศมีวงโคจร 4r ดาวเทียม B จะมีคาบการโคจรกี่ชั่วโมง",
+              "expectedAnswer": 16,
+              "unit": "ชั่วโมง",
+              "givenHtml": "r<sub>A</sub> = r, T<sub>A</sub> = 2 ชั่วโมง, r<sub>B</sub> = 4r",
+              "formulaHtml": "(T<sub>B</sub> / T<sub>A</sub>)<sup>2</sup> = (r<sub>B</sub> / r<sub>A</sub>)<sup>3</sup>",
+              "stepsHtml": [
+                "จากกฎการโคจรของดาวเทียม T<sup>2</sup> แปรผันตรงกับ r<sup>3</sup>",
+                "แทนค่าอัตราส่วน: (T<sub>B</sub> / 2)<sup>2</sup> = (4r / r)<sup>3</sup> = 4<sup>3</sup> = 64",
+                "ถอดรากที่สอง: T<sub>B</sub> / 2 = &radic;64 = 8 &rArr; T<sub>B</sub> = 2 &times; 8 = 16 ชั่วโมง"
+              ],
+              "finalAnswer": "16 ชั่วโมง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set2",
+      "label": "ชุดที่ 2 (ฝึกทักษะเพิ่มเติม)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch7",
+          "heading": "บทที่ 7 การเคลื่อนที่แนวโค้ง (โพรเจกไทล์และวงกลม) — ชุดที่ 2 (ฝึกทักษะเพิ่มเติม)",
+          "problems": [
+            {
+              "id": "ch7-set2-1",
+              "num": "1",
+              "badge": "โพรเจกไทล์แนวระดับ (หาเวลาตก)",
+              "topicLabel": "โพรเจกไทล์แนวระดับ (หาเวลาตก)",
+              "promptHtml": "ยิงวัตถุในแนวระดับด้วยความเร็ว 40 เมตร/วินาที จากหน้าผาสูง 45 เมตร วัตถุใช้เวลากี่วินาทีจึงตกถึงพื้นล่าง (g = 10 m/s²)",
+              "expectedAnswer": 3,
+              "unit": "s",
+              "givenHtml": "u<sub>x</sub> = 40 m/s, u<sub>y</sub> = 0, h = 45 m, g = 10 m/s²",
+              "formulaHtml": "h = &frac12;gt<sup>2</sup>",
+              "stepsHtml": [
+                "45 = &frac12;(10)t<sup>2</sup> &rArr; 5t<sup>2</sup> = 45 &rArr; t<sup>2</sup> = 9 &rArr; t = 3 s"
+              ],
+              "finalAnswer": "3 วินาที (s)"
+            },
+            {
+              "id": "ch7-set2-2",
+              "num": "2",
+              "badge": "โพรเจกไทล์แนวระดับ (หาระยะตก)",
+              "topicLabel": "โพรเจกไทล์แนวระดับ (หาระยะตก)",
+              "promptHtml": "จากข้อที่ 1 (ยิงแนวระดับ u<sub>x</sub> = 40 m/s จากหน้าผาสูง 45 m ใช้เวลาตก 3 วินาที) วัตถุจะตกห่างจากฐานหน้าผาในแนวราบกี่เมตร",
+              "expectedAnswer": 120,
+              "unit": "m",
+              "givenHtml": "u<sub>x</sub> = 40 m/s, t = 3 s",
+              "formulaHtml": "s<sub>x</sub> = u<sub>x</sub> &middot; t",
+              "stepsHtml": [
+                "s<sub>x</sub> = 40 &times; 3 = 120 m"
+              ],
+              "finalAnswer": "120 เมตร (m)"
+            },
+            {
+              "id": "ch7-set2-3",
+              "num": "3",
+              "badge": "ความเร็วขณะกระทบพื้น",
+              "topicLabel": "ความเร็วขณะกระทบพื้น",
+              "promptHtml": "จากข้อที่ 1 (u<sub>x</sub> = 40 m/s, เวลาตก 3 วินาที, g = 10 m/s²) ขณะวัตถุกระทบพื้นมีอัตราเร็วลัพธ์เท่าใด",
+              "expectedAnswer": 50,
+              "unit": "m/s",
+              "givenHtml": "v<sub>x</sub> = 40 m/s, u<sub>y</sub> = 0, t = 3 s",
+              "formulaHtml": "v<sub>y</sub> = gt และ v = &radic;(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)",
+              "stepsHtml": [
+                "v<sub>y</sub> = 10 &times; 3 = 30 m/s",
+                "v = &radic;(40<sup>2</sup> + 30<sup>2</sup>) = 50 m/s"
+              ],
+              "finalAnswer": "50 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-4",
+              "num": "4",
+              "badge": "ความเร็วที่จุดสูงสุด",
+              "topicLabel": "ความเร็วที่จุดสูงสุด",
+              "promptHtml": "เตะลูกบอลขึ้นจากพื้นด้วยความเร็วต้น 40 เมตร/วินาที ทำมุม 37 องศากับแนวระดับ ณ จุดสูงสุดลูกบอลมีความเร็วเท่าใด (cos 37° = 0.8)",
+              "expectedAnswer": 32,
+              "unit": "m/s",
+              "givenHtml": "u = 40 m/s, &theta; = 37°, cos 37° = 0.8",
+              "formulaHtml": "v<sub>สูงสุด</sub> = u cos(&theta;)",
+              "stepsHtml": [
+                "v = 40 &times; 0.8 = 32 m/s"
+              ],
+              "finalAnswer": "32 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-5",
+              "num": "5",
+              "badge": "เวลาทั้งหมดในการเคลื่อนที่",
+              "topicLabel": "เวลาทั้งหมดในการเคลื่อนที่",
+              "promptHtml": "ยิงกระสุนจากพื้นราบด้วยความเร็วต้น 50 เมตร/วินาที ทำมุม 37 องศากับแนวระดับ กระสุนลอยอยู่ในอากาศนานกี่วินาที (sin 37° = 0.6, g = 10 m/s²)",
+              "expectedAnswer": 6,
+              "unit": "s",
+              "givenHtml": "u = 50 m/s, &theta; = 37°, sin 37° = 0.6",
+              "formulaHtml": "T = 2u sin(&theta;) / g",
+              "stepsHtml": [
+                "T = 2 &times; 50 &times; 0.6 / 10 = 60 / 10 = 6 s"
+              ],
+              "finalAnswer": "6 วินาที (s)"
+            },
+            {
+              "id": "ch7-set2-6",
+              "num": "6",
+              "badge": "ความสูงสูงสุดของโพรเจกไทล์",
+              "topicLabel": "ความสูงสูงสุดของโพรเจกไทล์",
+              "promptHtml": "ขว้างลูกบอลขึ้นจากพื้นด้วยความเร็วต้น 20 เมตร/วินาที ทำมุม 30 องศากับแนวระดับ ลูกบอลจะขึ้นไปได้สูงสุดกี่เมตร (sin 30° = 0.5, g = 10 m/s²)",
+              "expectedAnswer": 5,
+              "unit": "m",
+              "givenHtml": "u = 20 m/s, &theta; = 30°, sin 30° = 0.5",
+              "formulaHtml": "H<sub>max</sub> = (u sin &theta;)<sup>2</sup> / (2g)",
+              "stepsHtml": [
+                "u<sub>y</sub> = 20 &times; 0.5 = 10 m/s",
+                "H<sub>max</sub> = 10<sup>2</sup> / (2 &times; 10) = 100 / 20 = 5 m"
+              ],
+              "finalAnswer": "5 เมตร (m)"
+            },
+            {
+              "id": "ch7-set2-7",
+              "num": "7",
+              "badge": "พิสัยไกลสุด (มุม 45°)",
+              "topicLabel": "พิสัยไกลสุด (มุม 45°)",
+              "promptHtml": "ยิงลูกบอลด้วยความเร็วต้น 30 เมตร/วินาที ทำมุม 45 องศากับแนวระดับ ลูกบอลตกห่างจากจุดยิงบนระดับเดียวกันกี่เมตร (g = 10 m/s²)",
+              "expectedAnswer": 90,
+              "unit": "m",
+              "givenHtml": "u = 30 m/s, &theta; = 45°",
+              "formulaHtml": "R = u<sup>2</sup> sin(2&theta;) / g",
+              "stepsHtml": [
+                "R = 30<sup>2</sup> &times; sin 90° / 10 = 900 / 10 = 90 m"
+              ],
+              "finalAnswer": "90 เมตร (m)"
+            },
+            {
+              "id": "ch7-set2-8",
+              "num": "8",
+              "badge": "ระยะตกแนวราบ (มุม 53°)",
+              "topicLabel": "ระยะตกแนวราบ (มุม 53°)",
+              "promptHtml": "ยิงจรวดขวดน้ำด้วยความเร็วต้น 50 เมตร/วินาที ทำมุม 53 องศากับแนวระดับ จรวดจะตกไกลจากจุดยิงกี่เมตร (sin 53° = 0.8, cos 53° = 0.6)",
+              "expectedAnswer": 240,
+              "unit": "m",
+              "givenHtml": "u = 50 m/s, &theta; = 53°, sin 53° = 0.8, cos 53° = 0.6",
+              "formulaHtml": "T = 2u<sub>y</sub>/g และ R = u<sub>x</sub>T",
+              "stepsHtml": [
+                "u<sub>x</sub> = 50 &times; 0.6 = 30 m/s, u<sub>y</sub> = 50 &times; 0.8 = 40 m/s",
+                "T = 2(40)/10 = 8 s &rArr; R = 30 &times; 8 = 240 m"
+              ],
+              "finalAnswer": "240 เมตร (m)"
+            },
+            {
+              "id": "ch7-set2-9",
+              "num": "9",
+              "badge": "ความถี่ของการหมุน",
+              "topicLabel": "ความถี่ของการหมุน",
+              "promptHtml": "พัดลมหมุนด้วยอัตราคงที่ 1,200 รอบ ในเวลา 1 นาที พัดลมนี้มีความถี่ของการหมุนกี่เฮิรตซ์ (Hz)",
+              "expectedAnswer": 20,
+              "unit": "Hz",
+              "givenHtml": "N = 1,200 รอบ, t = 1 นาที = 60 s",
+              "formulaHtml": "f = N / t",
+              "stepsHtml": [
+                "f = 1,200 / 60 = 20 Hz"
+              ],
+              "finalAnswer": "20 เฮิรตซ์ (Hz)"
+            },
+            {
+              "id": "ch7-set2-10",
+              "num": "10",
+              "badge": "อัตราเร็วเชิงเส้นและเชิงมุม",
+              "topicLabel": "อัตราเร็วเชิงเส้นและเชิงมุม",
+              "promptHtml": "แผ่นจานหมุนด้วยอัตราเร็วเชิงมุม 6 เรเดียน/วินาที จุดที่อยู่ห่างจากจุดศูนย์กลาง 0.5 เมตร มีอัตราเร็วเชิงเส้นกี่เมตร/วินาที",
+              "expectedAnswer": 3,
+              "unit": "m/s",
+              "givenHtml": "&omega; = 6 rad/s, r = 0.5 m",
+              "formulaHtml": "v = &omega;r",
+              "stepsHtml": [
+                "v = 6 &times; 0.5 = 3 m/s"
+              ],
+              "finalAnswer": "3 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-11",
+              "num": "11",
+              "badge": "ความเร่งสู่ศูนย์กลาง",
+              "topicLabel": "ความเร่งสู่ศูนย์กลาง",
+              "promptHtml": "วัตถุเคลื่อนที่เป็นวงกลมรัศมี 25 เมตร ด้วยอัตราเร็วคงที่ 15 เมตร/วินาที มีความเร่งสู่ศูนย์กลางกี่เมตร/วินาที²",
+              "expectedAnswer": 9,
+              "unit": "m/s²",
+              "givenHtml": "r = 25 m, v = 15 m/s",
+              "formulaHtml": "a<sub>c</sub> = v<sup>2</sup> / r",
+              "stepsHtml": [
+                "a<sub>c</sub> = 15<sup>2</sup> / 25 = 225 / 25 = 9 m/s²"
+              ],
+              "finalAnswer": "9 เมตร/วินาที² (m/s²)"
+            },
+            {
+              "id": "ch7-set2-12",
+              "num": "12",
+              "badge": "แรงสู่ศูนย์กลาง (จาก v)",
+              "topicLabel": "แรงสู่ศูนย์กลาง (จาก v)",
+              "promptHtml": "วัตถุมวล 2 กิโลกรัม เคลื่อนที่เป็นวงกลมรัศมี 4 เมตร ด้วยอัตราเร็วคงที่ 8 เมตร/วินาที แรงสู่ศูนย์กลางที่กระทำมีขนาดกี่นิวตัน",
+              "expectedAnswer": 32,
+              "unit": "N",
+              "givenHtml": "m = 2 kg, r = 4 m, v = 8 m/s",
+              "formulaHtml": "F<sub>c</sub> = mv<sup>2</sup> / r",
+              "stepsHtml": [
+                "F<sub>c</sub> = (2 &times; 8<sup>2</sup>) / 4 = 128 / 4 = 32 N"
+              ],
+              "finalAnswer": "32 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set2-13",
+              "num": "13",
+              "badge": "แรงสู่ศูนย์กลาง (จาก ω)",
+              "topicLabel": "แรงสู่ศูนย์กลาง (จาก ω)",
+              "promptHtml": "วางเหรียญมวล 0.4 กิโลกรัม ห่างจากแกนหมุน 0.5 เมตร บนจานหมุนด้วยอัตราเร็วเชิงมุม 10 เรเดียน/วินาที แรงเสียดทานสถิตที่ทำหน้าที่เป็นแรงสู่ศูนย์กลางมีขนาดกี่นิวตัน",
+              "expectedAnswer": 20,
+              "unit": "N",
+              "givenHtml": "m = 0.4 kg, r = 0.5 m, &omega; = 10 rad/s",
+              "formulaHtml": "F<sub>c</sub> = m&omega;<sup>2</sup>r",
+              "stepsHtml": [
+                "F<sub>c</sub> = 0.4 &times; (10)<sup>2</sup> &times; 0.5 = 20 N"
+              ],
+              "finalAnswer": "20 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set2-14",
+              "num": "14",
+              "badge": "อัตราเร็วสูงสุดก่อนเชือกขาด",
+              "topicLabel": "อัตราเร็วสูงสุดก่อนเชือกขาด",
+              "promptHtml": "เชือกยาว 1.6 เมตร ทนแรงตึงสูงสุด 90 นิวตัน ผูกมวล 1 กิโลกรัม เหวี่ยงเป็นวงกลมในแนวระดับ (ไม่คิดน้ำหนัก) จะเหวี่ยงได้ด้วยอัตราเร็วสูงสุดกี่เมตร/วินาที",
+              "expectedAnswer": 12,
+              "unit": "m/s",
+              "givenHtml": "r = 1.6 m, m = 1 kg, T<sub>max</sub> = 90 N",
+              "formulaHtml": "T<sub>max</sub> = mv<sub>max</sub><sup>2</sup> / r",
+              "stepsHtml": [
+                "90 = (1 &times; v<sub>max</sub><sup>2</sup>) / 1.6 &rArr; v<sub>max</sub><sup>2</sup> = 144 &rArr; v<sub>max</sub> = 12 m/s"
+              ],
+              "finalAnswer": "12 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-15",
+              "num": "15",
+              "badge": "ถนนโค้งราบ",
+              "topicLabel": "ถนนโค้งราบ",
+              "promptHtml": "ถนนโค้งราบรัศมี 100 เมตร มีสัมประสิทธิ์ความเสียดทานสถิต 0.9 รถยนต์จะเลี้ยวโค้งได้โดยไม่ไถลด้วยอัตราเร็วสูงสุดกี่เมตร/วินาที (g = 10 m/s²)",
+              "expectedAnswer": 30,
+              "unit": "m/s",
+              "givenHtml": "r = 100 m, &mu;<sub>s</sub> = 0.9, g = 10 m/s²",
+              "formulaHtml": "v<sub>max</sub> = &radic;(&mu;<sub>s</sub>gr)",
+              "stepsHtml": [
+                "v<sub>max</sub> = &radic;(0.9 &times; 10 &times; 100) = &radic;900 = 30 m/s"
+              ],
+              "finalAnswer": "30 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-16",
+              "num": "16",
+              "badge": "ถนนโค้งยกเอียง",
+              "topicLabel": "ถนนโค้งยกเอียง",
+              "promptHtml": "ถนนโค้งรัศมี 120 เมตร ยกพื้นถนนเอียงทำมุม 37 องศากับแนวระดับ เพื่อให้รถเลี้ยวได้โดยไม่ต้องพึ่งแรงเสียดทาน ต้องกำหนดอัตราเร็วรถเท่าใด (tan 37° = 0.75, g = 10 m/s²)",
+              "expectedAnswer": 30,
+              "unit": "m/s",
+              "givenHtml": "r = 120 m, &theta; = 37°, tan 37° = 0.75, g = 10 m/s²",
+              "formulaHtml": "v = &radic;(rg tan &theta;)",
+              "stepsHtml": [
+                "v = &radic;(120 &times; 10 &times; 0.75) = &radic;900 = 30 m/s"
+              ],
+              "finalAnswer": "30 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-17",
+              "num": "17",
+              "badge": "ลูกตุ้มกรวย",
+              "topicLabel": "ลูกตุ้มกรวย",
+              "promptHtml": "แกว่งลูกตุ้มเป็นวงกลมในแนวระดับรัศมี 1.2 เมตร โดยเส้นเชือกกางทำมุม 53 องศากับแนวดิ่ง จงหาอัตราเร็วของลูกตุ้ม (tan 53° = 4/3, g = 10 m/s²)",
+              "expectedAnswer": 4,
+              "unit": "m/s",
+              "givenHtml": "r = 1.2 m, &theta; = 53°, tan 53° = 4/3, g = 10 m/s²",
+              "formulaHtml": "v = &radic;(rg tan &theta;)",
+              "stepsHtml": [
+                "v = &radic;(1.2 &times; 10 &times; 4/3) = &radic;(12 &times; 4/3) = &radic;16 = 4 m/s"
+              ],
+              "finalAnswer": "4 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-18",
+              "num": "18",
+              "badge": "วงกลมแนวดิ่ง (จุดต่ำสุด)",
+              "topicLabel": "วงกลมแนวดิ่ง (จุดต่ำสุด)",
+              "promptHtml": "ผูกมวล 3 กิโลกรัม กับเชือกยาว 2 เมตร แกว่งเป็นวงกลมในแนวดิ่ง ขณะผ่านจุดต่ำสุดมีความเร็ว 6 เมตร/วินาที แรงตึงเชือกขณะนั้นมีค่ากี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 84,
+              "unit": "N",
+              "givenHtml": "m = 3 kg, r = 2 m, v = 6 m/s, g = 10 m/s²",
+              "formulaHtml": "T = mg + mv<sup>2</sup> / r",
+              "stepsHtml": [
+                "T = (3 &times; 10) + (3 &times; 6<sup>2</sup> / 2) = 30 + 54 = 84 N"
+              ],
+              "finalAnswer": "84 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set2-19",
+              "num": "19",
+              "badge": "วงกลมแนวดิ่ง (จุดสูงสุด)",
+              "topicLabel": "วงกลมแนวดิ่ง (จุดสูงสุด)",
+              "promptHtml": "หมุนถังน้ำด้วยเชือกเป็นวงกลมในแนวดิ่งรัศมี 2.5 เมตร ณ จุดสูงสุดต้องแกว่งด้วยอัตราเร็วอย่างน้อยที่สุดกี่เมตร/วินาทีน้ำจึงไม่หกลงมา (g = 10 m/s²)",
+              "expectedAnswer": 5,
+              "unit": "m/s",
+              "givenHtml": "r = 2.5 m, g = 10 m/s²",
+              "formulaHtml": "v<sub>min</sub> = &radic;(gr)",
+              "stepsHtml": [
+                "v<sub>min</sub> = &radic;(10 &times; 2.5) = &radic;25 = 5 m/s"
+              ],
+              "finalAnswer": "5 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set2-20",
+              "num": "20",
+              "badge": "ดาวเทียม (กฎเคปเลอร์ T² ∝ r³)",
+              "topicLabel": "ดาวเทียม (กฎเคปเลอร์ T² ∝ r³)",
+              "promptHtml": "ดาวเทียม A โคจรรอบดาวเคราะห์ที่รัศมี r ด้วยคาบ 1 ชั่วโมง ดาวเทียม B ที่โคจรรอบดาวเคราะห์ดวงเดียวกันที่รัศมี 9r จะมีคาบการโคจรกี่ชั่วโมง",
+              "expectedAnswer": 27,
+              "unit": "ชั่วโมง",
+              "givenHtml": "r<sub>A</sub> = r, T<sub>A</sub> = 1 ชั่วโมง, r<sub>B</sub> = 9r",
+              "formulaHtml": "(T<sub>B</sub> / T<sub>A</sub>)<sup>2</sup> = (r<sub>B</sub> / r<sub>A</sub>)<sup>3</sup>",
+              "stepsHtml": [
+                "(T<sub>B</sub> / 1)<sup>2</sup> = 9<sup>3</sup> = 729 &rArr; T<sub>B</sub> = &radic;729 = 27 ชั่วโมง"
+              ],
+              "finalAnswer": "27 ชั่วโมง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set3",
+      "label": "ชุดที่ 3 (ประยุกต์และติวสอบ)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch7",
+          "heading": "บทที่ 7 การเคลื่อนที่แนวโค้ง (โพรเจกไทล์และวงกลม) — ชุดที่ 3 (ประยุกต์และติวสอบ)",
+          "problems": [
+            {
+              "id": "ch7-set3-1",
+              "num": "1",
+              "badge": "โพรเจกไทล์แนวระดับ (หาความเร็วต้น)",
+              "topicLabel": "โพรเจกไทล์แนวระดับ (หาความเร็วต้น)",
+              "promptHtml": "ยิงลูกบอลในแนวระดับจากยอดตึกสูง 80 m พบว่าลูกบอลตกกระทบพื้นห่างจากฐานตึก 100 m ความเร็วต้นที่ยิงมีค่ากี่เมตร/วินาที (g = 10 m/s²)",
+              "expectedAnswer": 25,
+              "unit": "m/s",
+              "givenHtml": "h = 80 m, s<sub>x</sub> = 100 m, g = 10 m/s²",
+              "formulaHtml": "h = &frac12;gt<sup>2</sup> และ u<sub>x</sub> = s<sub>x</sub> / t",
+              "stepsHtml": [
+                "80 = 5t<sup>2</sup> &rArr; t<sup>2</sup> = 16 &rArr; t = 4 s",
+                "u<sub>x</sub> = 100 / 4 = 25 m/s"
+              ],
+              "finalAnswer": "25 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set3-2",
+              "num": "2",
+              "badge": "หาความสูง ณ เวลาที่กำหนด",
+              "topicLabel": "หาความสูง ณ เวลาที่กำหนด",
+              "promptHtml": "ยิงลูกบอลจากพื้นด้วยความเร็วต้น 50 m/s ทำมุม 37° กับแนวระดับ ที่เวลา t = 2 วินาที ลูกบอลอยู่สูงจากพื้นกี่เมตร (sin 37° = 0.6, g = 10 m/s²)",
+              "expectedAnswer": 40,
+              "unit": "m",
+              "givenHtml": "u = 50 m/s, &theta; = 37°, t = 2 s",
+              "formulaHtml": "s<sub>y</sub> = u<sub>y</sub>t &minus; &frac12;gt<sup>2</sup>",
+              "stepsHtml": [
+                "u<sub>y</sub> = 50 &times; 0.6 = 30 m/s",
+                "s<sub>y</sub> = 30(2) &minus; &frac12;(10)(2)<sup>2</sup> = 60 &minus; 20 = 40 m"
+              ],
+              "finalAnswer": "40 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-3",
+              "num": "3",
+              "badge": "ยิงข้ามกำแพง (หาตำแหน่ง y ที่ระยะ x)",
+              "topicLabel": "ยิงข้ามกำแพง (หาตำแหน่ง y ที่ระยะ x)",
+              "promptHtml": "ยิงลูกบอลจากพื้นด้วยความเร็วต้น 25 m/s ทำมุม 53° กับแนวระดับ มุ่งหน้าเข้าหากำแพงที่อยู่ห่างออกไป 30 m ขณะลูกบอลผ่านเหนือกำแพงจะอยู่สูงจากพื้นกี่เมตร (sin 53° = 0.8, cos 53° = 0.6)",
+              "expectedAnswer": 20,
+              "unit": "m",
+              "givenHtml": "u = 25 m/s, &theta; = 53°, x = 30 m",
+              "formulaHtml": "t = x / u<sub>x</sub> และ y = u<sub>y</sub>t &minus; &frac12;gt<sup>2</sup>",
+              "stepsHtml": [
+                "u<sub>x</sub> = 25 &times; 0.6 = 15 m/s, u<sub>y</sub> = 25 &times; 0.8 = 20 m/s",
+                "เวลาถึงกำแพง: t = 30 / 15 = 2 s",
+                "ความสูง ณ t = 2 s: y = 20(2) &minus; 5(2)<sup>2</sup> = 40 &minus; 20 = 20 m"
+              ],
+              "finalAnswer": "20 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-4",
+              "num": "4",
+              "badge": "ยิงทำมุมจากยอดตึก (หาเวลาตก)",
+              "topicLabel": "ยิงทำมุมจากยอดตึก (หาเวลาตก)",
+              "promptHtml": "ขว้างก้อนหินจากขอบดาดฟ้าสูง 15 m ด้วยความเร็วต้น 20 m/s ทำมุม 30° เหนือแนวระดับ ก้อนหินใช้เวลากี่วินาทีจึงตกถึงพื้นดินด้านล่าง (sin 30° = 0.5, g = 10 m/s²)",
+              "expectedAnswer": 3,
+              "unit": "s",
+              "givenHtml": "h<sub>0</sub> = 15 m (s<sub>y</sub> = &minus;15 m), u = 20 m/s, &theta; = 30°",
+              "formulaHtml": "s<sub>y</sub> = u<sub>y</sub>t &minus; &frac12;gt<sup>2</sup>",
+              "stepsHtml": [
+                "u<sub>y</sub> = 20 &times; 0.5 = 10 m/s",
+                "&minus;15 = 10t &minus; 5t<sup>2</sup> &rArr; t<sup>2</sup> &minus; 2t &minus; 3 = 0",
+                "(t &minus; 3)(t + 1) = 0 &rArr; t = 3 s"
+              ],
+              "finalAnswer": "3 วินาที (s)"
+            },
+            {
+              "id": "ch7-set3-5",
+              "num": "5",
+              "badge": "ความสูงสูงสุดเมื่อยิงจากยอดตึก",
+              "topicLabel": "ความสูงสูงสุดเมื่อยิงจากยอดตึก",
+              "promptHtml": "จากข้อที่ 4 (ขว้างจากดาดฟ้าสูง 15 m ด้วยความเร็วต้น 20 m/s ทำมุม 30°) ก้อนหินจะขึ้นไปได้สูงที่สุดจากระดับพื้นดินกี่เมตร",
+              "expectedAnswer": 20,
+              "unit": "m",
+              "givenHtml": "h<sub>0</sub> = 15 m, u<sub>y</sub> = 10 m/s, g = 10 m/s²",
+              "formulaHtml": "H<sub>รวม</sub> = h<sub>0</sub> + u<sub>y</sub><sup>2</sup> / (2g)",
+              "stepsHtml": [
+                "H<sub>รวม</sub> = 15 + 10<sup>2</sup> / (2 &times; 10) = 15 + 5 = 20 m"
+              ],
+              "finalAnswer": "20 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-6",
+              "num": "6",
+              "badge": "สมการวิถีโพรเจกไทล์ (ยิงเข้าเป้า)",
+              "topicLabel": "สมการวิถีโพรเจกไทล์ (ยิงเข้าเป้า)",
+              "promptHtml": "ยิงลูกบอลจากพื้นราบทำมุม 45° เพื่อส่งให้ลงห่วงซึ่งอยู่ห่างออกไปในแนวราบ 40 m และสูงจากพื้น 30 m ต้องยิงด้วยความเร็วต้นกี่เมตร/วินาที (g = 10 m/s²)",
+              "expectedAnswer": 40,
+              "unit": "m/s",
+              "givenHtml": "&theta; = 45°, x = 40 m, y = 30 m, g = 10 m/s²",
+              "formulaHtml": "y = x tan &theta; &minus; gx<sup>2</sup> / (2u<sup>2</sup> cos<sup>2</sup> &theta;)",
+              "stepsHtml": [
+                "สำหรับ &theta; = 45° (tan 45° = 1, cos<sup>2</sup> 45° = 0.5): y = x &minus; gx<sup>2</sup> / u<sup>2</sup>",
+                "30 = 40 &minus; (10 &times; 40<sup>2</sup>) / u<sup>2</sup> &rArr; 16,000 / u<sup>2</sup> = 10 &rArr; u<sup>2</sup> = 1,600 &rArr; u = 40 m/s"
+              ],
+              "finalAnswer": "40 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch7-set3-7",
+              "num": "7",
+              "badge": "มุมคู่เติมเต็ม 30° และ 60°",
+              "topicLabel": "มุมคู่เติมเต็ม 30° และ 60°",
+              "promptHtml": "ยิงกระสุน 2 นัดด้วยอัตราเร็วต้นเท่ากัน 20 m/s โดยนัดแรกทำมุม 30° และนัดที่สองทำมุม 60° กับแนวระดับ ผลรวมความสูงสูงสุดของทั้งสองนัดเท่ากับกี่เมตร (g = 10 m/s²)",
+              "expectedAnswer": 20,
+              "unit": "m",
+              "givenHtml": "u = 20 m/s, &theta;<sub>1</sub> = 30°, &theta;<sub>2</sub> = 60°",
+              "formulaHtml": "H<sub>1</sub> + H<sub>2</sub> = u<sup>2</sup>(sin<sup>2</sup> 30° + sin<sup>2</sup> 60°) / (2g) = u<sup>2</sup> / (2g)",
+              "stepsHtml": [
+                "sin<sup>2</sup> 30° + sin<sup>2</sup> 60° = sin<sup>2</sup> 30° + cos<sup>2</sup> 30° = 1",
+                "H<sub>1</sub> + H<sub>2</sub> = 20<sup>2</sup> / (2 &times; 10) = 20 m"
+              ],
+              "finalAnswer": "20 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-8",
+              "num": "8",
+              "badge": "เครื่องบินทิ้งสัมภาระจากความสูง",
+              "topicLabel": "เครื่องบินทิ้งสัมภาระจากความสูง",
+              "promptHtml": "เครื่องบินกู้ภัยบินในแนวระดับด้วยความเร็ว 50 m/s ที่ความสูง 180 m เหนือพื้นดิน ต้องปล่อยกล่องสัมภาระก่อนถึงเป้าหมายในแนวราบเป็นระยะกี่เมตร (g = 10 m/s²)",
+              "expectedAnswer": 300,
+              "unit": "m",
+              "givenHtml": "u<sub>x</sub> = 50 m/s, h = 180 m, g = 10 m/s²",
+              "formulaHtml": "h = &frac12;gt<sup>2</sup> และ s<sub>x</sub> = u<sub>x</sub>t",
+              "stepsHtml": [
+                "180 = 5t<sup>2</sup> &rArr; t<sup>2</sup> = 36 &rArr; t = 6 s",
+                "s<sub>x</sub> = 50 &times; 6 = 300 m"
+              ],
+              "finalAnswer": "300 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-9",
+              "num": "9",
+              "badge": "ความเร่งสู่ศูนย์กลาง (จาก ω)",
+              "topicLabel": "ความเร่งสู่ศูนย์กลาง (จาก ω)",
+              "promptHtml": "ล้อหมุนด้วยอัตราเร็วเชิงมุม 10 rad/s จุดที่ขอบล้อห่างจากแกนหมุน 0.4 m มีความเร่งสู่ศูนย์กลางกี่เมตร/วินาที²",
+              "expectedAnswer": 40,
+              "unit": "m/s²",
+              "givenHtml": "&omega; = 10 rad/s, r = 0.4 m",
+              "formulaHtml": "a<sub>c</sub> = &omega;<sup>2</sup>r",
+              "stepsHtml": [
+                "a<sub>c</sub> = (10)<sup>2</sup> &times; 0.4 = 40 m/s²"
+              ],
+              "finalAnswer": "40 เมตร/วินาที² (m/s²)"
+            },
+            {
+              "id": "ch7-set3-10",
+              "num": "10",
+              "badge": "ระบบมู่เล่ย์สายพาน",
+              "topicLabel": "ระบบมู่เล่ย์สายพาน",
+              "promptHtml": "มู่เล่ย์ A รัศมี 0.2 m หมุนด้วยอัตราเร็วเชิงมุม 15 rad/s และคล้องสายพานต่อไปยังมู่เล่ย์ B รัศมี 0.6 m มู่เล่ย์ B จะหมุนด้วยอัตราเร็วเชิงมุมกี่ rad/s",
+              "expectedAnswer": 5,
+              "unit": "rad/s",
+              "givenHtml": "r<sub>A</sub> = 0.2 m, &omega;<sub>A</sub> = 15 rad/s, r<sub>B</sub> = 0.6 m (v<sub>A</sub> = v<sub>B</sub>)",
+              "formulaHtml": "&omega;<sub>A</sub>r<sub>A</sub> = &omega;<sub>B</sub>r<sub>B</sub>",
+              "stepsHtml": [
+                "15 &times; 0.2 = &omega;<sub>B</sub> &times; 0.6 &rArr; 3 = 0.6 &omega;<sub>B</sub> &rArr; &omega;<sub>B</sub> = 5 rad/s"
+              ],
+              "finalAnswer": "5 เรเดียน/วินาที (rad/s)"
+            },
+            {
+              "id": "ch7-set3-11",
+              "num": "11",
+              "badge": "แรงสู่ศูนย์กลางจากพลังงานจลน์",
+              "topicLabel": "แรงสู่ศูนย์กลางจากพลังงานจลน์",
+              "promptHtml": "วัตถุเคลื่อนที่เป็นวงกลมรัศมี 0.5 m โดยมีพลังงานจลน์คงที่ 16 J แรงสู่ศูนย์กลางที่กระทำต่อวัตถุมีขนาดกี่นิวตัน",
+              "expectedAnswer": 64,
+              "unit": "N",
+              "givenHtml": "r = 0.5 m, E<sub>k</sub> = 16 J",
+              "formulaHtml": "F<sub>c</sub> = mv<sup>2</sup>/r = 2E<sub>k</sub> / r",
+              "stepsHtml": [
+                "F<sub>c</sub> = (2 &times; 16) / 0.5 = 32 / 0.5 = 64 N"
+              ],
+              "finalAnswer": "64 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set3-12",
+              "num": "12",
+              "badge": "เหรียญบนจานหมุน (หารัศมีสูงสุด)",
+              "topicLabel": "เหรียญบนจานหมุน (หารัศมีสูงสุด)",
+              "promptHtml": "วางเหรียญบนจานเสียงที่หมุนด้วยอัตราเร็วเชิงมุม 2 rad/s หากสัมประสิทธิ์ความเสียดทานสถิตเท่ากับ 0.36 เหรียญจะวางห่างจากจุดศูนย์กลางได้มากที่สุดกี่เมตรโดยไม่ไถลออก (g = 10 m/s²)",
+              "expectedAnswer": 0.9,
+              "unit": "m",
+              "givenHtml": "&omega; = 2 rad/s, &mu;<sub>s</sub> = 0.36, g = 10 m/s²",
+              "formulaHtml": "&mu;<sub>s</sub>mg = m&omega;<sup>2</sup>r<sub>max</sub>",
+              "stepsHtml": [
+                "0.36 &times; 10 = (2)<sup>2</sup> &times; r<sub>max</sub> &rArr; 3.6 = 4r<sub>max</sub> &rArr; r<sub>max</sub> = 0.9 m"
+              ],
+              "finalAnswer": "0.9 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-13",
+              "num": "13",
+              "badge": "แรงเสียดทานขณะเลี้ยวโค้งราบ",
+              "topicLabel": "แรงเสียดทานขณะเลี้ยวโค้งราบ",
+              "promptHtml": "รถยนต์มวล 1,000 kg เลี้ยวบนถนนโค้งราบรัศมี 40 m ด้วยอัตราเร็ว 12 m/s แรงเสียดทานสถิตที่พื้นถนนกระทำต่อยางรถในทิศเข้าสู่ศูนย์กลางโค้งมีขนาดกี่นิวตัน",
+              "expectedAnswer": 3600,
+              "unit": "N",
+              "givenHtml": "m = 1,000 kg, r = 40 m, v = 12 m/s",
+              "formulaHtml": "f = F<sub>c</sub> = mv<sup>2</sup> / r",
+              "stepsHtml": [
+                "f = (1,000 &times; 12<sup>2</sup>) / 40 = 144,000 / 40 = 3,600 N"
+              ],
+              "finalAnswer": "3,600 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set3-14",
+              "num": "14",
+              "badge": "อัตราส่วนแรงสู่ศูนย์กลาง",
+              "topicLabel": "อัตราส่วนแรงสู่ศูนย์กลาง",
+              "promptHtml": "แกว่งหินด้วยเชือกเป็นวงกลมในแนวระดับรัศมีคงที่ เดิมต้องใช้แรงสู่ศูนย์กลาง 8 N หากเพิ่มอัตราเร็วในการแกว่งเป็น 2 เท่าของเดิม ต้องใช้แรงสู่ศูนย์กลางกี่นิวตัน",
+              "expectedAnswer": 32,
+              "unit": "N",
+              "givenHtml": "F<sub>c1</sub> = 8 N, v<sub>2</sub> = 2v<sub>1</sub>, r คงที่",
+              "formulaHtml": "F<sub>c</sub> &prop; v<sup>2</sup>",
+              "stepsHtml": [
+                "F<sub>c2</sub> = (2)<sup>2</sup> &times; F<sub>c1</sub> = 4 &times; 8 = 32 N"
+              ],
+              "finalAnswer": "32 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set3-15",
+              "num": "15",
+              "badge": "หามุมยกโค้งของถนน",
+              "topicLabel": "หามุมยกโค้งของถนน",
+              "promptHtml": "ออกแบบถนนโค้งรัศมี 90 m เพื่อให้รถวิ่งผ่านได้ด้วยอัตราเร็ว 30 m/s โดยไม่พึ่งแรงเสียดทาน ต้องยกขอบถนนให้เอียงทำมุมกี่องศากับแนวระดับ (g = 10 m/s²)",
+              "expectedAnswer": 45,
+              "unit": "องศา",
+              "givenHtml": "r = 90 m, v = 30 m/s, g = 10 m/s²",
+              "formulaHtml": "tan(&theta;) = v<sup>2</sup> / (rg)",
+              "stepsHtml": [
+                "tan(&theta;) = 30<sup>2</sup> / (90 &times; 10) = 900 / 900 = 1 &rArr; &theta; = 45°"
+              ],
+              "finalAnswer": "45 องศา"
+            },
+            {
+              "id": "ch7-set3-16",
+              "num": "16",
+              "badge": "แรงตึงเชือกในลูกตุ้มกรวย",
+              "topicLabel": "แรงตึงเชือกในลูกตุ้มกรวย",
+              "promptHtml": "ลูกตุ้มกรวยมวล 0.6 kg แกว่งเป็นวงกลมในแนวระดับโดยเชือกกางทำมุม 37° กับแนวดิ่ง แรงตึงในเส้นเชือกมีขนาดกี่นิวตัน (cos 37° = 0.8, g = 10 m/s²)",
+              "expectedAnswer": 7.5,
+              "unit": "N",
+              "givenHtml": "m = 0.6 kg, &theta; = 37°, cos 37° = 0.8",
+              "formulaHtml": "T cos(&theta;) = mg",
+              "stepsHtml": [
+                "T &times; 0.8 = 0.6 &times; 10 = 6 &rArr; T = 6 / 0.8 = 7.5 N"
+              ],
+              "finalAnswer": "7.5 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set3-17",
+              "num": "17",
+              "badge": "วงกลมแนวดิ่ง (แรงตึงที่จุดสูงสุด)",
+              "topicLabel": "วงกลมแนวดิ่ง (แรงตึงที่จุดสูงสุด)",
+              "promptHtml": "แกว่งวัตถุมวล 1 kg ผูกเชือกยาว 2 m เป็นวงกลมในแนวดิ่ง ขณะผ่านจุดสูงสุดมีอัตราเร็ว 6 m/s แรงตึงเชือกขณะนั้นมีขนาดกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 8,
+              "unit": "N",
+              "givenHtml": "m = 1 kg, r = 2 m, v = 6 m/s, g = 10 m/s²",
+              "formulaHtml": "T<sub>บน</sub> + mg = mv<sup>2</sup> / r",
+              "stepsHtml": [
+                "T<sub>บน</sub> = (1 &times; 6<sup>2</sup> / 2) &minus; (1 &times; 10) = 18 &minus; 10 = 8 N"
+              ],
+              "finalAnswer": "8 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set3-18",
+              "num": "18",
+              "badge": "ประยุกต์บทที่ 5 + 7 (รางตีลังกา)",
+              "topicLabel": "ประยุกต์บทที่ 5 + 7 (รางตีลังกา)",
+              "promptHtml": "ปล่อยลูกเหล็กจากหยุดนิ่งบนรางลื่นที่ความสูง h เพื่อเข้าตีลังกาในรางวงกลมรัศมี 4 m หากต้องการให้ลูกเหล็กตีลังกาครบรอบโดยไม่หลุดร่วง ต้องปล่อยที่ความสูง h อย่างน้อยที่สุดกี่เมตร",
+              "expectedAnswer": 10,
+              "unit": "m",
+              "givenHtml": "r = 4 m, ที่จุดสูงสุด v<sub>min</sub><sup>2</sup> = gr",
+              "formulaHtml": "mgh = mg(2r) + &frac12;mv<sub>min</sub><sup>2</sup> &rArr; h<sub>min</sub> = 2.5r",
+              "stepsHtml": [
+                "ใช้กฎอนุรักษ์พลังงานกลร่วมกับวงกลมแนวดิ่ง: mgh = mg(2r) + &frac12;m(gr) = 2.5mgr",
+                "h<sub>min</sub> = 2.5 &times; 4 = 10 m"
+              ],
+              "finalAnswer": "10 เมตร (m)"
+            },
+            {
+              "id": "ch7-set3-19",
+              "num": "19",
+              "badge": "ประยุกต์บทที่ 5 + 7 (ลูกตุ้มแกว่ง 90°)",
+              "topicLabel": "ประยุกต์บทที่ 5 + 7 (ลูกตุ้มแกว่ง 90°)",
+              "promptHtml": "ลูกตุ้มมวล 2 kg ผูกเชือกยาว 1 m ดึงเชือกขึ้นให้อยู่ในแนวระดับ (90°) แล้วปล่อยลงมา ขณะลูกตุ้มผ่านจุดต่ำสุดแรงตึงเชือกมีขนาดกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 60,
+              "unit": "N",
+              "givenHtml": "m = 2 kg, r = 1 m, ปล่อยจากมุม 90° (h = r)",
+              "formulaHtml": "&frac12;mv<sup>2</sup> = mgr และ T = mg + mv<sup>2</sup>/r",
+              "stepsHtml": [
+                "mv<sup>2</sup>/r = 2mg",
+                "T = mg + 2mg = 3mg = 3 &times; 2 &times; 10 = 60 N"
+              ],
+              "finalAnswer": "60 นิวตัน (N)"
+            },
+            {
+              "id": "ch7-set3-20",
+              "num": "20",
+              "badge": "อัตราเร็วโคจรของดาวเทียม",
+              "topicLabel": "อัตราเร็วโคจรของดาวเทียม",
+              "promptHtml": "ดาวเทียม 1 โคจรรอบโลกที่รัศมี r ด้วยอัตราเร็วโคจร 8 กิโลเมตร/วินาที หากดาวเทียม 2 โคจรรอบโลกที่รัศมี 4r จะมีอัตราเร็วโคจรกี่กิโลเมตร/วินาที",
+              "expectedAnswer": 4,
+              "unit": "km/s",
+              "givenHtml": "r<sub>1</sub> = r, v<sub>1</sub> = 8 km/s, r<sub>2</sub> = 4r",
+              "formulaHtml": "v = &radic;(GM / r) &rArr; v<sub>2</sub> / v<sub>1</sub> = &radic;(r<sub>1</sub> / r<sub>2</sub>)",
+              "stepsHtml": [
+                "v<sub>2</sub> = 8 &times; &radic;(r / 4r) = 8 &times; &frac12; = 4 km/s"
+              ],
+              "finalAnswer": "4 กิโลเมตร/วินาที (km/s)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalProblems": 60
+}

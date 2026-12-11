@@ -24,3 +24,221 @@ body {
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
+
+/* Scoped styling for extracted Physics & Chemistry instructional notes */
+.sci-notes-prose {
+  color: #1e293b;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.sci-notes-prose p {
+  margin: 0.65rem 0;
+}
+
+.sci-notes-prose .note-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.sci-notes-prose .note-list,
+.sci-notes-prose .var-list {
+  margin: 0.4rem 0;
+  padding-left: 1.35rem;
+  list-style-type: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sci-notes-prose .formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin: 0.75rem 0;
+}
+
+.sci-notes-prose .formula-box {
+  margin: 0.75rem 0;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  border-radius: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+}
+
+.sci-notes-prose .formula-box.math {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.sci-notes-prose .formula-row {
+  margin: 0.35rem 0;
+}
+
+.sci-notes-prose .formula-legend {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #a5b4fc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.85rem;
+  color: #312e81;
+}
+
+.sci-notes-prose .note-tip,
+.sci-notes-prose .info-callout {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: #064e3b;
+}
+
+.sci-notes-prose .condition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.sci-notes-prose .cond-box {
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.88rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.sci-notes-prose .cond-box strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #0f172a;
+}
+
+.sci-notes-prose .cond-info {
+  border-color: #bae6fd;
+  background: #f0f9ff;
+}
+
+.sci-notes-prose .cond-pos {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.sci-notes-prose .cond-neg {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.sci-notes-prose .cond-zero {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.sci-notes-prose .atomic-mass-card {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+}
+
+.sci-notes-prose .atomic-mass-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #334155;
+  margin-bottom: 0.5rem;
+}
+
+.sci-notes-prose .atomic-mass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.sci-notes-prose .table-wrap,
+.sci-notes-prose .hub-diagram-wrap {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.sci-notes-prose .mini-ref-table,
+.sci-notes-prose .compare-table,
+.sci-notes-prose .factor-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  margin: 0.5rem 0;
+}
+
+.sci-notes-prose .mini-ref-table th,
+.sci-notes-prose .mini-ref-table td,
+.sci-notes-prose .compare-table th,
+.sci-notes-prose .compare-table td,
+.sci-notes-prose .factor-table th,
+.sci-notes-prose .factor-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sci-notes-prose .mini-ref-table th,
+.sci-notes-prose .compare-table th,
+.sci-notes-prose .factor-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.sci-notes-prose .math {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+.sci-notes-prose .vec {
+  text-decoration: overline;
+  font-style: italic;
+}
+
+.sci-notes-prose .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.2rem;
+  font-size: 0.9em;
+  line-height: 1.15;
+}
+
+.sci-notes-prose .frac .num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.25rem 0.1rem;
+}
+
+.sci-notes-prose .frac .den {
+  padding: 0.1rem 0.25rem 0;
+}
+
+.sci-notes-prose .svg-wrap,
+.sci-notes-prose .hub-diagram-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}

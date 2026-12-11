@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import {
   FILTER_TAGS,
+  isLessonReady,
   LESSONS,
   SUBJECTS,
   TRACKS,
@@ -265,12 +266,13 @@ function CourseCatalogInner({
               `${lesson.subjectId}:${lesson.trackSlug}`
             );
             const isPhysics = lesson.subjectId === "physics";
+            const ready = isLessonReady(lesson);
 
             return (
               <article
                 key={`${lesson.subjectId}-${lesson.slug}`}
                 className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition ${
-                  lesson.hasMdxContent
+                  ready
                     ? "border-indigo-200 ring-1 ring-indigo-100 hover:shadow-md"
                     : "border-slate-200 hover:border-slate-300"
                 }`}
@@ -292,17 +294,24 @@ function CourseCatalogInner({
                       {subject.title} • {lesson.gradeLevel}
                     </span>
 
-                    {lesson.hasMdxContent ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
-                        <Sparkles className="h-3 w-3" />
-                        พร้อมอ่าน
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
-                        <Clock className="h-3 w-3" />
-                        เฟสถัดไป
-                      </span>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {typeof lesson.problemCount === "number" && (
+                        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                          {lesson.problemCount} โจทย์
+                        </span>
+                      )}
+                      {ready ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+                          <Sparkles className="h-3 w-3" />
+                          พร้อมเรียน
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
+                          <Clock className="h-3 w-3" />
+                          เฟสถัดไป
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <p className="mt-3 text-xs font-medium text-slate-500">
@@ -328,13 +337,13 @@ function CourseCatalogInner({
                 </div>
 
                 <div className="mt-5 border-t border-slate-100 pt-4">
-                  {lesson.hasMdxContent ? (
+                  {ready ? (
                     <Link
                       href={`/courses/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
                     >
                       <BookOpen className="h-4 w-4" />
-                      อ่านบทเรียนตัวอย่าง
+                      เข้าสู่บทเรียน
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : (

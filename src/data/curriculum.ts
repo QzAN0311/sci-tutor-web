@@ -1,5 +1,9 @@
 export type SubjectId = "physics" | "chemistry";
 export type GradeLevel = "ม.4" | "ม.5" | "ม.6";
+export type SimulationKey =
+  | "projectile-lab"
+  | "dilution-lab"
+  | "titration-curve-lab";
 
 export interface LessonItem {
   slug: string;
@@ -10,7 +14,11 @@ export interface LessonItem {
   gradeLevel: GradeLevel;
   tags: string[];
   hasMdxContent: boolean;
+  hasExtractedContent?: boolean;
+  problemCount?: number;
   hasSimulation?: boolean;
+  simulationKey?: SimulationKey;
+  sheetPdfPath?: string;
 }
 
 export interface Track {
@@ -61,7 +69,8 @@ export const TRACKS: Track[] = [
     title: "กลศาสตร์",
     englishTitle: "Mechanics",
     gradeRange: "ม.4",
-    description: "การเคลื่อนที่แนวตรง แรง กฎของนิวตัน งาน พลังงาน โมเมนตัม และโพรเจกไทล์",
+    description:
+      "การเคลื่อนที่แนวตรง สมดุลกล งาน พลังงาน โมเมนตัม และโพรเจกไทล์",
     order: 1,
   },
   {
@@ -70,7 +79,8 @@ export const TRACKS: Track[] = [
     title: "คลื่นและแสง",
     englishTitle: "Waves & Optics",
     gradeRange: "ม.5",
-    description: "การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย คลื่นกล เสียง แสงเชิงคลื่น และแสงเชิงรังสี",
+    description:
+      "การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย คลื่นกล เสียง แสงเชิงคลื่น และแสงเชิงรังสี",
     order: 2,
   },
   {
@@ -79,7 +89,8 @@ export const TRACKS: Track[] = [
     title: "ไฟฟ้าและแม่เหล็ก",
     englishTitle: "Electricity & Magnetism",
     gradeRange: "ม.5–ม.6",
-    description: "ไฟฟ้าสถิต ไฟฟ้ากระแสตรง กฎของเคอร์ชอฟฟ์ แม่เหล็กไฟฟ้า และไฟฟ้ากระแสสลับ",
+    description:
+      "ไฟฟ้าสถิต ไฟฟ้ากระแสตรง กฎของเคอร์ชอฟฟ์ แม่เหล็กไฟฟ้า และไฟฟ้ากระแสสลับ",
     order: 3,
   },
   {
@@ -88,7 +99,8 @@ export const TRACKS: Track[] = [
     title: "อุณหพลศาสตร์และของไหล",
     englishTitle: "Thermal & Fluids",
     gradeRange: "ม.6",
-    description: "ความร้อน ทฤษฎีจลน์ของแก๊ส อุณหพลศาสตร์ ของแข็ง และพลศาสตร์ของไหล",
+    description:
+      "ความร้อน ทฤษฎีจลน์ของแก๊ส อุณหพลศาสตร์ ของแข็ง และพลศาสตร์ของไหล",
     order: 4,
   },
   {
@@ -97,7 +109,8 @@ export const TRACKS: Track[] = [
     title: "ฟิสิกส์แผนใหม่",
     englishTitle: "Modern Physics",
     gradeRange: "ม.6",
-    description: "คลื่นแม่เหล็กไฟฟ้า ฟิสิกส์อะตอม ปรากฏการณ์โฟโตอิเล็กทริก และฟิสิกส์นิวเคลียร์",
+    description:
+      "คลื่นแม่เหล็กไฟฟ้า ฟิสิกส์อะตอม ปรากฏการณ์โฟโตอิเล็กทริก และฟิสิกส์นิวเคลียร์",
     order: 5,
   },
   // Chemistry (5 tracks)
@@ -107,7 +120,8 @@ export const TRACKS: Track[] = [
     title: "พื้นฐานเคมีและโครงสร้างสาร",
     englishTitle: "Fundamentals & Structure",
     gradeRange: "ม.4",
-    description: "ทักษะปฏิบัติการเคมี แบบจำลองอะตอม ตารางธาตุ และพันธะเคมี",
+    description:
+      "ทักษะปฏิบัติการเคมี แบบจำลองอะตอม ตารางธาตุ และพันธะเคมี",
     order: 1,
   },
   {
@@ -125,7 +139,8 @@ export const TRACKS: Track[] = [
     title: "อัตรา สมดุล และกรด-เบส",
     englishTitle: "Kinetics, Equilibrium & Acid-Base",
     gradeRange: "ม.5",
-    description: "อัตราการเกิดปฏิกิริยา ค่าคงที่สมดุล หลักเลอชาเตอลิเอ การคำนวณ pH และการไทเทรต",
+    description:
+      "อัตราการเกิดปฏิกิริยา ค่าคงที่สมดุล หลักเลอชาเตอลิเอ การคำนวณ pH และการไทเทรต",
     order: 3,
   },
   {
@@ -134,7 +149,8 @@ export const TRACKS: Track[] = [
     title: "เคมีไฟฟ้า",
     englishTitle: "Electrochemistry",
     gradeRange: "ม.5",
-    description: "เลขออกซิเดชัน ปฏิกิริยารีดอกซ์ เซลล์กัลวานิก และเซลล์อิเล็กโทรลิติก",
+    description:
+      "เลขออกซิเดชัน ปฏิกิริยารีดอกซ์ เซลล์กัลวานิก และเซลล์อิเล็กโทรลิติก",
     order: 4,
   },
   {
@@ -143,7 +159,8 @@ export const TRACKS: Track[] = [
     title: "เคมีอินทรีย์และพอลิเมอร์",
     englishTitle: "Organic & Polymers",
     gradeRange: "ม.6",
-    description: "หมู่ฟังก์ชัน การเรียกชื่อ IUPAC ไอโซเมอร์ ปฏิกิริยาอินทรีย์ และพอลิเมอร์",
+    description:
+      "หมู่ฟังก์ชัน การเรียกชื่อ IUPAC ไอโซเมอร์ ปฏิกิริยาอินทรีย์ และพอลิเมอร์",
     order: 5,
   },
 ];
@@ -159,29 +176,64 @@ export const LESSONS: LessonItem[] = [
     gradeLevel: "ม.4",
     tags: ["#ม4เทอม1", "#พื้นฐานแน่น", "#ALevel", "#ชีทสรุปPDF"],
     hasMdxContent: false,
-    hasSimulation: true,
   },
   {
-    slug: "projectile-motion",
+    slug: "mechanical-equilibrium",
     trackSlug: "mechanics",
     subjectId: "physics",
-    title: "การเคลื่อนที่แบบโพรเจกไทล์",
-    summary: "การแตกความเร็วแกน x–y ระยะตกไกลสุด จุดสูงสุด และมุมยิงที่เหมาะสม",
+    title: "บทที่ 4 สมดุลกล",
+    summary:
+      "สภาพสมดุล ศูนย์กลางมวล/ศูนย์ถ่วง สมดุลต่อการเลื่อนที่ โมเมนต์ สมดุลต่อการหมุน และเสถียรภาพ",
     gradeLevel: "ม.4",
-    tags: ["#ม4เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
-    hasMdxContent: true,
-    hasSimulation: true,
+    tags: ["#ม4เทอม2", "#พื้นฐานแน่น", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    hasMdxContent: false,
+    hasExtractedContent: true,
+    problemCount: 60,
+    sheetPdfPath: "physics/mechanical-equilibrium.pdf",
   },
   {
     slug: "work-and-energy",
     trackSlug: "mechanics",
     subjectId: "physics",
-    title: "งานและกฎอนุรักษ์พลังงานกล",
-    summary: "งานของแรงคงตัวและไม่คงตัว พลังงานจลน์ พลังงานศักย์ และกำลัง",
+    title: "บทที่ 5 งานและกฎอนุรักษ์พลังงานกล",
+    summary:
+      "งานของแรงคงตัวและไม่คงตัว กำลัง พลังงานจลน์ พลังงานศักย์ และทฤษฎีบทงาน–พลังงานกล",
     gradeLevel: "ม.4",
     tags: ["#ม4เทอม2", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
     hasMdxContent: false,
+    hasExtractedContent: true,
+    problemCount: 60,
+    sheetPdfPath: "physics/work-and-energy.pdf",
+  },
+  {
+    slug: "momentum-and-collisions",
+    trackSlug: "mechanics",
+    subjectId: "physics",
+    title: "บทที่ 6 โมเมนตัมและการชน",
+    summary:
+      "โมเมนตัม การดล กราฟ F-t กฎอนุรักษ์โมเมนตัม และการชนแบบยืดหยุ่น/ไม่ยืดหยุ่น",
+    gradeLevel: "ม.4",
+    tags: ["#ม4เทอม2", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    hasMdxContent: false,
+    hasExtractedContent: true,
+    problemCount: 60,
+    sheetPdfPath: "physics/momentum-and-collisions.pdf",
+  },
+  {
+    slug: "projectile-motion",
+    trackSlug: "mechanics",
+    subjectId: "physics",
+    title: "บทที่ 7 การเคลื่อนที่แนวโค้ง (โพรเจกไทล์และวงกลม)",
+    summary:
+      "การเคลื่อนที่แบบโพรเจกไทล์ การเคลื่อนที่แบบวงกลม แรงสู่ศูนย์กลาง ทางโค้ง และวงกลมแนวดิ่ง",
+    gradeLevel: "ม.4",
+    tags: ["#ม4เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    hasMdxContent: true,
+    hasExtractedContent: true,
+    problemCount: 60,
     hasSimulation: true,
+    simulationKey: "projectile-lab",
+    sheetPdfPath: "physics/projectile-motion.pdf",
   },
   {
     slug: "simple-harmonic-motion",
@@ -192,7 +244,6 @@ export const LESSONS: LessonItem[] = [
     gradeLevel: "ม.5",
     tags: ["#ม5เทอม1", "#ALevel", "#เน้นคำนวณ"],
     hasMdxContent: false,
-    hasSimulation: true,
   },
   {
     slug: "wave-optics-interference",
@@ -211,9 +262,8 @@ export const LESSONS: LessonItem[] = [
     title: "ไฟฟ้ากระแสตรงและกฎของเคอร์ชอฟฟ์",
     summary: "การต่อตัวต้านทาน กฎของโอห์ม กฎของเคอร์ชอฟฟ์ มิเตอร์ และกำลังไฟฟ้า",
     gradeLevel: "ม.5",
-    tags: ["#ม5เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ"],
+    tags: ["#ม5เทอม2", "#ALevel", "#เน้นคำนวณ"],
     hasMdxContent: false,
-    hasSimulation: true,
   },
   {
     slug: "ideal-gas-thermodynamics",
@@ -232,9 +282,8 @@ export const LESSONS: LessonItem[] = [
     title: "ฟิสิกส์อะตอมและปรากฏการณ์โฟโตอิเล็กทริก",
     summary: "แบบจำลองอะตอมของโบร์ ฟังก์ชันงาน ศักย์หยุดยั้ง และความยาวคลื่นเดอบรอยล์",
     gradeLevel: "ม.6",
-    tags: ["#ม6เทอม2", "#ALevel", "#มีSimulation", "#ชีทสรุปPDF"],
+    tags: ["#ม6เทอม2", "#ALevel", "#ชีทสรุปPDF"],
     hasMdxContent: false,
-    hasSimulation: true,
   },
 
   // Chemistry
@@ -245,9 +294,8 @@ export const LESSONS: LessonItem[] = [
     title: "อะตอม การจัดเรียงอิเล็กตรอน และตารางธาตุ",
     summary: "จัดเรียงอิเล็กตรอนในระดับพลังงานย่อย และแนวโน้ม IE, EN, ขนาดอะตอม",
     gradeLevel: "ม.4",
-    tags: ["#ม4เทอม1", "#พื้นฐานแน่น", "#ALevel", "#มีSimulation"],
+    tags: ["#ม4เทอม1", "#พื้นฐานแน่น", "#ALevel"],
     hasMdxContent: false,
-    hasSimulation: true,
   },
   {
     slug: "chemical-bonding-vsepr",
@@ -260,15 +308,34 @@ export const LESSONS: LessonItem[] = [
     hasMdxContent: false,
   },
   {
-    slug: "mole-and-stoichiometry",
+    slug: "mole-and-chemical-formulas",
     trackSlug: "stoichiometry-gases",
     subjectId: "chemistry",
-    title: "โมล สารละลาย และปริมาณสัมพันธ์",
-    summary: "การแปลงหน่วยโมล ความเข้มข้นโมลาร์ การดุลสมการ และสารกำหนดปริมาณ",
+    title: "บทที่ 4 โมลและสูตรเคมี",
+    summary:
+      "มวลอะตอม มวลโมเลกุล โมล ปริมาตรแก๊สที่ STP กฎสัดส่วนคงที่ สูตรเอมพิริคัล และแฟกเตอร์เปลี่ยนหน่วย",
     gradeLevel: "ม.4",
     tags: ["#ม4เทอม2", "#พื้นฐานแน่น", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
     hasMdxContent: false,
+    hasExtractedContent: true,
+    problemCount: 91,
+    sheetPdfPath: "chemistry/mole-and-chemical-formulas.pdf",
+  },
+  {
+    slug: "solutions",
+    trackSlug: "stoichiometry-gases",
+    subjectId: "chemistry",
+    title: "บทที่ 5 สารละลาย",
+    summary:
+      "หน่วยร้อยละ ppm/ppb โมลาริตี โมแลลิตี เศษส่วนโมล การเจือจาง ผสมสารละลาย และสมบัติคอลลิเกทีฟ",
+    gradeLevel: "ม.4",
+    tags: ["#ม4เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    hasMdxContent: false,
+    hasExtractedContent: true,
+    problemCount: 79,
     hasSimulation: true,
+    simulationKey: "dilution-lab",
+    sheetPdfPath: "chemistry/solutions.pdf",
   },
   {
     slug: "gas-laws",
@@ -290,6 +357,8 @@ export const LESSONS: LessonItem[] = [
     tags: ["#ม5เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
     hasMdxContent: true,
     hasSimulation: true,
+    simulationKey: "titration-curve-lab",
+    sheetPdfPath: "chemistry/acid-base-titration.pdf",
   },
   {
     slug: "galvanic-redox",
@@ -320,6 +389,10 @@ export const FILTER_TAGS = [
   "#เน้นคำนวณ",
   "#พื้นฐานแน่น",
 ] as const;
+
+export function isLessonReady(lesson: LessonItem): boolean {
+  return Boolean(lesson.hasMdxContent || lesson.hasExtractedContent);
+}
 
 export function getTrack(subjectId: SubjectId, trackSlug: string): Track | undefined {
   return TRACKS.find(

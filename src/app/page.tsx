@@ -9,10 +9,15 @@ import {
   FlaskConical,
   SlidersHorizontal,
 } from "lucide-react";
-import { LESSONS, SUBJECTS } from "@/data/curriculum";
+import { isLessonReady, LESSONS, SUBJECTS } from "@/data/curriculum";
 
 export default function HomePage() {
-  const readyLessonsCount = LESSONS.filter((l) => l.hasMdxContent).length;
+  const readyLessons = LESSONS.filter((l) => isLessonReady(l));
+  const readyLessonsCount = readyLessons.length;
+  const totalExtractedProblems = readyLessons.reduce(
+    (sum, item) => sum + (item.problemCount ?? 0),
+    0
+  );
 
   return (
     <div className="pb-16">
@@ -22,7 +27,8 @@ export default function HomePage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Phase 1 MVP — โครงสร้างหลักสูตรและระบบแสดงสมการวิทยาศาสตร์
+              พร้อมเรียนแล้ว {readyLessonsCount} บทเรียน • คลังโจทย์{" "}
+              {totalExtractedProblems} ข้อ • 3 Interactive Labs
             </span>
 
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
@@ -50,19 +56,19 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/courses/physics/mechanics/projectile-motion"
+                href="/courses/physics/mechanics/mechanical-equilibrium"
                 className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-800 transition hover:bg-sky-100"
               >
                 <Atom className="h-4 w-4 text-sky-600" />
-                ตัวอย่างบทเรียนฟิสิกส์
+                ฟิสิกส์ บทที่ 4–7 (240 โจทย์)
               </Link>
 
               <Link
-                href="/courses/chemistry/kinetics-equilibrium/acid-base-titration"
+                href="/courses/chemistry/stoichiometry-gases/solutions"
                 className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
               >
                 <FlaskConical className="h-4 w-4 text-emerald-600" />
-                ตัวอย่างบทเรียนเคมี
+                เคมี บทที่ 4–5 (170 โจทย์)
               </Link>
             </div>
           </div>

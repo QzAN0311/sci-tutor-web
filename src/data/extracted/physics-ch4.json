@@ -1,0 +1,1066 @@
+{
+  "subjectId": "physics",
+  "trackSlug": "mechanics",
+  "lessonSlug": "mechanical-equilibrium",
+  "chapterCode": "บทที่ 4",
+  "title": "สมดุลกล",
+  "subtitle": "สภาพสมดุล ศูนย์กลางมวล/ศูนย์ถ่วง สมดุลต่อการเลื่อนที่ โมเมนต์ สมดุลต่อการหมุน และเสถียรภาพ",
+  "gradeLevel": "ม.4",
+  "noteFormat": "html",
+  "sections": [
+    {
+      "id": "4.1",
+      "code": "4.1",
+      "shortTitle": "4.1 สมดุลกล",
+      "title": "4.1 สมดุลกล (Mechanical Equilibrium)",
+      "subtitle": "หัวข้อที่ 4.1",
+      "notesHtml": "<p>\r\n            ตามหลักสูตร สสวท. <strong>\"สมดุลกล\"</strong> หมายถึง สภาพที่วัตถุรักษาสภาพการเคลื่อนที่ให้คงเดิม กล่าวคือ\r\n            วัตถุอยู่นิ่ง (<strong>สมดุลสถิต:</strong> <span class=\"math vec\">v</span> = 0, <span class=\"math\">&omega;</span> = 0)\r\n            หรือเคลื่อนที่ด้วยความเร็วคงตัวและอัตราการหมุนคงตัว (<strong>สมดุลจลน์</strong>)\r\n          </p>\r\n\r\n          <p><strong>เงื่อนไขของสมดุลกลสมบูรณ์ (2 เงื่อนไข)</strong></p>\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>1) สมดุลต่อการเลื่อนที่</strong></p>\r\n              <div class=\"formula-box math\">\r\n                &Sigma;<span class=\"vec\">F</span> = 0\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>2) สมดุลต่อการหมุน</strong></p>\r\n              <div class=\"formula-box math\">\r\n                &Sigma;<span class=\"vec\">M</span> = 0\r\n              </div>\r\n            </div>\r\n          </div>\r\n\r\n          <div class=\"condition-grid\">\r\n            <div class=\"cond-box cond-info\">\r\n              <strong>สมดุลสถิต (Static Equilibrium)</strong>\r\n              วัตถุหยุดนิ่งอยู่กับที่ เช่น หนังสือวางบนโต๊ะ โคมไฟแขวนนิ่ง หรือบันไดพาดผนัง\r\n            </div>\r\n            <div class=\"cond-box cond-pos\">\r\n              <strong>สมดุลจลน์ (Dynamic Equilibrium)</strong>\r\n              วัตถุเคลื่อนที่เป็นเส้นตรงด้วยความเร็วคงตัว (<span class=\"math\">a = 0</span>) เช่น รถยนต์แล่นด้วยความเร็วคงที่\r\n            </div>\r\n            <div class=\"cond-box cond-zero\">\r\n              <strong>ต้องครบทั้ง 2 เงื่อนไข</strong>\r\n              หาก <span class=\"math\">&Sigma;F = 0</span> แต่ <span class=\"math\">&Sigma;M &ne; 0</span> วัตถุจะยังหมุนอยู่ได้ (เช่น แรงคู่ควบ)\r\n            </div>\r\n          </div>"
+    },
+    {
+      "id": "4.2",
+      "code": "4.2",
+      "shortTitle": "4.2 ศูนย์กลางมวลและศูนย์ถ่วง",
+      "title": "4.2 ศูนย์กลางมวลและศูนย์ถ่วง (C.M. and C.G.)",
+      "subtitle": "หัวข้อที่ 4.2",
+      "notesHtml": "<p>\r\n            <strong>ศูนย์กลางมวล (Center of Mass: C.M.)</strong> คือ ตำแหน่งเสมือนจุดที่รวมมวลทั้งหมดของวัตถุหรือระบบอนุภาคเอาไว้\r\n            ส่วน <strong>ศูนย์ถ่วง (Center of Gravity: C.G.)</strong> คือ ตำแหน่งจุดที่แรงโน้มถ่วงลัพธ์ (น้ำหนักทั้งหมดของวัตถุ) กระทำผ่าน\r\n            ในบริเวณที่มีสนามโน้มถ่วงสม่ำเสมอ จุด C.M. และ C.G. จะอยู่ที่<strong>ตำแหน่งเดียวกัน</strong>\r\n          </p>\r\n\r\n          <div class=\"formula-box math\">\r\n            <i>x</i><sub>cm</sub> = <span class=\"frac\"><span class=\"num\">&Sigma;<i>m</i><sub>i</sub><i>x</i><sub>i</sub></span><span class=\"den\">&Sigma;<i>m</i><sub>i</sub></span></span>\r\n            &nbsp;&nbsp;,&nbsp;&nbsp;\r\n            <i>y</i><sub>cm</sub> = <span class=\"frac\"><span class=\"num\">&Sigma;<i>m</i><sub>i</sub><i>y</i><sub>i</sub></span><span class=\"den\">&Sigma;<i>m</i><sub>i</sub></span></span>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong>สำหรับวัตถุที่มีความหนาแน่นสม่ำเสมอและสมมาตร:</strong> จุด C.M. / C.G. จะอยู่ที่จุดศูนย์กลางเรขาคณิตของวัตถุ</li>\r\n            <li><strong>ข้อสังเกตสำคัญ:</strong> จุดศูนย์กลางมวลไม่จำเป็นต้องอยู่ภายในเนื้อวัตถุเสมอไป เช่น ห่วงยาง รูปตัว U หรือบูมเมอแรง มีจุด C.M. อยู่นอกเนื้อวัตถุ</li>\r\n          </ul>"
+    },
+    {
+      "id": "4.3",
+      "code": "4.3",
+      "shortTitle": "4.3 สมดุลต่อการเลื่อนที่",
+      "title": "4.3 สมดุลต่อการเลื่อนที่ (Translational Equilibrium)",
+      "subtitle": "หัวข้อที่ 4.3",
+      "notesHtml": "<p>\r\n            เกิดขึ้นเมื่อแรงลัพธ์ที่กระทำต่อวัตถุเป็นศูนย์ ทำให้ความเร่งเป็นศูนย์ สามารถแตกแรงเข้าสู่แกนตั้งฉากเพื่อคำนวณได้ดังนี้:\r\n          </p>\r\n\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>วิธีแยกองค์ประกอบตามแกน X และ Y</strong></p>\r\n              <div class=\"formula-box math\">\r\n                &Sigma;<i>F</i><sub>x</sub> = 0 &nbsp;และ&nbsp; &Sigma;<i>F</i><sub>y</sub> = 0\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>ทฤษฎีของลามี (เมื่อมีแรง 3 แรงร่วมจุด)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <span class=\"frac\"><span class=\"num\"><i>F</i><sub>1</sub></span><span class=\"den\">sin &alpha;</span></span>\r\n                = <span class=\"frac\"><span class=\"num\"><i>F</i><sub>2</sub></span><span class=\"den\">sin &beta;</span></span>\r\n                = <span class=\"frac\"><span class=\"num\"><i>F</i><sub>3</sub></span><span class=\"den\">sin &gamma;</span></span>\r\n              </div>\r\n            </div>\r\n          </div>\r\n          <p style=\"font-size:0.93rem;color:var(--text-muted);\">\r\n            หมายเหตุ: เมื่อมีแรง 3 แรงกระทำต่อวัตถุแล้วสมดุล แนวแรงทั้ง 3 จะต้อง<strong>พบกันที่จุดเดียว</strong> (หรือขนานกัน) และสามารถนำมาต่อกันเป็นรูปสามเหลี่ยมปิดได้พอดี\r\n          </p>\r\n\r\n          <!-- ภาพที่ 1 แบบโต้ตอบได้ (สมดุลเชือก 2 เส้นสมมาตร) -->"
+    },
+    {
+      "id": "4.4",
+      "code": "4.4",
+      "shortTitle": "4.4 สมดุลต่อการหมุน",
+      "title": "4.4 สมดุลต่อการหมุน (Rotational Equilibrium)",
+      "subtitle": "หัวข้อที่ 4.4",
+      "notesHtml": "<h3>4.4.1 โมเมนต์ของแรง (Moment of Force: M)</h3>\r\n          <p>\r\n            <strong>โมเมนต์ของแรง</strong> คือ ผลของแรงที่ทำให้วัตถุหมุนรอบจุดหมุน มีค่าเท่ากับผลคูณของขนาดแรงกับระยะทางที่วัดจากจุดหมุนไปตั้งฉากกับแนวแรง:\r\n          </p>\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <div class=\"formula-box math\">\r\n                <i>M</i> = <i>F</i> &middot; &ell; = <i>F</i> &middot; <i>r</i> sin(&theta;)\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <div class=\"formula-box math\">\r\n                &Sigma;<i>M</i><sub>ทวนเข็ม</sub> = &Sigma;<i>M</i><sub>ตามเข็ม</sub>\r\n              </div>\r\n            </div>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong>M</strong> = โมเมนต์ของแรง (นิวตัน&middot;เมตร, N&middot;m)</li>\r\n            <li><strong>&ell;</strong> = ระยะตั้งฉากจากจุดหมุนถึงแนวแรง (m) — หากแนวแรงผ่านจุดหมุนพอดี (&ell; = 0) จะไม่เกิดโมเมนต์ (M = 0)</li>\r\n          </ul>\r\n\r\n          <!-- ภาพที่ 2 แบบโต้ตอบได้ (คานกระดกสมดุลโมเมนต์) -->\r\n          \r\n\r\n          <h3>4.4.2 โมเมนต์ของแรงคู่ควบ (Moment of a Couple: M<sub>c</sub>)</h3>\r\n          <p>\r\n            <strong>แรงคู่ควบ</strong> คือ แรง 2 แรงที่มีขนาดเท่ากัน ทิศทางตรงข้ามกัน และอยู่ในแนวขนานกันแต่ไม่เป็นเส้นตรงเดียวกัน (เช่น การหมุนพวงมาลัยรถยนต์ หรือการบิดก๊อกน้ำ)\r\n            ส่งผลให้ <strong>แรงลัพธ์เป็นศูนย์ (<span class=\"math\">&Sigma;F = 0</span>)</strong> แต่วัตถุยังคงหมุนได้ด้วยโมเมนต์ของแรงคู่ควบ:\r\n          </p>\r\n          <div class=\"formula-box math\">\r\n            <i>M</i><sub>c</sub> = <i>F</i> &middot; <i>d</i>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong>d</strong> = ระยะห่างตั้งฉากระหว่างแนวแรงทั้งสอง (m)</li>\r\n          </ul>"
+    },
+    {
+      "id": "4.5",
+      "code": "4.5",
+      "shortTitle": "4.5 เสถียรภาพของวัตถุและการประยุกต์",
+      "title": "4.5 เสถียรภาพของวัตถุและการประยุกต์ (Stability of Objects)",
+      "subtitle": "หัวข้อที่ 4.5",
+      "notesHtml": "<p>\r\n            <strong>เสถียรภาพของวัตถุ</strong> คือ ความสามารถในการทรงตัวของวัตถุให้อยู่ในสมดุลได้เมื่อถูกรบกวนให้เบี่ยงเบนเล็กน้อย\r\n            ขึ้นอยู่กับ 2 ปัจจัยหลัก ได้แก่ <strong>(1) ความสูงของจุดศูนย์ถ่วง (C.G. ยิ่งต่ำยิ่งมั่นคง)</strong> และ <strong>(2) พื้นที่ฐานรองรับ (ฐานยิ่งกว้างยิ่งไม่ล้มง่าย)</strong>\r\n          </p>\r\n\r\n          <div class=\"condition-grid\">\r\n            <div class=\"cond-box cond-pos\">\r\n              <strong>1. สมดุลเสถียร (Stable)</strong>\r\n              เมื่อเอียงเล็กน้อย จุด C.G. จะ<strong>สูงขึ้น</strong> และแนวแรงน้ำหนักยังคงตกในฐาน ทำให้วัตถุกลับมาตั้งตรงได้ (เช่น กรวยตั้งบนฐานกว้าง)\r\n            </div>\r\n            <div class=\"cond-box cond-neg\">\r\n              <strong>2. สมดุลไม่เสถียร (Unstable)</strong>\r\n              เมื่อเอียงเล็กน้อย จุด C.G. จะ<strong>ต่ำลง</strong> และหลุดออกนอกฐานอย่างรวดเร็ว ทำให้วัตถุล้มคว่ำ (เช่น กรวยตั้งบนปลายแหลม)\r\n            </div>\r\n            <div class=\"cond-box cond-info\">\r\n              <strong>3. สมดุลสะเทิน (Neutral)</strong>\r\n              เมื่อขยับหรือกลิ้งไป ระดับความสูงของจุด C.G. <strong>คงเดิม</strong> และทรงตัวอยู่ได้ ณ ตำแหน่งใหม่ (เช่น ลูกบอลบนพื้นราบ)\r\n            </div>\r\n          </div>\r\n\r\n          <div class=\"info-callout\">\r\n            <strong>หลักการตัดสินว่า \"ล้ม\" หรือ \"ไม่ล้ม\" และ \"ไถลก่อนหรือล้มก่อน\":</strong>\r\n            ให้ลากเส้นแนวดิ่งจากจุด C.G. ลงสู่พื้น — ถ้าแนว C.G. <strong>ยังตกอยู่ในฐาน</strong> วัตถุจะไม่ล้ม; ถ้าแนว C.G. <strong>ตกออกนอกขอบฐาน</strong>\r\n            (<span class=\"math\">tan &alpha; &gt; b / h</span>) วัตถุจะพลิกล้มทันที\r\n            ส่วนการผลักวัตถุบนพื้นที่มีความเสียดทาน ให้เปรียบเทียบแรงเริ่มไถล (<span class=\"math\">F<sub>ไถล</sub> = &mu;<sub>s</sub>N</span>) กับแรงเริ่มล้ม (<span class=\"math\">F<sub>ล้ม</sub> = W(b/2) / y</span>) ค่าใดน้อยกว่าจะเกิดเหตุการณ์นั้นก่อน\r\n          </div>\r\n\r\n          <!-- ภาพที่ 3 แบบโต้ตอบได้ (เสถียรภาพและการล้มบนพื้นเอียง) -->"
+    }
+  ],
+  "problemSets": [
+    {
+      "id": "set1",
+      "label": "ชุดที่ 1 (พื้นฐาน สสวท.)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch4",
+          "heading": "บทที่ 4 สมดุลกล — ชุดที่ 1 (พื้นฐาน สสวท.)",
+          "problems": [
+            {
+              "id": "ch4-set1-1",
+              "num": "1",
+              "badge": "ศูนย์กลางมวล (1 มิติ)",
+              "topicLabel": "ศูนย์กลางมวล (1 มิติ)",
+              "promptHtml": "มวล 2 กิโลกรัม วางอยู่ที่ตำแหน่ง x = 0 เมตร และมวล 6 กิโลกรัม วางอยู่ที่ตำแหน่ง x = 4 เมตร จงหาตำแหน่งของจุดศูนย์กลางมวล (x_cm) ของระบบนี้",
+              "expectedAnswer": 3,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 2 kg (x<sub>1</sub> = 0 m), m<sub>2</sub> = 6 kg (x<sub>2</sub> = 4 m)",
+              "formulaHtml": "x<sub>cm</sub> = (m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub>) / (m<sub>1</sub> + m<sub>2</sub>)",
+              "stepsHtml": [
+                "แทนค่าลงในสมการหาตำแหน่งจุดศูนย์กลางมวล: x<sub>cm</sub> = [(2 &times; 0) + (6 &times; 4)] / (2 + 6)",
+                "x<sub>cm</sub> = (0 + 24) / 8 = 3 m (อยู่ใกล้ก้อนที่มีมวลมากกว่า)"
+              ],
+              "finalAnswer": "3 เมตร (m)"
+            },
+            {
+              "id": "ch4-set1-2",
+              "num": "2",
+              "badge": "ศูนย์กลางมวล (3 ก้อน)",
+              "topicLabel": "ศูนย์กลางมวล (3 ก้อน)",
+              "promptHtml": "วัตถุ 3 ก้อนมีมวล 1, 2 และ 2 กิโลกรัม วางเรียงบนแกน x ที่ตำแหน่ง x = 1, 3 และ 6 เมตร ตามลำดับ จุดศูนย์กลางมวลของระบบนี้อยู่ที่ตำแหน่ง x กี่เมตร",
+              "expectedAnswer": 3.8,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 1 kg (x<sub>1</sub> = 1 m), m<sub>2</sub> = 2 kg (x<sub>2</sub> = 3 m), m<sub>3</sub> = 2 kg (x<sub>3</sub> = 6 m)",
+              "formulaHtml": "x<sub>cm</sub> = &Sigma;(m<sub>i</sub>x<sub>i</sub>) / &Sigma;m<sub>i</sub>",
+              "stepsHtml": [
+                "คำนวณผลรวม m<sub>i</sub>x<sub>i</sub> = (1 &times; 1) + (2 &times; 3) + (2 &times; 6) = 1 + 6 + 12 = 19 kg&middot;m",
+                "คำนวณมวลรวม &Sigma;m<sub>i</sub> = 1 + 2 + 2 = 5 kg",
+                "จะได้ x<sub>cm</sub> = 19 / 5 = 3.8 m"
+              ],
+              "finalAnswer": "3.8 เมตร (m)"
+            },
+            {
+              "id": "ch4-set1-3",
+              "num": "3",
+              "badge": "สมดุลต่อการเลื่อนที่ (แนวดิ่ง)",
+              "topicLabel": "สมดุลต่อการเลื่อนที่ (แนวดิ่ง)",
+              "promptHtml": "โคมไฟมวล 4 กิโลกรัม แขวนอยู่นิ่งกับเพดานด้วยสายเคเบิลเส้นเดียวในแนวดิ่ง จงหาขนาดของแรงดึงในสายเคเบิล (กำหนด g = 10 m/s²)",
+              "expectedAnswer": 40,
+              "unit": "N",
+              "givenHtml": "m = 4 kg, g = 10 m/s², โคมไฟอยู่นิ่งในสมดุล (&Sigma;F<sub>y</sub> = 0)",
+              "formulaHtml": "&Sigma;F<sub>y</sub> = 0 &rArr; T = mg",
+              "stepsHtml": [
+                "โคมไฟอยู่นิ่ง แรงดึงขึ้น (T) ต้องมีขนาดเท่ากับน้ำหนักที่ดึงลง (mg)",
+                "T = 4 &times; 10 = 40 N"
+              ],
+              "finalAnswer": "40 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-4",
+              "num": "4",
+              "badge": "สมดุลเชือก 2 เส้นสมมาตร",
+              "topicLabel": "สมดุลเชือก 2 เส้นสมมาตร",
+              "promptHtml": "แขวนป้ายไฟหนัก 100 นิวตัน ด้วยเชือกเบา 2 เส้นที่เหมือนกัน โดยเชือกแต่ละเส้นทำมุม 30 องศากับแนวระดับของเพดาน เชือกแต่ละเส้นมีความตึงกี่นิวตัน (sin 30° = 0.5)",
+              "expectedAnswer": 100,
+              "unit": "N",
+              "givenHtml": "W = 100 N, มุมกับเพดาน &theta; = 30°, เชือกสมมาตร (T<sub>1</sub> = T<sub>2</sub> = T)",
+              "formulaHtml": "&Sigma;F<sub>y</sub> = 0 &rArr; 2T sin(&theta;) = W",
+              "stepsHtml": [
+                "แตกแรงดึงเชือกทั้งสองเส้นเข้าสู่แนวดิ่งได้ T sin 30° ทั้งสองเส้น รวมเป็น 2T sin 30°",
+                "สมดุลในแนวดิ่ง: 2T sin(30°) = 100",
+                "2T &times; 0.5 = 100 &rArr; T = 100 N"
+              ],
+              "finalAnswer": "100 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-5",
+              "num": "5",
+              "badge": "สมดุลแรง 3 แรง",
+              "topicLabel": "สมดุลแรง 3 แรง",
+              "promptHtml": "แขวนวัตถุมวล 6 กิโลกรัม ด้วยเชือกในแนวดิ่ง จากนั้นออกแรง F ดึงวัตถุในแนวระดับจนกระทั่งเชือกเอียงทำมุม 37 องศากับแนวดิ่งและหยุดนิ่ง จงหาขนาดของแรง F (tan 37° = 3/4, g = 10 m/s²)",
+              "expectedAnswer": 45,
+              "unit": "N",
+              "givenHtml": "m = 6 kg (W = 60 N), &theta; = 37° กับแนวดิ่ง, tan 37° = 3/4",
+              "formulaHtml": "&Sigma;F<sub>x</sub> = 0: F = T sin 37° และ &Sigma;F<sub>y</sub> = 0: W = T cos 37° &rArr; F = W tan 37°",
+              "stepsHtml": [
+                "ตั้งสมการสมดุล 2 แกน: (1) F = T sin 37° และ (2) W = T cos 37°",
+                "นำสมการ (1) หารด้วย (2): F / W = tan 37° &rArr; F = W tan 37°",
+                "แทนค่า: F = 60 &times; (3/4) = 45 N"
+              ],
+              "finalAnswer": "45 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-6",
+              "num": "6",
+              "badge": "ทฤษฎีของลามี (เชือกตั้งฉาก)",
+              "topicLabel": "ทฤษฎีของลามี (เชือกตั้งฉาก)",
+              "promptHtml": "วัตถุหนัก 100 นิวตัน แขวนด้วยเชือก 2 เส้น โดยเชือก T₁ ทำมุม 53 องศากับเพดาน และเชือก T₂ ทำมุม 37 องศากับเพดาน (ดังรูป ทำให้เชือกทั้งสองตั้งฉากกันพอดี) จงหาขนาดแรงตึงเชือก T₁ (sin 37° = 0.6, cos 37° = 0.8)",
+              "expectedAnswer": 80,
+              "unit": "N",
+              "givenHtml": "W = 100 N, T<sub>1</sub> ทำมุม 53° กับเพดาน, T<sub>2</sub> ทำมุม 37° กับเพดาน",
+              "formulaHtml": "ทฤษฎีของลามี: T<sub>1</sub> / sin(90° + 37°) = W / sin(90°)",
+              "stepsHtml": [
+                "มุมระหว่าง T<sub>1</sub> กับ T<sub>2</sub> คือ 180° &minus; (53° + 37°) = 90°",
+                "มุมตรงข้ามแรง T<sub>1</sub> (ระหว่าง T<sub>2</sub> กับ W) คือ 90° + 37° = 127° (โดย sin 127° = cos 37° = 0.8)",
+                "ใช้ทฤษฎีของลามี: T<sub>1</sub> / sin 127° = 100 / sin 90° &rArr; T<sub>1</sub> = 100 &times; 0.8 = 80 N",
+                "(หรือแยกแกน: T<sub>1</sub> cos 53° = T<sub>2</sub> cos 37° และ T<sub>1</sub> sin 53° + T<sub>2</sub> sin 37° = 100 จะได้ T<sub>1</sub> = 80 N เท่ากัน)"
+              ],
+              "finalAnswer": "80 นิวตัน (N)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:360px;\">\n        <svg viewBox=\"0 0 300 185\" width=\"100%\" height=\"165\" aria-label=\"แผนภาพเชือก 2 เส้น ข้อ 6\">\n          <line x1=\"30\" y1=\"22\" x2=\"270\" y2=\"22\" stroke=\"#0f172a\" stroke-width=\"4\" />\n          <line x1=\"85\" y1=\"22\" x2=\"145\" y2=\"105\" stroke=\"#2563eb\" stroke-width=\"2.5\" />\n          <line x1=\"235\" y1=\"22\" x2=\"145\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"2.5\" />\n          <line x1=\"145\" y1=\"105\" x2=\"145\" y2=\"132\" stroke=\"#0f172a\" stroke-width=\"2.5\" />\n          <rect x=\"122\" y=\"132\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1e3a8a\" stroke-width=\"2\" />\n          <text x=\"145\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">100 N</text>\n          <text x=\"108\" y=\"42\" font-size=\"11\" font-weight=\"600\" fill=\"#1d4ed8\">53°</text>\n          <text x=\"195\" y=\"42\" font-size=\"11\" font-weight=\"600\" fill=\"#b91c1c\">37°</text>\n          <text x=\"95\" y=\"76\" font-size=\"12\" font-weight=\"700\" fill=\"#1d4ed8\">T₁</text>\n          <text x=\"200\" y=\"76\" font-size=\"12\" font-weight=\"700\" fill=\"#b91c1c\">T₂</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch4-set1-7",
+              "num": "7",
+              "badge": "สมดุลบนพื้นเอียงลื่น",
+              "topicLabel": "สมดุลบนพื้นเอียงลื่น",
+              "promptHtml": "วางกล่องมวล 10 กิโลกรัม บนพื้นเอียงที่ไม่มีแรงเสียดทานซึ่งทำมุม 30 องศากับแนวระดับ โดยมีเชือกรั้งกล่องขนานกับพื้นเอียงให้หยุดนิ่ง จงหาแรงดึงในเส้นเชือก (g = 10 m/s², sin 30° = 0.5)",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "m = 10 kg, &theta; = 30°, พื้นเอียงลื่น (f = 0), g = 10 m/s²",
+              "formulaHtml": "&Sigma;F<sub>ขนานพื้นเอียง</sub> = 0 &rArr; T = mg sin(&theta;)",
+              "stepsHtml": [
+                "แตกแรงน้ำหนัก mg เข้าสู่แนวขนานกับพื้นเอียงจะได้ mg sin 30° ทิศลงตามพื้นเอียง",
+                "เมื่อกล่องสมดุล แรงดึงเชือก T ต้องเท่ากับแรงฉุดลงตามพื้นเอียง: T = mg sin 30°",
+                "แทนค่า: T = 10 &times; 10 &times; 0.5 = 50 N"
+              ],
+              "finalAnswer": "50 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-8",
+              "num": "8",
+              "badge": "โมเมนต์ของแรง (ตั้งฉาก)",
+              "topicLabel": "โมเมนต์ของแรง (ตั้งฉาก)",
+              "promptHtml": "ออกแรง 40 นิวตัน ผลักบานประตูในทิศตั้งฉากกับบานประตู ณ ตำแหน่งที่อยู่ห่างจากบานพับ 0.75 เมตร จงหาขนาดของโมเมนต์ของแรงที่เกิดขึ้น",
+              "expectedAnswer": 30,
+              "unit": "N·m",
+              "givenHtml": "F = 40 N, ระยะตั้งฉากจากจุดหมุน &ell; = 0.75 m",
+              "formulaHtml": "M = F &middot; &ell;",
+              "stepsHtml": [
+                "แนวแรงตั้งฉากกับบานประตูพอดี จึงใช้สูตร M = F &middot; &ell; ได้โดยตรง",
+                "แทนค่า: M = 40 &times; 0.75 = 30 N&middot;m"
+              ],
+              "finalAnswer": "30 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set1-9",
+              "num": "9",
+              "badge": "โมเมนต์ของแรง (ทำมุม)",
+              "topicLabel": "โมเมนต์ของแรง (ทำมุม)",
+              "promptHtml": "ใช้ประแจยาว 0.4 เมตร ขันนอตโดยออกแรง 50 นิวตัน ทำมุม 30 องศากับแนวด้ามประแจ จงหาขนาดของโมเมนต์ที่กระทำต่อนอต (sin 30° = 0.5)",
+              "expectedAnswer": 10,
+              "unit": "N·m",
+              "givenHtml": "r = 0.4 m, F = 50 N, &theta; = 30°",
+              "formulaHtml": "M = F &middot; r &middot; sin(&theta;)",
+              "stepsHtml": [
+                "แตกแรงเข้าสู่แนวตั้งฉากกับด้ามประแจ จะได้องค์ประกอบ F sin 30°",
+                "คำนวณโมเมนต์: M = 50 &times; 0.4 &times; sin(30°) = 20 &times; 0.5 = 10 N&middot;m"
+              ],
+              "finalAnswer": "10 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set1-10",
+              "num": "10",
+              "badge": "สมดุลต่อการหมุน (คานกระดก)",
+              "topicLabel": "สมดุลต่อการหมุน (คานกระดก)",
+              "promptHtml": "คานเบายาววางพาดบนจุดหมุนตรงกลาง ทางด้านซ้ายวางน้ำหนัก 60 นิวตัน ห่างจากจุดหมุน 2 เมตร จะต้องวางน้ำหนัก 40 นิวตัน ทางด้านขวาห่างจากจุดหมุนกี่เมตรคานจึงจะสมดุลในแนวระดับ",
+              "expectedAnswer": 3,
+              "unit": "m",
+              "givenHtml": "F<sub>1</sub> = 60 N, &ell;<sub>1</sub> = 2 m (ทวนเข็ม), F<sub>2</sub> = 40 N (ตามเข็ม)",
+              "formulaHtml": "&Sigma;M<sub>ทวน</sub> = &Sigma;M<sub>ตาม</sub> &rArr; F<sub>1</sub>&ell;<sub>1</sub> = F<sub>2</sub>&ell;<sub>2</sub>",
+              "stepsHtml": [
+                "ตั้งสมการสมดุลต่อการหมุน: 60 &times; 2 = 40 &times; &ell;<sub>2</sub>",
+                "120 = 40 &ell;<sub>2</sub> &rArr; &ell;<sub>2</sub> = 120 / 40 = 3 m"
+              ],
+              "finalAnswer": "3 เมตร (m)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:380px;\">\n        <svg viewBox=\"0 0 320 150\" width=\"100%\" height=\"135\" aria-label=\"คานกระดก ข้อ 10\">\n          <line x1=\"35\" y1=\"75\" x2=\"285\" y2=\"75\" stroke=\"#1e3a8a\" stroke-width=\"6\" stroke-linecap=\"round\" />\n          <polygon points=\"150,78 138,108 162,108\" fill=\"#64748b\" />\n          <line x1=\"25\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#0f172a\" stroke-width=\"2.5\" />\n          <rect x=\"62\" y=\"45\" width=\"36\" height=\"27\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"2\" />\n          <text x=\"80\" y=\"63\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">60 N</text>\n          <rect x=\"232\" y=\"45\" width=\"36\" height=\"27\" rx=\"4\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\" />\n          <text x=\"250\" y=\"63\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">40 N</text>\n          <text x=\"115\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1d4ed8\">2 m</text>\n          <text x=\"200\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#b91c1c\">ℓ₂ = ?</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch4-set1-11",
+              "num": "11",
+              "badge": "คานสม่ำเสมอมีน้ำหนัก",
+              "topicLabel": "คานสม่ำเสมอมีน้ำหนัก",
+              "promptHtml": "คานสม่ำเสมอยาว 4 เมตร หนัก 80 นิวตัน มีบานพับยึดที่ปลายด้านซ้าย แขวนน้ำหนัก 60 นิวตัน ห่างจากปลายซ้าย 3 เมตร และใช้เชือกดึงขึ้นในแนวดิ่งที่ปลายด้านขวาให้คานวางตัวในแนวระดับ จงหาแรงดึงเชือก",
+              "expectedAnswer": 85,
+              "unit": "N",
+              "givenHtml": "L = 4 m, W<sub>คาน</sub> = 80 N (จุดกึ่งกลาง 2 m), W<sub>ถ่วง</sub> = 60 N (ที่ 3 m), เชือกที่ 4 m",
+              "formulaHtml": "เทคโมเมนต์รอบจุดหมุนปลายซ้าย: &Sigma;M<sub>ทวน</sub> = &Sigma;M<sub>ตาม</sub>",
+              "stepsHtml": [
+                "น้ำหนักคาน 80 N กระทำที่กึ่งกลางคาน (ห่างปลายซ้าย 2 m) และน้ำหนักถ่วง 60 N อยู่ที่ 3 m ทั้งคู่สร้างโมเมนต์ตามเข็ม",
+                "โมเมนต์ทวนเข็มจากแรงดึงเชือก: T &times; 4",
+                "ตั้งสมการ: T &times; 4 = (80 &times; 2) + (60 &times; 3) = 160 + 180 = 340",
+                "T = 340 / 4 = 85 N"
+              ],
+              "finalAnswer": "85 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-12",
+              "num": "12",
+              "badge": "คานบนเสารับ 2 ต้น (สะพาน)",
+              "topicLabel": "คานบนเสารับ 2 ต้น (สะพาน)",
+              "promptHtml": "สะพานไม้สม่ำเสมอยาว 6 เมตร หนัก 400 นิวตัน วางพาดบนเสารับน้ำหนัก A และ B ที่ปลายทั้งสองข้าง มีคนหนัก 600 นิวตัน ยืนอยู่ห่างจากเสา A เป็นระยะ 2 เมตร จงหาแรงปฏิกิริยาที่เสา B กระทำต่อสะพาน",
+              "expectedAnswer": 400,
+              "unit": "N",
+              "givenHtml": "L = 6 m, W<sub>สะพาน</sub> = 400 N (ที่ 3 m), W<sub>คน</sub> = 600 N (ที่ 2 m จาก A)",
+              "formulaHtml": "เลือกจุดหมุนที่เสา A: &Sigma;M<sub>ทวน</sub> = &Sigma;M<sub>ตาม</sub>",
+              "stepsHtml": [
+                "เลือกจุดหมุนที่เสา A เพื่อตัดตัวแปรแรง N<sub>A</sub> ออก",
+                "โมเมนต์ทวนเข็มจากเสา B: N<sub>B</sub> &times; 6",
+                "โมเมนต์ตามเข็มจากน้ำหนักสะพานและคน: (400 &times; 3) + (600 &times; 2) = 1,200 + 1,200 = 2,400 N&middot;m",
+                "ดังนั้น N<sub>B</sub> &times; 6 = 2,400 &rArr; N<sub>B</sub> = 400 N"
+              ],
+              "finalAnswer": "400 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-13",
+              "num": "13",
+              "badge": "หาตำแหน่งจุดหมุนของคาน",
+              "topicLabel": "หาตำแหน่งจุดหมุนของคาน",
+              "promptHtml": "คานสม่ำเสมอยาว 5 เมตร หนัก 100 นิวตัน แขวนวัตถุหนัก 150 นิวตัน ไว้ที่ปลายด้านซ้าย จะต้องวางจุดหมุนไว้ห่างจากปลายด้านซ้ายกี่เมตรคานจึงจะสมดุลในแนวระดับ",
+              "expectedAnswer": 1,
+              "unit": "m",
+              "givenHtml": "L = 5 m, W<sub>คาน</sub> = 100 N (จุด C.G. ห่างปลายซ้าย 2.5 m), W<sub>ซ้าย</sub> = 150 N",
+              "formulaHtml": "&Sigma;M<sub>ทวน</sub> = &Sigma;M<sub>ตาม</sub> (รอบจุดหมุนที่ระยะ x จากปลายซ้าย)",
+              "stepsHtml": [
+                "ให้จุดหมุนอยู่ห่างจากปลายซ้าย x เมตร ดังนั้นจุด C.G. ของคานจะอยู่ทางขวาของจุดหมุนเป็นระยะ (2.5 &minus; x) เมตร",
+                "สมดุลโมเมนต์รอบจุดหมุน: 150 &times; x = 100 &times; (2.5 &minus; x)",
+                "150x = 250 &minus; 100x &rArr; 250x = 250 &rArr; x = 1 m"
+              ],
+              "finalAnswer": "1 เมตร (m)"
+            },
+            {
+              "id": "ch4-set1-14",
+              "num": "14",
+              "badge": "คานติดบานพับและสายเคเบิล",
+              "topicLabel": "คานติดบานพับและสายเคเบิล",
+              "promptHtml": "คานเบายาว 4 เมตร ยึดปลายซ้ายติดกับผนังด้วยบานพับ และยึดปลายขวาด้วยสายเคเบิลที่ดึงเฉียงขึ้นทำมุม 30 องศากับแนวคาน หากแขวนป้ายหนัก 120 นิวตัน ที่ปลายด้านขวา จงหาแรงดึงในสายเคเบิล (sin 30° = 0.5)",
+              "expectedAnswer": 240,
+              "unit": "N",
+              "givenHtml": "L = 4 m, W = 120 N (ที่ปลายขวา), สายเคเบิลทำมุม &theta; = 30° กับคาน",
+              "formulaHtml": "เทคโมเมนต์รอบบานพับ: (T sin 30°) &middot; L = W &middot; L",
+              "stepsHtml": [
+                "แตกแรงดึงสายเคเบิลเข้าสู่แนวตั้งฉากกับคานได้ T sin 30° ณ ระยะห่าง 4 m จากบานพับ",
+                "สมดุลต่อการหมุนรอบบานพับ: (T sin 30°) &times; 4 = 120 &times; 4",
+                "ตัด 4 ทั้งสองข้าง: T &times; 0.5 = 120 &rArr; T = 240 N"
+              ],
+              "finalAnswer": "240 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-15",
+              "num": "15",
+              "badge": "โมเมนต์ของแรงคู่ควบ",
+              "topicLabel": "โมเมนต์ของแรงคู่ควบ",
+              "promptHtml": "คนขับรถใช้สองมือหมุนพวงมาลัยรถยนต์ที่มีเส้นผ่านศูนย์กลาง 0.4 เมตร โดยออกแรงคู่ควบข้างละ 25 นิวตัน ในทิศขนานกันแต่ตรงข้ามกัน จงหาโมเมนต์ของแรงคู่ควบที่เกิดขึ้น",
+              "expectedAnswer": 10,
+              "unit": "N·m",
+              "givenHtml": "ระยะห่างระหว่างแนวแรง d = 0.4 m, ขนาดแรงแต่ละข้าง F = 25 N",
+              "formulaHtml": "M<sub>c</sub> = F &middot; d",
+              "stepsHtml": [
+                "แรงคู่ควบประกอบด้วยแรงขนาดเท่ากัน ทิศตรงข้าม และไม่ผ่านแนวเดียวกัน",
+                "คำนวณโมเมนต์แรงคู่ควบ: M<sub>c</sub> = 25 &times; 0.4 = 10 N&middot;m"
+              ],
+              "finalAnswer": "10 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set1-16",
+              "num": "16",
+              "badge": "หาแรงคู่ควบ",
+              "topicLabel": "หาแรงคู่ควบ",
+              "promptHtml": "มือหมุนก๊อกน้ำอันหนึ่งมีแขนหมุนยาวรวม (ระยะห่างระหว่างจุดออกแรงทั้งสองปลาย) 0.08 เมตร หากต้องใช้โมเมนต์ของแรงคู่ควบ 1.2 นิวตัน·เมตร เพื่อเปิดก๊อกน้ำ จะต้องออกแรงคู่ควบข้างละกี่นิวตัน",
+              "expectedAnswer": 15,
+              "unit": "N",
+              "givenHtml": "d = 0.08 m, M<sub>c</sub> = 1.2 N·m",
+              "formulaHtml": "M<sub>c</sub> = F &middot; d &rArr; F = M<sub>c</sub> / d",
+              "stepsHtml": [
+                "แทนค่าลงในสมการแรงคู่ควบ: 1.2 = F &times; 0.08",
+                "F = 1.2 / 0.08 = 120 / 8 = 15 N"
+              ],
+              "finalAnswer": "15 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-17",
+              "num": "17",
+              "badge": "เสถียรภาพ (แรงผลักให้เริ่มล้ม)",
+              "topicLabel": "เสถียรภาพ (แรงผลักให้เริ่มล้ม)",
+              "promptHtml": "กล่องสม่ำเสมอหนัก 200 นิวตัน มีฐานกว้าง 0.6 เมตร และสูง 1.2 เมตร วางอยู่บนพื้นขรุขระที่ไม่ลื่นไถล หากออกแรงผลักในแนวระดับที่ขอบบนสุดของกล่อง จะต้องออกแรงอย่างน้อยกี่นิวตันกล่องจึงจะเริ่มล้ม",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "W = 200 N, ฐาน b = 0.6 m (b/2 = 0.3 m), สูง h = 1.2 m",
+              "formulaHtml": "ขณะเริ่มล้มรอบขอบฐาน: F &middot; h = W &middot; (b / 2)",
+              "stepsHtml": [
+                "เมื่อกล่องเริ่มพลิกล้ม จุดหมุนจะอยู่ที่ขอบฐานด้านที่ถูกผลักไป และแรงปฏิกิริยาที่ขอบอีกด้านเป็นศูนย์",
+                "น้ำหนักกล่อง 200 N กระทำที่จุดกึ่งกลางฐาน (ห่างจุดหมุน b/2 = 0.3 m)",
+                "ตั้งสมการโมเมนต์ขณะเริ่มล้ม: F &times; 1.2 = 200 &times; 0.3 = 60",
+                "F = 60 / 1.2 = 50 N"
+              ],
+              "finalAnswer": "50 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-18",
+              "num": "18",
+              "badge": "ประยุกต์ (ไถลก่อนหรือล้มก่อน)",
+              "topicLabel": "ประยุกต์ (ไถลก่อนหรือล้มก่อน)",
+              "promptHtml": "ตู้มวล 10 กิโลกรัม มีฐานกว้าง 0.8 เมตร สูง 1.0 เมตร วางบนพื้นที่มีสัมประสิทธิ์ความเสียดทานสถิต 0.5 หากออกแรงผลักในแนวระดับที่ระดับกึ่งกลางความสูงของตู้ (0.5 m) ตู้จะเริ่มเคลื่อนที่ (ไถลหรือล้ม) เมื่อออกแรงกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "m = 10 kg (W = N = 100 N), b = 0.8 m, ความสูงที่ผลัก y = 0.5 m, &mu;<sub>s</sub> = 0.5",
+              "formulaHtml": "แรงเริ่มไถล: F<sub>ไถล</sub> = &mu;<sub>s</sub>N &nbsp;|&nbsp; แรงเริ่มล้ม: F<sub>ล้ม</sub> &middot; y = W &middot; (b/2)",
+              "stepsHtml": [
+                "คำนวณแรงที่ทำให้เริ่มไถล: F<sub>ไถล</sub> = &mu;<sub>s</sub>N = 0.5 &times; 100 = 50 N",
+                "คำนวณแรงที่ทำให้เริ่มล้ม: F<sub>ล้ม</sub> &times; 0.5 = 100 &times; (0.8 / 2) = 40 &rArr; F<sub>ล้ม</sub> = 80 N",
+                "เนื่องจาก 50 N &lt; 80 N ตู้จึงเริ่มไถลก่อนที่จะล้มเมื่อออกแรง 50 N"
+              ],
+              "finalAnswer": "50 นิวตัน (ตู้ไถลก่อนล้ม)"
+            },
+            {
+              "id": "ch4-set1-19",
+              "num": "19",
+              "badge": "สมดุลรวม (บันไดพิงผนังลื่น)",
+              "topicLabel": "สมดุลรวม (บันไดพิงผนังลื่น)",
+              "promptHtml": "บันไดสม่ำเสมอยาว 5 เมตร หนัก 160 นิวตัน วางพาดพิงกับผนังแนวดิ่งที่ลื่นไม่มีแรงเสียดทาน โดยโคนบันไดอยู่ห่างจากผนัง 3 เมตร (และปลายบันไดสูงจากพื้น 4 เมตร) จงหาขนาดของแรงเสียดทานที่พื้นกระทำต่อโคนบันได",
+              "expectedAnswer": 60,
+              "unit": "N",
+              "givenHtml": "L = 5 m, W = 160 N, ระยะฐานจากผนัง x = 3 m, ความสูงผนัง y = 4 m, ผนังลื่น",
+              "formulaHtml": "เทคโมเมนต์รอบโคนบันได: N<sub>ผนัง</sub> &middot; y = W &middot; (x / 2) และ &Sigma;F<sub>x</sub> = 0: f<sub>พื้น</sub> = N<sub>ผนัง</sub>",
+              "stepsHtml": [
+                "เนื่องจากบันไดสม่ำเสมอ น้ำหนัก 160 N ตกที่กึ่งกลางความยาว จึงห่างจากโคนบันไดตามแนวราบ x/2 = 1.5 m",
+                "เทคโมเมนต์รอบโคนบันได (เพื่อตัดแรง f<sub>พื้น</sub> และ N<sub>พื้น</sub>): N<sub>ผนัง</sub> &times; 4 = 160 &times; 1.5 = 240",
+                "จะได้ N<sub>ผนัง</sub> = 240 / 4 = 60 N",
+                "จากสมดุลในแนวระดับ (&Sigma;F<sub>x</sub> = 0): แรงเสียดทานที่พื้น f<sub>พื้น</sub> = N<sub>ผนัง</sub> = 60 N"
+              ],
+              "finalAnswer": "60 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set1-20",
+              "num": "20",
+              "badge": "เสถียรภาพ (แผ่นไม้ยื่นขอบโต๊ะ)",
+              "topicLabel": "เสถียรภาพ (แผ่นไม้ยื่นขอบโต๊ะ)",
+              "promptHtml": "แผ่นไม้สม่ำเสมอยาว 4 เมตร หนัก 100 นิวตัน วางพาดบนโต๊ะราบโดยปล่อยให้ปลายด้านหนึ่งยื่นพ้นขอบโต๊ะออกไป 1 เมตร จะสามารถนำวัตถุหนักได้มากที่สุดกี่นิวตันมาแขวนที่ปลายที่ยื่นออกไปโดยแผ่นไม้ยังไม่พลิกคว่ำ",
+              "expectedAnswer": 100,
+              "unit": "N",
+              "givenHtml": "L = 4 m, W<sub>ไม้</sub> = 100 N (จุด C.G. อยู่ที่ 2 m จากปลายซ้าย), ยื่นพ้นขอบโต๊ะ 1 m",
+              "formulaHtml": "เทคโมเมนต์รอบขอบโต๊ะ: W<sub>วัตถุ</sub> &middot; d<sub>ยื่น</sub> = W<sub>ไม้</sub> &middot; d<sub>C.G.</sub>",
+              "stepsHtml": [
+                "ขอบโต๊ะอยู่ห่างจากปลายขวาที่ยื่นออกไป 1 m (จึงอยู่ที่ระยะ 3 m จากปลายซ้าย)",
+                "จุดศูนย์ถ่วงของแผ่นไม้อยู่ตรงกลาง (ระยะ 2 m จากปลายซ้าย) จึงอยู่ห่างขอบโต๊ะเข้ามาด้านใน 3 &minus; 2 = 1 m",
+                "ขณะจวนจะพลิกคว่ำ ใช้ขอบโต๊ะเป็นจุดหมุน: W<sub>วัตถุ</sub> &times; 1 = 100 &times; 1 &rArr; W<sub>วัตถุ</sub> = 100 N"
+              ],
+              "finalAnswer": "100 นิวตัน (N)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set2",
+      "label": "ชุดที่ 2 (ฝึกทักษะเพิ่มเติม)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch4",
+          "heading": "บทที่ 4 สมดุลกล — ชุดที่ 2 (ฝึกทักษะเพิ่มเติม)",
+          "problems": [
+            {
+              "id": "ch4-set2-1",
+              "num": "1",
+              "badge": "ศูนย์กลางมวล (1 มิติ)",
+              "topicLabel": "ศูนย์กลางมวล (1 มิติ)",
+              "promptHtml": "วางมวล 3 กิโลกรัม ที่ตำแหน่ง x = 0 เมตร และวางมวล 7 กิโลกรัม ที่ตำแหน่ง x = 10 เมตร จุดศูนย์กลางมวลของระบบนี้อยู่ที่ตำแหน่ง x กี่เมตร",
+              "expectedAnswer": 7,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 3 kg (x<sub>1</sub> = 0 m), m<sub>2</sub> = 7 kg (x<sub>2</sub> = 10 m)",
+              "formulaHtml": "x<sub>cm</sub> = (m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub>) / (m<sub>1</sub> + m<sub>2</sub>)",
+              "stepsHtml": [
+                "แทนค่าลงในสมการ: x<sub>cm</sub> = [(3 &times; 0) + (7 &times; 10)] / (3 + 7)",
+                "x<sub>cm</sub> = 70 / 10 = 7 m"
+              ],
+              "finalAnswer": "7 เมตร (m)"
+            },
+            {
+              "id": "ch4-set2-2",
+              "num": "2",
+              "badge": "ศูนย์กลางมวล (3 ก้อน)",
+              "topicLabel": "ศูนย์กลางมวล (3 ก้อน)",
+              "promptHtml": "อนุภาค 3 ก้อนมีมวล 2, 3 และ 5 กิโลกรัม วางบนแกน x ที่ตำแหน่ง x = 0, 2 และ 4 เมตร ตามลำดับ จุดศูนย์กลางมวลอยู่ที่ตำแหน่ง x กี่เมตร",
+              "expectedAnswer": 2.6,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 2 kg (0 m), m<sub>2</sub> = 3 kg (2 m), m<sub>3</sub> = 5 kg (4 m)",
+              "formulaHtml": "x<sub>cm</sub> = &Sigma;(m<sub>i</sub>x<sub>i</sub>) / &Sigma;m<sub>i</sub>",
+              "stepsHtml": [
+                "คำนวณผลรวม m<sub>i</sub>x<sub>i</sub> = (2 &times; 0) + (3 &times; 2) + (5 &times; 4) = 0 + 6 + 20 = 26 kg&middot;m",
+                "มวลรวม = 2 + 3 + 5 = 10 kg &rArr; x<sub>cm</sub> = 26 / 10 = 2.6 m"
+              ],
+              "finalAnswer": "2.6 เมตร (m)"
+            },
+            {
+              "id": "ch4-set2-3",
+              "num": "3",
+              "badge": "สมดุลต่อการเลื่อนที่ (แนวดิ่ง)",
+              "topicLabel": "สมดุลต่อการเลื่อนที่ (แนวดิ่ง)",
+              "promptHtml": "แขวนโคมไฟมวล 12 กิโลกรัม ให้อยู่นิ่งด้วยสายสลิงเส้นเดียวในแนวดิ่ง แรงดึงในสายสลิงมีขนาดกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 120,
+              "unit": "N",
+              "givenHtml": "m = 12 kg, g = 10 m/s², สมดุลในแนวดิ่ง (&Sigma;F<sub>y</sub> = 0)",
+              "formulaHtml": "T = mg",
+              "stepsHtml": [
+                "โคมไฟอยู่นิ่ง แรงดึงสายสลิงเท่ากับน้ำหนัก: T = 12 &times; 10 = 120 N"
+              ],
+              "finalAnswer": "120 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-4",
+              "num": "4",
+              "badge": "สมดุลเชือก 2 เส้นสมมาตร",
+              "topicLabel": "สมดุลเชือก 2 เส้นสมมาตร",
+              "promptHtml": "แขวนป้ายหนัก 120 นิวตัน ด้วยเชือกเบา 2 เส้นที่เหมือนกัน โดยเชือกแต่ละเส้นทำมุม 53 องศากับแนวเพดาน เชือกแต่ละเส้นมีแรงตึงกี่นิวตัน (sin 53° = 0.8)",
+              "expectedAnswer": 75,
+              "unit": "N",
+              "givenHtml": "W = 120 N, &theta; = 53° กับเพดาน, sin 53° = 0.8",
+              "formulaHtml": "2T sin(&theta;) = W",
+              "stepsHtml": [
+                "สมดุลในแนวดิ่ง: 2T sin(53°) = 120",
+                "2T &times; 0.8 = 120 &rArr; 1.6T = 120 &rArr; T = 75 N"
+              ],
+              "finalAnswer": "75 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-5",
+              "num": "5",
+              "badge": "สมดุลแรง 3 แรง",
+              "topicLabel": "สมดุลแรง 3 แรง",
+              "promptHtml": "แขวนลูกตุ้มมวล 8 กิโลกรัม ด้วยเชือกในแนวดิ่ง แล้วดึงด้วยแรง F ในแนวระดับจนเชือกเอียงทำมุม 45 องศากับแนวดิ่งและหยุดนิ่ง จงหาขนาดของแรง F (g = 10 m/s², tan 45° = 1)",
+              "expectedAnswer": 80,
+              "unit": "N",
+              "givenHtml": "m = 8 kg (W = 80 N), &theta; = 45° กับแนวดิ่ง",
+              "formulaHtml": "F = W tan(&theta;)",
+              "stepsHtml": [
+                "จากสมดุล 2 แกน: F = T sin 45° และ W = T cos 45° &rArr; F = W tan 45°",
+                "แทนค่า: F = 80 &times; 1 = 80 N"
+              ],
+              "finalAnswer": "80 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-6",
+              "num": "6",
+              "badge": "ทฤษฎีของลามี (เชือกตั้งฉาก)",
+              "topicLabel": "ทฤษฎีของลามี (เชือกตั้งฉาก)",
+              "promptHtml": "วัตถุหนัก 50 นิวตัน แขวนด้วยเชือก 2 เส้น โดยเชือก T<sub>1</sub> ทำมุม 37 องศากับเพดาน และเชือก T<sub>2</sub> ทำมุม 53 องศากับเพดาน จงหาขนาดแรงตึงเชือก T<sub>1</sub> (cos 53° = 0.6)",
+              "expectedAnswer": 30,
+              "unit": "N",
+              "givenHtml": "W = 50 N, T<sub>1</sub> ทำมุม 37° กับเพดาน, T<sub>2</sub> ทำมุม 53° กับเพดาน (ตั้งฉากกัน)",
+              "formulaHtml": "T<sub>1</sub> / sin(90° + 53°) = W / sin(90°)",
+              "stepsHtml": [
+                "มุมระหว่าง T<sub>1</sub> และ T<sub>2</sub> เท่ากับ 180° &minus; (37° + 53°) = 90°",
+                "มุมตรงข้าม T<sub>1</sub> คือ 143° (sin 143° = cos 53° = 0.6)",
+                "ใช้ทฤษฎีของลามี: T<sub>1</sub> = 50 &times; 0.6 = 30 N"
+              ],
+              "finalAnswer": "30 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-7",
+              "num": "7",
+              "badge": "สมดุลบนพื้นเอียงลื่น",
+              "topicLabel": "สมดุลบนพื้นเอียงลื่น",
+              "promptHtml": "วางกล่องมวล 20 กิโลกรัม บนพื้นเอียงลื่นที่ทำมุม 37 องศากับแนวระดับ โดยมีเชือกดึงรั้งขนานกับพื้นเอียงให้กล่องอยู่นิ่ง จงหาแรงตึงเชือก (sin 37° = 0.6, g = 10 m/s²)",
+              "expectedAnswer": 120,
+              "unit": "N",
+              "givenHtml": "m = 20 kg, &theta; = 37°, พื้นเอียงลื่น, g = 10 m/s²",
+              "formulaHtml": "T = mg sin(&theta;)",
+              "stepsHtml": [
+                "แรงตึงเชือกสมดุลกับองค์ประกอบน้ำหนักตามพื้นเอียง: T = 20 &times; 10 &times; 0.6 = 120 N"
+              ],
+              "finalAnswer": "120 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-8",
+              "num": "8",
+              "badge": "โมเมนต์ของแรง (ตั้งฉาก)",
+              "topicLabel": "โมเมนต์ของแรง (ตั้งฉาก)",
+              "promptHtml": "ออกแรง 60 นิวตัน ดึงประตูในทิศตั้งฉากกับบานประตูที่ระยะห่างจากบานพับ 0.5 เมตร โมเมนต์ของแรงมีขนาดกี่นิวตัน·เมตร",
+              "expectedAnswer": 30,
+              "unit": "N·m",
+              "givenHtml": "F = 60 N, &ell; = 0.5 m",
+              "formulaHtml": "M = F &middot; &ell;",
+              "stepsHtml": [
+                "M = 60 &times; 0.5 = 30 N&middot;m"
+              ],
+              "finalAnswer": "30 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set2-9",
+              "num": "9",
+              "badge": "โมเมนต์ของแรง (ทำมุม)",
+              "topicLabel": "โมเมนต์ของแรง (ทำมุม)",
+              "promptHtml": "ออกแรง 80 นิวตัน ขันนอตด้วยประแจยาว 0.5 เมตร โดยแนวแรงทำมุม 37 องศากับด้ามประแจ โมเมนต์ของแรงมีขนาดกี่นิวตัน·เมตร (sin 37° = 0.6)",
+              "expectedAnswer": 24,
+              "unit": "N·m",
+              "givenHtml": "r = 0.5 m, F = 80 N, &theta; = 37°",
+              "formulaHtml": "M = F &middot; r &middot; sin(&theta;)",
+              "stepsHtml": [
+                "M = 80 &times; 0.5 &times; sin(37°) = 40 &times; 0.6 = 24 N&middot;m"
+              ],
+              "finalAnswer": "24 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set2-10",
+              "num": "10",
+              "badge": "สมดุลต่อการหมุน (คานกระดก)",
+              "topicLabel": "สมดุลต่อการหมุน (คานกระดก)",
+              "promptHtml": "คานเบาสมดุลบนจุดหมุน ด้านซ้ายวางน้ำหนัก 90 นิวตัน ห่างจากจุดหมุน 2 เมตร หากวางน้ำหนัก 60 นิวตัน ทางด้านขวาต้องวางห่างจากจุดหมุนกี่เมตร",
+              "expectedAnswer": 3,
+              "unit": "m",
+              "givenHtml": "F<sub>1</sub> = 90 N, &ell;<sub>1</sub> = 2 m, F<sub>2</sub> = 60 N",
+              "formulaHtml": "F<sub>1</sub>&ell;<sub>1</sub> = F<sub>2</sub>&ell;<sub>2</sub>",
+              "stepsHtml": [
+                "90 &times; 2 = 60 &times; &ell;<sub>2</sub> &rArr; 180 = 60 &ell;<sub>2</sub> &rArr; &ell;<sub>2</sub> = 3 m"
+              ],
+              "finalAnswer": "3 เมตร (m)"
+            },
+            {
+              "id": "ch4-set2-11",
+              "num": "11",
+              "badge": "คานสม่ำเสมอมีน้ำหนัก",
+              "topicLabel": "คานสม่ำเสมอมีน้ำหนัก",
+              "promptHtml": "คานสม่ำเสมอยาว 6 เมตร หนัก 120 นิวตัน มีบานพับที่ปลายซ้าย วางถ่วงน้ำหนัก 100 นิวตัน ห่างปลายซ้าย 4.5 เมตร และผูกเชือกดึงขึ้นในแนวดิ่งที่ปลายขวาให้สมดุลในแนวระดับ แรงดึงเชือกมีค่ากี่นิวตัน",
+              "expectedAnswer": 135,
+              "unit": "N",
+              "givenHtml": "L = 6 m, W<sub>คาน</sub> = 120 N (ที่ 3 m), W<sub>ถ่วง</sub> = 100 N (ที่ 4.5 m), เชือกที่ 6 m",
+              "formulaHtml": "&Sigma;M<sub>ทวน</sub> = &Sigma;M<sub>ตาม</sub> (รอบปลายซ้าย)",
+              "stepsHtml": [
+                "T &times; 6 = (120 &times; 3) + (100 &times; 4.5) = 360 + 450 = 810",
+                "T = 810 / 6 = 135 N"
+              ],
+              "finalAnswer": "135 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-12",
+              "num": "12",
+              "badge": "คานบนเสารับ 2 ต้น",
+              "topicLabel": "คานบนเสารับ 2 ต้น",
+              "promptHtml": "สะพานสม่ำเสมอยาว 8 เมตร หนัก 600 นิวตัน พาดบนเสา A และ B ที่ปลายทั้งสอง มีรถเข็นหนัก 1,400 นิวตัน จอดอยู่ห่างเสา A 2 เมตร จงหาแรงปฏิกิริยาที่เสา B",
+              "expectedAnswer": 650,
+              "unit": "N",
+              "givenHtml": "L = 8 m, W<sub>สะพาน</sub> = 600 N (ที่ 4 m), W<sub>รถ</sub> = 1,400 N (ที่ 2 m จาก A)",
+              "formulaHtml": "เทคโมเมนต์รอบเสา A: N<sub>B</sub> &middot; L = W<sub>สะพาน</sub>(L/2) + W<sub>รถ</sub>(2)",
+              "stepsHtml": [
+                "N<sub>B</sub> &times; 8 = (600 &times; 4) + (1,400 &times; 2) = 2,400 + 2,800 = 5,200",
+                "N<sub>B</sub> = 5,200 / 8 = 650 N"
+              ],
+              "finalAnswer": "650 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-13",
+              "num": "13",
+              "badge": "หาตำแหน่งจุดหมุนของคาน",
+              "topicLabel": "หาตำแหน่งจุดหมุนของคาน",
+              "promptHtml": "คานสม่ำเสมอยาว 6 เมตร หนัก 200 นิวตัน แขวนน้ำหนัก 100 นิวตัน ไว้ที่ปลายด้านซ้าย ต้องวางจุดหมุนห่างจากปลายด้านซ้ายกี่เมตรจึงจะสมดุลในแนวระดับ",
+              "expectedAnswer": 2,
+              "unit": "m",
+              "givenHtml": "L = 6 m, W<sub>คาน</sub> = 200 N (ที่ 3 m), W<sub>ซ้าย</sub> = 100 N",
+              "formulaHtml": "100x = 200(3 &minus; x)",
+              "stepsHtml": [
+                "100x = 600 &minus; 200x &rArr; 300x = 600 &rArr; x = 2 m"
+              ],
+              "finalAnswer": "2 เมตร (m)"
+            },
+            {
+              "id": "ch4-set2-14",
+              "num": "14",
+              "badge": "คานติดบานพับและสายเคเบิล",
+              "topicLabel": "คานติดบานพับและสายเคเบิล",
+              "promptHtml": "คานเบายาว 5 เมตร ยึดปลายซ้ายกับผนังด้วยบานพับ แขวนป้ายหนัก 150 นิวตัน ที่ปลายขวา และยึดปลายขวาด้วยสายเคเบิลทำมุม 37 องศาเหนือแนวคาน แรงตึงในสายเคเบิลเท่ากับกี่นิวตัน (sin 37° = 0.6)",
+              "expectedAnswer": 250,
+              "unit": "N",
+              "givenHtml": "L = 5 m, W = 150 N, &theta; = 37°",
+              "formulaHtml": "(T sin 37°) &middot; L = W &middot; L",
+              "stepsHtml": [
+                "เทคโมเมนต์รอบบานพับ: T &times; 0.6 &times; 5 = 150 &times; 5",
+                "0.6T = 150 &rArr; T = 250 N"
+              ],
+              "finalAnswer": "250 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-15",
+              "num": "15",
+              "badge": "โมเมนต์ของแรงคู่ควบ",
+              "topicLabel": "โมเมนต์ของแรงคู่ควบ",
+              "promptHtml": "หมุนพวงมาลัยที่มีเส้นผ่านศูนย์กลาง 0.5 เมตร ด้วยแรงคู่ควบข้างละ 30 นิวตัน โมเมนต์ของแรงคู่ควบมีค่ากี่นิวตัน·เมตร",
+              "expectedAnswer": 15,
+              "unit": "N·m",
+              "givenHtml": "d = 0.5 m, F = 30 N",
+              "formulaHtml": "M<sub>c</sub> = F &middot; d",
+              "stepsHtml": [
+                "M<sub>c</sub> = 30 &times; 0.5 = 15 N&middot;m"
+              ],
+              "finalAnswer": "15 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set2-16",
+              "num": "16",
+              "badge": "หาแรงคู่ควบ",
+              "topicLabel": "หาแรงคู่ควบ",
+              "promptHtml": "พวงมาลัยวาล์วน้ำมีเส้นผ่านศูนย์กลาง 0.2 เมตร หากต้องใช้โมเมนต์แรงคู่ควบ 8 นิวตัน·เมตร เพื่อหมุนเปิดวาล์ว ต้องออกแรงคู่ควบข้างละกี่นิวตัน",
+              "expectedAnswer": 40,
+              "unit": "N",
+              "givenHtml": "d = 0.2 m, M<sub>c</sub> = 8 N&middot;m",
+              "formulaHtml": "F = M<sub>c</sub> / d",
+              "stepsHtml": [
+                "F = 8 / 0.2 = 40 N"
+              ],
+              "finalAnswer": "40 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-17",
+              "num": "17",
+              "badge": "เสถียรภาพ (แรงผลักให้เริ่มล้ม)",
+              "topicLabel": "เสถียรภาพ (แรงผลักให้เริ่มล้ม)",
+              "promptHtml": "ตู้สม่ำเสมอหนัก 300 นิวตัน มีฐานกว้าง 0.8 เมตร สูง 1.6 เมตร วางบนพื้นฝืดที่ไม่ไถล หากออกแรงผลักในแนวระดับที่ขอบบนสุดของตู้ ต้องออกแรงอย่างน้อยกี่นิวตันตู้จึงจะเริ่มล้ม",
+              "expectedAnswer": 75,
+              "unit": "N",
+              "givenHtml": "W = 300 N, b = 0.8 m (b/2 = 0.4 m), h = 1.6 m",
+              "formulaHtml": "F &middot; h = W &middot; (b/2)",
+              "stepsHtml": [
+                "F &times; 1.6 = 300 &times; 0.4 = 120 &rArr; F = 120 / 1.6 = 75 N"
+              ],
+              "finalAnswer": "75 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-18",
+              "num": "18",
+              "badge": "ประยุกต์ (ไถลก่อนหรือล้มก่อน)",
+              "topicLabel": "ประยุกต์ (ไถลก่อนหรือล้มก่อน)",
+              "promptHtml": "กล่องมวล 20 กิโลกรัม มีฐานกว้าง 0.6 เมตร สูง 1.2 เมตร วางบนพื้นที่มีสัมประสิทธิ์ความเสียดทานสถิต 0.4 เมื่อผลักแนวระดับที่กึ่งกลางความสูง (0.6 m) กล่องจะเริ่มเคลื่อนที่เมื่อออกแรงกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 80,
+              "unit": "N",
+              "givenHtml": "m = 20 kg (W = N = 200 N), b = 0.6 m, y = 0.6 m, &mu;<sub>s</sub> = 0.4",
+              "formulaHtml": "F<sub>ไถล</sub> = &mu;<sub>s</sub>N และ F<sub>ล้ม</sub> &middot; y = W(b/2)",
+              "stepsHtml": [
+                "แรงเริ่มไถล: F<sub>ไถล</sub> = 0.4 &times; 200 = 80 N",
+                "แรงเริ่มล้ม: F<sub>ล้ม</sub> &times; 0.6 = 200 &times; 0.3 = 60 &rArr; F<sub>ล้ม</sub> = 100 N",
+                "เนื่องจาก 80 N &lt; 100 N กล่องจึงเริ่มไถลก่อนที่แรง 80 N"
+              ],
+              "finalAnswer": "80 นิวตัน (ไถลก่อนล้ม)"
+            },
+            {
+              "id": "ch4-set2-19",
+              "num": "19",
+              "badge": "สมดุลรวม (บันไดพิงผนังลื่น)",
+              "topicLabel": "สมดุลรวม (บันไดพิงผนังลื่น)",
+              "promptHtml": "บันไดสม่ำเสมอยาว 10 เมตร หนัก 240 นิวตัน พาดพิงผนังแนวดิ่งที่ลื่น โดยโคนบันไดห่างผนัง 6 เมตร และปลายบนสูงจากพื้น 8 เมตร แรงเสียดทานที่พื้นกระทำต่อโคนบันไดมีขนาดกี่นิวตัน",
+              "expectedAnswer": 90,
+              "unit": "N",
+              "givenHtml": "L = 10 m, W = 240 N, x = 6 m, y = 8 m",
+              "formulaHtml": "N<sub>ผนัง</sub> &middot; y = W(x/2) และ f<sub>พื้น</sub> = N<sub>ผนัง</sub>",
+              "stepsHtml": [
+                "เทคโมเมนต์รอบโคนบันได: N<sub>ผนัง</sub> &times; 8 = 240 &times; 3 = 720 &rArr; N<sub>ผนัง</sub> = 90 N",
+                "สมดุลแนวระดับ (&Sigma;F<sub>x</sub> = 0): f<sub>พื้น</sub> = N<sub>ผนัง</sub> = 90 N"
+              ],
+              "finalAnswer": "90 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set2-20",
+              "num": "20",
+              "badge": "เสถียรภาพ (แผ่นไม้ยื่นขอบโต๊ะ)",
+              "topicLabel": "เสถียรภาพ (แผ่นไม้ยื่นขอบโต๊ะ)",
+              "promptHtml": "แผ่นไม้สม่ำเสมอยาว 6 เมตร หนัก 120 นิวตัน วางพาดบนโต๊ะโดยยื่นพ้นขอบโต๊ะออกไป 1.5 เมตร จะแขวนน้ำหนักที่ปลายที่ยื่นออกไปได้มากที่สุดกี่นิวตันโดยแผ่นไม้ไม่พลิกคว่ำ",
+              "expectedAnswer": 120,
+              "unit": "N",
+              "givenHtml": "L = 6 m (C.G. ที่ 3 m), ยื่นพ้นขอบโต๊ะ 1.5 m (ขอบโต๊ะอยู่ที่ 4.5 m)",
+              "formulaHtml": "W<sub>แขวน</sub> &middot; d<sub>ยื่น</sub> = W<sub>ไม้</sub> &middot; d<sub>C.G.</sub>",
+              "stepsHtml": [
+                "จุด C.G. อยู่ห่างขอบโต๊ะเข้ามา 4.5 &minus; 3 = 1.5 m",
+                "สมดุลรอบขอบโต๊ะ: W<sub>แขวน</sub> &times; 1.5 = 120 &times; 1.5 &rArr; W<sub>แขวน</sub> = 120 N"
+              ],
+              "finalAnswer": "120 นิวตัน (N)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set3",
+      "label": "ชุดที่ 3 (ประยุกต์และติวสอบ)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch4",
+          "heading": "บทที่ 4 สมดุลกล — ชุดที่ 3 (ประยุกต์และติวสอบ)",
+          "problems": [
+            {
+              "id": "ch4-set3-1",
+              "num": "1",
+              "badge": "ศูนย์กลางมวล 2 มิติ (ระยะจากจุดกำเนิด)",
+              "topicLabel": "ศูนย์กลางมวล 2 มิติ (ระยะจากจุดกำเนิด)",
+              "promptHtml": "วางมวล 2 kg ที่ (0, 0), มวล 3 kg ที่ (0, 8) และมวล 1 kg ที่ (18, 0) ในระนาบ XY (หน่วยเมตร) จุดศูนย์กลางมวลของระบบอยู่ห่างจากจุดกำเนิด (0, 0) กี่เมตร",
+              "expectedAnswer": 5,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub>=2 (0,0), m<sub>2</sub>=3 (0,8), m<sub>3</sub>=1 (18,0)",
+              "formulaHtml": "x<sub>cm</sub> = &Sigma;m<sub>i</sub>x<sub>i</sub>/&Sigma;m, y<sub>cm</sub> = &Sigma;m<sub>i</sub>y<sub>i</sub>/&Sigma;m และ r = &radic;(x<sub>cm</sub><sup>2</sup> + y<sub>cm</sub><sup>2</sup>)",
+              "stepsHtml": [
+                "x<sub>cm</sub> = (0 + 0 + 18) / (2 + 3 + 1) = 18 / 6 = 3 m",
+                "y<sub>cm</sub> = (0 + 24 + 0) / 6 = 24 / 6 = 4 m",
+                "ระยะห่างจากจุดกำเนิด: r = &radic;(3<sup>2</sup> + 4<sup>2</sup>) = 5 m"
+              ],
+              "finalAnswer": "5 เมตร (m)"
+            },
+            {
+              "id": "ch4-set3-2",
+              "num": "2",
+              "badge": "ศูนย์กลางมวลของท่อนวัตถุต่อกัน",
+              "topicLabel": "ศูนย์กลางมวลของท่อนวัตถุต่อกัน",
+              "promptHtml": "นำแท่งโลหะสม่ำเสมอ 2 แท่งมาวางต่อกันตามแนวแกน x โดยแท่ง A มวล 4 kg มีจุดกึ่งกลางที่ x = 2 m และแท่ง B มวล 6 kg มีจุดกึ่งกลางที่ x = 7 m จุดศูนย์กลางมวลรวมอยู่ที่ x กี่เมตร",
+              "expectedAnswer": 5,
+              "unit": "m",
+              "givenHtml": "m<sub>A</sub> = 4 kg (x<sub>A</sub> = 2 m), m<sub>B</sub> = 6 kg (x<sub>B</sub> = 7 m)",
+              "formulaHtml": "x<sub>cm</sub> = (m<sub>A</sub>x<sub>A</sub> + m<sub>B</sub>x<sub>B</sub>) / (m<sub>A</sub> + m<sub>B</sub>)",
+              "stepsHtml": [
+                "x<sub>cm</sub> = [(4 &times; 2) + (6 &times; 7)] / (4 + 6) = (8 + 42) / 10 = 5 m"
+              ],
+              "finalAnswer": "5 เมตร (m)"
+            },
+            {
+              "id": "ch4-set3-3",
+              "num": "3",
+              "badge": "สมดุลระบบรอกและแรงเสียดทาน",
+              "topicLabel": "สมดุลระบบรอกและแรงเสียดทาน",
+              "promptHtml": "กล่องมวล 10 kg วางบนโต๊ะราบผูกเชือกเบาพาดผ่านรอกลื่นไปแขวนกับถ่วงมวล 5 kg ในแนวดิ่ง หากทั้งระบบหยุดนิ่งในสมดุล แรงเสียดทานสถิตที่โต๊ะกระทำต่อกล่องบนโต๊ะมีขนาดกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "m<sub>แขวน</sub> = 5 kg, ระบบสมดุล, g = 10 m/s²",
+              "formulaHtml": "T = m<sub>แขวน</sub>g และ f<sub>s</sub> = T",
+              "stepsHtml": [
+                "พิจารณาส่วนที่แขวน: T = m<sub>แขวน</sub>g = 5 &times; 10 = 50 N",
+                "พิจารณากล่องบนโต๊ะ (&Sigma;F<sub>x</sub> = 0): แรงเสียดทาน f<sub>s</sub> = T = 50 N"
+              ],
+              "finalAnswer": "50 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-4",
+              "num": "4",
+              "badge": "สมดุลเชือกเอียง + เชือกแนวระดับ",
+              "topicLabel": "สมดุลเชือกเอียง + เชือกแนวระดับ",
+              "promptHtml": "แขวนโคมไฟหนัก 60 N ด้วยเชือกเส้นที่ 1 ที่ทำมุม 53° กับเพดาน แล้วใช้เชือกเส้นที่ 2 ดึงรั้งปมเชือกในแนวระดับให้สมดุล จงหาแรงดึงในเชือกแนวระดับเส้นที่ 2 (sin 53° = 0.8, cos 53° = 0.6)",
+              "expectedAnswer": 45,
+              "unit": "N",
+              "givenHtml": "W = 60 N, &theta; = 53° กับเพดาน",
+              "formulaHtml": "T<sub>1</sub> sin 53° = W และ T<sub>2</sub> = T<sub>1</sub> cos 53°",
+              "stepsHtml": [
+                "สมดุลแนวดิ่ง: T<sub>1</sub>(0.8) = 60 &rArr; T<sub>1</sub> = 75 N",
+                "สมดุลแนวระดับ: T<sub>2</sub> = T<sub>1</sub> cos 53° = 75 &times; 0.6 = 45 N"
+              ],
+              "finalAnswer": "45 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-5",
+              "num": "5",
+              "badge": "สมดุลบนพื้นเอียงฝืด",
+              "topicLabel": "สมดุลบนพื้นเอียงฝืด",
+              "promptHtml": "กล่องมวล 10 kg วางบนพื้นเอียงทำมุม 37° กับแนวระดับ (&mu;<sub>s</sub> = 0.5) จงหาแรงขนานพื้นเอียงทิศขึ้นที่น้อยที่สุดที่ทำให้กล่องเริ่มเคลื่อนที่ขึ้นตามพื้นเอียง (sin 37° = 0.6, cos 37° = 0.8, g = 10 m/s²)",
+              "expectedAnswer": 100,
+              "unit": "N",
+              "givenHtml": "m = 10 kg (mg = 100 N), &theta; = 37°, &mu;<sub>s</sub> = 0.5",
+              "formulaHtml": "F = mg sin 37° + &mu;<sub>s</sub>mg cos 37°",
+              "stepsHtml": [
+                "แรงฉุดลงตามพื้นเอียง = mg sin 37° = 100 &times; 0.6 = 60 N",
+                "แรงเสียดทานสถิตสูงสุด (ต้านการขึ้น) = &mu;<sub>s</sub>N = 0.5 &times; (100 &times; 0.8) = 40 N",
+                "แรงดันขึ้นน้อยที่สุด: F = 60 + 40 = 100 N"
+              ],
+              "finalAnswer": "100 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-6",
+              "num": "6",
+              "badge": "สมดุลแรง 3 แรง",
+              "topicLabel": "สมดุลแรง 3 แรง",
+              "promptHtml": "วัตถุหนัก 120 N แขวนด้วยเชือกเอียงทำมุม 30° กับเพดานและถูกดึงด้วยเชือกอีกเส้นในแนวระดับให้สมดุล แรงดึงในเชือกเส้นที่เอียงมีขนาดกี่นิวตัน (sin 30° = 0.5)",
+              "expectedAnswer": 240,
+              "unit": "N",
+              "givenHtml": "W = 120 N, มุมกับเพดาน 30°",
+              "formulaHtml": "T sin 30° = W",
+              "stepsHtml": [
+                "สมดุลในแนวดิ่ง: T &times; 0.5 = 120 &rArr; T = 240 N"
+              ],
+              "finalAnswer": "240 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-7",
+              "num": "7",
+              "badge": "สมดุลระบบมวลบนพื้นเอียงคู่",
+              "topicLabel": "สมดุลระบบมวลบนพื้นเอียงคู่",
+              "promptHtml": "มวล m<sub>1</sub> = 8 kg วางบนพื้นเอียงลื่นทำมุม 30° ผูกเชือกผ่านรอกลื่นยอดเนินกับมวล m<sub>2</sub> บนพื้นเอียงลื่นอีกด้านที่ทำมุม 53° หากระบบหยุดนิ่งในสมดุล มวล m<sub>2</sub> มีค่ากี่กิโลกรัม (sin 30° = 0.5, sin 53° = 0.8)",
+              "expectedAnswer": 5,
+              "unit": "kg",
+              "givenHtml": "m<sub>1</sub> = 8 kg (&theta;<sub>1</sub> = 30°), &theta;<sub>2</sub> = 53°, พื้นเอียงลื่น",
+              "formulaHtml": "m<sub>1</sub>g sin 30° = m<sub>2</sub>g sin 53°",
+              "stepsHtml": [
+                "ตัด g ทั้งสองข้าง: 8 &times; 0.5 = m<sub>2</sub> &times; 0.8",
+                "4 = 0.8 m<sub>2</sub> &rArr; m<sub>2</sub> = 5 kg"
+              ],
+              "finalAnswer": "5 กิโลกรัม (kg)"
+            },
+            {
+              "id": "ch4-set3-8",
+              "num": "8",
+              "badge": "โมเมนต์ของแรงทำมุม",
+              "topicLabel": "โมเมนต์ของแรงทำมุม",
+              "promptHtml": "ออกแรง 50 N ดึงปลายคานที่ยาว 1.2 m ทำมุม 53° กับแนวคาน โมเมนต์ของแรงรอบจุดหมุนอีกปลายมีขนาดกี่นิวตัน·เมตร (sin 53° = 0.8)",
+              "expectedAnswer": 48,
+              "unit": "N·m",
+              "givenHtml": "F = 50 N, r = 1.2 m, &theta; = 53°",
+              "formulaHtml": "M = Fr sin 53°",
+              "stepsHtml": [
+                "M = 50 &times; 1.2 &times; 0.8 = 60 &times; 0.8 = 48 N&middot;m"
+              ],
+              "finalAnswer": "48 นิวตัน·เมตร (N·m)"
+            },
+            {
+              "id": "ch4-set3-9",
+              "num": "9",
+              "badge": "คานสม่ำเสมอจุดหมุนเยื้องศูนย์",
+              "topicLabel": "คานสม่ำเสมอจุดหมุนเยื้องศูนย์",
+              "promptHtml": "คานสม่ำเสมอยาว 4 m หนัก 100 N วางบนจุดหมุนที่ห่างจากปลายซ้าย 1 m หากแขวนวัตถุหนัก 30 N ที่ปลายขวา จะต้องแขวนวัตถุหนักกี่นิวตันที่ปลายซ้ายคานจึงสมดุลในแนวระดับ",
+              "expectedAnswer": 190,
+              "unit": "N",
+              "givenHtml": "L = 4 m (C.G. ที่ 2 m คือห่างขวาจุดหมุน 1 m), จุดหมุนที่ 1 m, 30 N ที่ 4 m (ห่างจุดหมุน 3 m)",
+              "formulaHtml": "&Sigma;M<sub>ทวน</sub> = &Sigma;M<sub>ตาม</sub>",
+              "stepsHtml": [
+                "โมเมนต์ทวนเข็ม (ปลายซ้าย): W<sub>ซ้าย</sub> &times; 1",
+                "โมเมนต์ตามเข็ม (น้ำหนักคาน + ปลายขวา): (100 &times; 1) + (30 &times; 3) = 190 N&middot;m",
+                "W<sub>ซ้าย</sub> = 190 N"
+              ],
+              "finalAnswer": "190 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-10",
+              "num": "10",
+              "badge": "คานยื่นบนเสารับ 2 ต้น",
+              "topicLabel": "คานยื่นบนเสารับ 2 ต้น",
+              "promptHtml": "สะพานสม่ำเสมอยาว 8 m หนัก 300 N วางบนเสา A ที่ปลายซ้าย (0 m) และเสา B ที่ระยะ 6 m มีคนหนัก 600 N ยืนอยู่ที่ปลายขวาสุด (8 m) แรงปฏิกิริยาที่เสา B มีค่ากี่นิวตัน",
+              "expectedAnswer": 1000,
+              "unit": "N",
+              "givenHtml": "L = 8 m, W<sub>สะพาน</sub> = 300 N (ที่ 4 m), เสา B ที่ 6 m, คน 600 N ที่ 8 m",
+              "formulaHtml": "เทคโมเมนต์รอบเสา A: N<sub>B</sub> &times; 6 = (300 &times; 4) + (600 &times; 8)",
+              "stepsHtml": [
+                "N<sub>B</sub> &times; 6 = 1,200 + 4,800 = 6,000",
+                "N<sub>B</sub> = 6,000 / 6 = 1,000 N"
+              ],
+              "finalAnswer": "1,000 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-11",
+              "num": "11",
+              "badge": "คานปั้นจั่นและสายเคเบิล",
+              "topicLabel": "คานปั้นจั่นและสายเคเบิล",
+              "promptHtml": "คานสม่ำเสมอยาว 6 m หนัก 200 N ยึดบานพับที่ปลายซ้ายวางตัวในแนวระดับ แขวนน้ำหนัก 400 N ที่ปลายขวา (6 m) และยึดสายเคเบิลที่ระยะ 4 m จากบานพับโดยทำมุม 30° เหนือแนวคาน แรงตึงในสายเคเบิลมีค่ากี่นิวตัน (sin 30° = 0.5)",
+              "expectedAnswer": 1500,
+              "unit": "N",
+              "givenHtml": "L = 6 m, W<sub>คาน</sub> = 200 N (ที่ 3 m), W<sub>ถ่วง</sub> = 400 N (ที่ 6 m), สายเคเบิลที่ 4 m มุม 30°",
+              "formulaHtml": "(T sin 30°) &times; 4 = (200 &times; 3) + (400 &times; 6)",
+              "stepsHtml": [
+                "T &times; 0.5 &times; 4 = 600 + 2,400 = 3,000",
+                "2T = 3,000 &rArr; T = 1,500 N"
+              ],
+              "finalAnswer": "1,500 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-12",
+              "num": "12",
+              "badge": "ประยุกต์ (แรงกลิ้งล้อขึ้นขอบฟุตบาท)",
+              "topicLabel": "ประยุกต์ (แรงกลิ้งล้อขึ้นขอบฟุตบาท)",
+              "promptHtml": "ล้อกลมสม่ำเสมอรัศมี 0.5 m หนัก 120 N วางชิดขอบขั้นบันไดสูง 0.1 m หากออกแรงดึง F ในแนวระดับที่แกนกลางล้อ ต้องออกแรงอย่างน้อยกี่นิวตันล้อจึงเริ่มปีนขึ้นขอบขั้นบันได",
+              "expectedAnswer": 90,
+              "unit": "N",
+              "givenHtml": "R = 0.5 m, W = 120 N, h = 0.1 m",
+              "formulaHtml": "F(R &minus; h) = W &radic;[R<sup>2</sup> &minus; (R &minus; h)<sup>2</sup>]",
+              "stepsHtml": [
+                "ระยะแนวดิ่งจากมุมขั้นบันไดถึงจุดศูนย์กลางล้อ: R &minus; h = 0.5 &minus; 0.1 = 0.4 m",
+                "ระยะแนวราบจากมุมขั้นบันไดถึงแนวแรงน้ำหนัก: &radic;(0.5<sup>2</sup> &minus; 0.4<sup>2</sup>) = 0.3 m",
+                "สมดุลโมเมนต์รอบมุมขั้นบันได: F &times; 0.4 = 120 &times; 0.3 = 36 &rArr; F = 90 N"
+              ],
+              "finalAnswer": "90 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-13",
+              "num": "13",
+              "badge": "หาตำแหน่งจุดหมุนของคานเบา",
+              "topicLabel": "หาตำแหน่งจุดหมุนของคานเบา",
+              "promptHtml": "คานเบายาว 5 m แขวนน้ำหนัก 40 N ที่ตำแหน่ง 0 m, แขวน 100 N ที่ตำแหน่ง 2 m และแขวน 60 N ที่ตำแหน่ง 5 m ต้องวางจุดหมุนไว้ที่ตำแหน่งใด (วัดจาก 0 m) คานจึงสมดุลในแนวระดับ",
+              "expectedAnswer": 2.5,
+              "unit": "m",
+              "givenHtml": "40 N (0 m), 100 N (2 m), 60 N (5 m)",
+              "formulaHtml": "x<sub>จุดหมุน</sub> = &Sigma;(W<sub>i</sub>x<sub>i</sub>) / &Sigma;W<sub>i</sub>",
+              "stepsHtml": [
+                "&Sigma;(W<sub>i</sub>x<sub>i</sub>) = (40 &times; 0) + (100 &times; 2) + (60 &times; 5) = 200 + 300 = 500 N&middot;m",
+                "น้ำหนักรวม = 40 + 100 + 60 = 200 N &rArr; x = 500 / 200 = 2.5 m"
+              ],
+              "finalAnswer": "2.5 เมตร (m)"
+            },
+            {
+              "id": "ch4-set3-14",
+              "num": "14",
+              "badge": "คานยึดผนังด้วยลวดสลิงสามเหลี่ยม 3-4-5",
+              "topicLabel": "คานยึดผนังด้วยลวดสลิงสามเหลี่ยม 3-4-5",
+              "promptHtml": "คานสม่ำเสมอยาว 4 m หนัก 120 N ยึดบานพับที่ผนังและวางตัวในแนวระดับ โดยมีลวดสลิงดึงจากปลายคานด้านนอกขึ้นไปยึดที่ผนังสูงจากบานพับ 3 m จงหาแรงดึงในลวดสลิง",
+              "expectedAnswer": 100,
+              "unit": "N",
+              "givenHtml": "L = 4 m, W = 120 N (ที่ 2 m), ระยะสูงบนผนัง = 3 m (ความยาวลวด = 5 m, sin &theta; = 3/5 = 0.6)",
+              "formulaHtml": "(T sin &theta;) &middot; 4 = 120 &times; 2",
+              "stepsHtml": [
+                "จากสามเหลี่ยม 3-4-5 ได้ sin &theta; = 3/5 = 0.6",
+                "เทคโมเมนต์รอบบานพับ: (T &times; 0.6) &times; 4 = 240 &rArr; 2.4T = 240 &rArr; T = 100 N"
+              ],
+              "finalAnswer": "100 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-15",
+              "num": "15",
+              "badge": "หาแรงคู่ควบ",
+              "topicLabel": "หาแรงคู่ควบ",
+              "promptHtml": "ใช้มือหมุนด้ามจับคู่ขนานที่มีระยะห่างระหว่างแนวแรง 0.6 m จนเกิดโมเมนต์ของแรงคู่ควบ 24 N·m ต้องออกแรงข้างละกี่นิวตัน",
+              "expectedAnswer": 40,
+              "unit": "N",
+              "givenHtml": "d = 0.6 m, M<sub>c</sub> = 24 N&middot;m",
+              "formulaHtml": "F = M<sub>c</sub> / d",
+              "stepsHtml": [
+                "F = 24 / 0.6 = 40 N"
+              ],
+              "finalAnswer": "40 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-16",
+              "num": "16",
+              "badge": "เสถียรภาพ (ความสูงสูงสุดไม่ล้มบนพื้นเอียง)",
+              "topicLabel": "เสถียรภาพ (ความสูงสูงสุดไม่ล้มบนพื้นเอียง)",
+              "promptHtml": "วางกล่องสม่ำเสมอฐานกว้าง 0.6 m บนพื้นเอียงทำมุม 37° กับแนวระดับ (พื้นเอียงฝืดมากไม่ไถล) กล่องจะมีความสูงได้มากที่สุดกี่เมตรจึงจะยังไม่พลิกล้ม (tan 37° = 0.75)",
+              "expectedAnswer": 0.8,
+              "unit": "m",
+              "givenHtml": "b = 0.6 m, &theta; = 37°, tan 37° = 0.75",
+              "formulaHtml": "tan &theta;<sub>crit</sub> = b / h",
+              "stepsHtml": [
+                "0.75 = 0.6 / h &rArr; h = 0.6 / 0.75 = 0.8 m"
+              ],
+              "finalAnswer": "0.8 เมตร (m)"
+            },
+            {
+              "id": "ch4-set3-17",
+              "num": "17",
+              "badge": "ประยุกต์ (ล้มก่อนหรือไถลก่อน)",
+              "topicLabel": "ประยุกต์ (ล้มก่อนหรือไถลก่อน)",
+              "promptHtml": "ตู้มวล 15 kg ฐานกว้าง 0.8 m สูง 1.2 m วางบนพื้นที่มี &mu;<sub>s</sub> = 0.4 หากผลักในแนวระดับที่ขอบบนสุด (1.2 m) ตู้จะเริ่มขยับ (ไถลหรือล้ม) เมื่อออกแรงกี่นิวตัน (g = 10 m/s²)",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "W = N = 150 N, b = 0.8 m, y = 1.2 m, &mu;<sub>s</sub> = 0.4",
+              "formulaHtml": "F<sub>ไถล</sub> = &mu;<sub>s</sub>N เทียบ F<sub>ล้ม</sub> = W(b/2) / y",
+              "stepsHtml": [
+                "F<sub>ไถล</sub> = 0.4 &times; 150 = 60 N",
+                "F<sub>ล้ม</sub> = (150 &times; 0.4) / 1.2 = 60 / 1.2 = 50 N",
+                "เนื่องจาก 50 N &lt; 60 N ตู้จึงพลิกล้มก่อนที่แรง 50 N"
+              ],
+              "finalAnswer": "50 นิวตัน (ล้มก่อนไถล)"
+            },
+            {
+              "id": "ch4-set3-18",
+              "num": "18",
+              "badge": "บันไดพิงผนังลื่น + คนปีนบันได",
+              "topicLabel": "บันไดพิงผนังลื่น + คนปีนบันได",
+              "promptHtml": "บันไดสม่ำเสมอยาว 5 m หนัก 160 N พิงผนังลื่นโดยฐานห่างผนัง 3 m (สูง 4 m) มีคนหนัก 200 N ปีนขึ้นไปได้ 3/5 ของความยาวบันได (ห่างผนังตามแนวราบจากโคน 1.8 m) แรงเสียดทานที่พื้นมีค่ากี่นิวตัน",
+              "expectedAnswer": 150,
+              "unit": "N",
+              "givenHtml": "W<sub>บันได</sub> = 160 N (ที่ 1.5 m), W<sub>คน</sub> = 200 N (ที่ 1.8 m), สูง 4 m",
+              "formulaHtml": "N<sub>ผนัง</sub> &times; 4 = (160 &times; 1.5) + (200 &times; 1.8)",
+              "stepsHtml": [
+                "4 N<sub>ผนัง</sub> = 240 + 360 = 600 &rArr; N<sub>ผนัง</sub> = 150 N",
+                "f<sub>พื้น</sub> = N<sub>ผนัง</sub> = 150 N"
+              ],
+              "finalAnswer": "150 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-19",
+              "num": "19",
+              "badge": "แผ่นไม้ยื่นขอบโต๊ะ",
+              "topicLabel": "แผ่นไม้ยื่นขอบโต๊ะ",
+              "promptHtml": "แผ่นไม้สม่ำเสมอยาว 5 m หนัก 200 N วางพาดบนโต๊ะโดยยื่นพ้นขอบโต๊ะ 2 m จะแขวนวัตถุที่ปลายที่ยื่นได้หนักสุดกี่นิวตันโดยไม่พลิกคว่ำ",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "L = 5 m (C.G. ที่ 2.5 m), ขอบโต๊ะอยู่ที่ 3 m (C.G. ห่างขอบโต๊ะ 0.5 m), ยื่น 2 m",
+              "formulaHtml": "W &times; 2 = 200 &times; 0.5",
+              "stepsHtml": [
+                "2W = 100 &rArr; W = 50 N"
+              ],
+              "finalAnswer": "50 นิวตัน (N)"
+            },
+            {
+              "id": "ch4-set3-20",
+              "num": "20",
+              "badge": "ลูกบาศก์บนพื้นฝืด",
+              "topicLabel": "ลูกบาศก์บนพื้นฝืด",
+              "promptHtml": "ลูกบาศก์สม่ำเสมอมวล 10 kg ยาวด้านละ 1.0 m วางบนพื้นที่มี &mu;<sub>s</sub> = 0.6 ออกแรงผลักในแนวระดับที่ขอบบนสุด (สูง 1.0 m) ต้องออกแรงอย่างน้อยกี่นิวตันลูกบาศก์จึงเริ่มขยับ (g = 10 m/s²)",
+              "expectedAnswer": 50,
+              "unit": "N",
+              "givenHtml": "W = N = 100 N, b = 1.0 m, y = 1.0 m, &mu;<sub>s</sub> = 0.6",
+              "formulaHtml": "F<sub>ไถล</sub> = &mu;<sub>s</sub>N เทียบ F<sub>ล้ม</sub> = W(b/2) / y",
+              "stepsHtml": [
+                "F<sub>ไถล</sub> = 0.6 &times; 100 = 60 N",
+                "F<sub>ล้ม</sub> = (100 &times; 0.5) / 1.0 = 50 N (น้อยกว่า 60 N จึงเริ่มล้มก่อน)"
+              ],
+              "finalAnswer": "50 นิวตัน (ล้มก่อนไถล)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalProblems": 60
+}

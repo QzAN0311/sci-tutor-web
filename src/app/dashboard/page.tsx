@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Trophy,
 } from "lucide-react";
-import { LESSONS } from "@/data/curriculum";
+import { isLessonReady, LESSONS } from "@/data/curriculum";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -132,7 +132,7 @@ async function DashboardContent() {
     (item) => !item.expires_at || new Date(item.expires_at) > new Date()
   );
 
-  const previewLessons = LESSONS.filter((l) => l.hasMdxContent);
+  const previewLessons = LESSONS.filter((l) => isLessonReady(l));
 
   return (
     <div className="space-y-8">

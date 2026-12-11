@@ -1,0 +1,1071 @@
+{
+  "subjectId": "physics",
+  "trackSlug": "mechanics",
+  "lessonSlug": "momentum-and-collisions",
+  "chapterCode": "บทที่ 6",
+  "title": "โมเมนตัมและการชน",
+  "subtitle": "โมเมนตัม แรงและการดล กราฟ F-t กฎการอนุรักษ์โมเมนตัม และการชนแบบยืดหยุ่น/ไม่ยืดหยุ่น",
+  "gradeLevel": "ม.4",
+  "noteFormat": "html",
+  "sections": [
+    {
+      "id": "6.1",
+      "code": "6.1",
+      "shortTitle": "6.1 โมเมนตัม",
+      "title": "6.1 โมเมนตัม (Momentum: p)",
+      "subtitle": "หัวข้อที่ 6.1",
+      "notesHtml": "<p>\r\n            ตามหลักสูตร สสวท. <strong>\"โมเมนตัม\"</strong> คือ ปริมาณที่บอกสภาพการเคลื่อนที่ของวัตถุ หรือความพยายามที่จะเคลื่อนที่ต่อไปข้างหน้าของวัตถุ\r\n            โดยนิยามเป็นผลคูณระหว่าง <strong>มวล</strong> กับ <strong>ความเร็ว</strong> ของวัตถุ วัตถุที่มีมวลมากหรือมีความเร็วมากจะมีโมเมนตัมมาก\r\n            ทำให้หยุดให้เคลื่อนที่ช้าลงหรือเปลี่ยนทิศทางได้ยาก\r\n          </p>\r\n\r\n          <!-- ภาพที่ 1 แบบโต้ตอบได้ (โมเมนตัม) -->\r\n          \r\n\r\n          <p><strong>สมการโมเมนตัม</strong></p>\r\n          <div class=\"formula-box math\">\r\n            <span class=\"vec\">p</span> = <i>m</i><span class=\"vec\">v</span>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong class=\"math vec\">p</strong> = โมเมนตัมของวัตถุ (หน่วยเป็น กิโลกรัม&middot;เมตร/วินาที, kg&middot;m/s หรือ นิวตัน&middot;วินาที, N&middot;s)</li>\r\n            <li><strong>m</strong> = มวลของวัตถุ (กิโลกรัม, kg)</li>\r\n            <li><strong class=\"math vec\">v</strong> = ความเร็วของวัตถุ (เมตร/วินาที, m/s)</li>\r\n          </ul>\r\n\r\n          <div class=\"condition-grid\">\r\n            <div class=\"cond-box cond-info\">\r\n              <strong>ปริมาณเวกเตอร์</strong>\r\n              โมเมนตัมมีทั้งขนาดและทิศทาง โดยทิศของ <span class=\"math vec\">p</span> จะชี้ไปใน <strong>ทิศเดียวกับความเร็ว <span class=\"math vec\">v</span> เสมอ</strong>\r\n            </div>\r\n            <div class=\"cond-box cond-zero\">\r\n              <strong>วัตถุอยู่นิ่ง (v = 0)</strong>\r\n              ไม่ว่าวัตถุจะมีมวลมากเพียงใด หากหยุดนิ่ง โมเมนตัมจะเท่ากับศูนย์ (<span class=\"math\">p = 0</span>)\r\n            </div>\r\n            <div class=\"cond-box cond-pos\">\r\n              <strong>กำหนดเครื่องหมาย 1 มิติ</strong>\r\n              นิยมกำหนดทิศไปทางขวาเป็นบวก (+) และทิศไปทางซ้ายเป็นลบ (&minus;) ก่อนแทนค่าทุกครั้ง\r\n            </div>\r\n          </div>"
+    },
+    {
+      "id": "6.2",
+      "code": "6.2",
+      "shortTitle": "6.2 แรงและการเปลี่ยนโมเมนตัม",
+      "title": "6.2 แรงและการเปลี่ยนโมเมนตัม (Force and Change in Momentum)",
+      "subtitle": "หัวข้อที่ 6.2",
+      "notesHtml": "<p>\r\n            จากกฎการเคลื่อนที่ข้อที่ 2 ของนิวตัน (<span class=\"math\">&Sigma;<span class=\"vec\">F</span> = <i>m</i><span class=\"vec\">a</span></span>)\r\n            เมื่อแทนความเร่ง <span class=\"math\"><span class=\"vec\">a</span> = (<span class=\"vec\">v</span> &minus; <span class=\"vec\">u</span>) / &Delta;<i>t</i></span>\r\n            จะพบว่า <strong>แรงลัพธ์ที่กระทำต่อวัตถุ มีค่าเท่ากับ อัตราการเปลี่ยนแปลงโมเมนตัมของวัตถุต่อหนึ่งหน่วยเวลา</strong>\r\n          </p>\r\n\r\n          <div class=\"formula-box math\">\r\n            &Sigma;<span class=\"vec\">F</span> = <span class=\"frac\"><span class=\"num\">&Delta;<span class=\"vec\">p</span></span><span class=\"den\">&Delta;<i>t</i></span></span>\r\n            = <span class=\"frac\"><span class=\"num\"><i>m</i><span class=\"vec\">v</span> &minus; <i>m</i><span class=\"vec\">u</span></span><span class=\"den\">&Delta;<i>t</i></span></span>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong class=\"math\">&Sigma;<span class=\"vec\">F</span></strong> = แรงลัพธ์เฉลี่ยที่กระทำต่อวัตถุ (นิวตัน, N)</li>\r\n            <li><strong class=\"math\">&Delta;<span class=\"vec\">p</span></strong> = โมเมนตัมที่เปลี่ยนไป (<span class=\"math\"><span class=\"vec\">p</span><sub>หลัง</sub> &minus; <span class=\"vec\">p</span><sub>ก่อน</sub></span>)</li>\r\n            <li><strong class=\"math vec\">u</strong>, <strong class=\"math vec\">v</strong> = ความเร็วเริ่มต้น และ ความเร็วสุดท้าย (m/s) — ต้องใส่เครื่องหมาย + / &minus; ตามทิศทาง</li>\r\n            <li><strong>&Delta;t</strong> = ช่วงเวลาที่แรงกระทำ (วินาที, s)</li>\r\n          </ul>\r\n\r\n          <h3>ข้อควรระวังในการคำนวณ <span class=\"math\">&Delta;<span class=\"vec\">p</span></span></h3>\r\n          <div class=\"condition-grid\">\r\n            <div class=\"cond-box cond-pos\">\r\n              <strong>ความเร็วเพิ่มขึ้นในทิศเดิม</strong>\r\n              <span class=\"math\">u = +3, v = +10 &rArr; &Delta;p = m(10 &minus; 3) = +7m</span>\r\n            </div>\r\n            <div class=\"cond-box cond-neg\">\r\n              <strong>ชนแล้วสะท้อนกลับทิศตรงข้าม</strong>\r\n              <span class=\"math\">u = +10, v = &minus;6 &rArr; &Delta;p = m(&minus;6 &minus; 10) = &minus;16m</span> (ขนาดรวมกัน!)\r\n            </div>\r\n            <div class=\"cond-box cond-zero\">\r\n              <strong>ชนแล้วหยุดนิ่ง (v = 0)</strong>\r\n              <span class=\"math\">u = +10, v = 0 &rArr; &Delta;p = m(0 &minus; 10) = &minus;10m</span>\r\n            </div>\r\n          </div>"
+    },
+    {
+      "id": "6.3",
+      "code": "6.3",
+      "shortTitle": "6.3 การดลและแรงดล",
+      "title": "6.3 การดลและแรงดล (Impulse &amp; Impulsive Force)",
+      "subtitle": "หัวข้อที่ 6.3",
+      "notesHtml": "<p>\r\n            <strong>การดล (<span class=\"math vec\">I</span>)</strong> คือ ผลคูณระหว่างแรงลัพธ์เฉลี่ยที่กระทำต่อวัตถุในช่วงเวลาสั้นๆ กับช่วงเวลานั้น\r\n            ซึ่งมีค่าเท่ากับ <strong>โมเมนตัมที่เปลี่ยนไปของวัตถุ</strong> ส่วนแรงขนาดมากที่กระทำในช่วงเวลาสั้นมากๆ เรียกว่า <strong>แรงดล (<span class=\"math\"><span class=\"vec\">F</span><sub>avg</sub></span>)</strong>\r\n          </p>\r\n\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <p><strong>สมการการดลและแรงดลเฉลี่ย</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <span class=\"vec\">I</span> = &Sigma;<span class=\"vec\">F</span><sub>avg</sub> &middot; &Delta;<i>t</i> = &Delta;<span class=\"vec\">p</span> = <i>m</i>(<span class=\"vec\">v</span> &minus; <span class=\"vec\">u</span>)\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <p><strong>การหาการดลจากกราฟแรงกับเวลา (F–t)</strong></p>\r\n              <div class=\"formula-box math\">\r\n                <i>I</i> = พื้นที่ใต้กราฟ <i>F</i>–<i>t</i>\r\n              </div>\r\n            </div>\r\n          </div>\r\n\r\n          <div class=\"info-callout\">\r\n            <strong>การประยุกต์ในชีวิตประจำวัน (แนว สสวท.):</strong> เมื่อการเปลี่ยนโมเมนตัม (<span class=\"math\">&Delta;p</span>) คงที่ เช่น รถหยุดนิ่ง หรือรับลูกบอลที่พุ่งมา\r\n            การ<strong>ยืดเวลาการปะทะ (&Delta;t) ให้นานขึ้น</strong> จะทำให้<strong>แรงดลเฉลี่ย (F<sub>avg</sub>) ลดลง</strong> อย่างมาก\r\n            ตัวอย่างเช่น ถุงลมนิรภัยและกันชนยุบตัวของรถยนต์ เบาะรองรับนักกระโดดสูง และการผ่อนมือถอยหลังขณะรับลูกบอล\r\n          </div>\r\n\r\n          <!-- ภาพที่ 2 แบบโต้ตอบได้ (กราฟ F-t และการยืดเวลาปะทะ) -->"
+    },
+    {
+      "id": "6.4",
+      "code": "6.4",
+      "shortTitle": "6.4 กฎการอนุรักษ์โมเมนตัม",
+      "title": "6.4 กฎการอนุรักษ์โมเมนตัม (Law of Conservation of Momentum)",
+      "subtitle": "หัวข้อที่ 6.4",
+      "notesHtml": "<p>\r\n            เมื่อวัตถุสองก้อนชนกันหรือดีดตัวออกจากกัน แรงที่วัตถุทั้งสองกระทำต่อกันเป็น <strong>แรงกิริยา–ปฏิกิริยา</strong> ที่มีขนาดเท่ากันแต่ทิศตรงข้าม\r\n            (<span class=\"math\"><span class=\"vec\">F</span><sub>12</sub> = &minus;<span class=\"vec\">F</span><sub>21</sub></span>)\r\n            และใช้เวลาชนเท่ากัน ดังนั้นผลรวมของการเปลี่ยนแปลงโมเมนตัมจึงหักล้างกันเป็นศูนย์\r\n          </p>\r\n          <p>\r\n            <strong>ใจความกฎการอนุรักษ์โมเมนตัม:</strong> \"เมื่อไม่มีแรงภายนอกมากระทำต่อระบบ หรือแรงลัพธ์ภายนอกเป็นศูนย์\r\n            (<span class=\"math\">&Sigma;<span class=\"vec\">F</span><sub>ภายนอก</sub> = 0</span>) ผลรวมโมเมนตัมของระบบก่อนชนย่อมเท่ากับผลรวมโมเมนตัมของระบบหลังชนเสมอ\"\r\n          </p>\r\n\r\n          <div class=\"formula-box math\">\r\n            &Sigma;<span class=\"vec\">p</span><sub>ก่อน</sub> = &Sigma;<span class=\"vec\">p</span><sub>หลัง</sub>\r\n            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;\r\n            <i>m</i><sub>1</sub><span class=\"vec\">u</span><sub>1</sub> + <i>m</i><sub>2</sub><span class=\"vec\">u</span><sub>2</sub>\r\n            = <i>m</i><sub>1</sub><span class=\"vec\">v</span><sub>1</sub> + <i>m</i><sub>2</sub><span class=\"vec\">v</span><sub>2</sub>\r\n          </div>\r\n          <ul class=\"var-list\">\r\n            <li><strong>m<sub>1</sub>, m<sub>2</sub></strong> = มวลของวัตถุที่ 1 และ 2 (kg)</li>\r\n            <li><strong class=\"math\"><span class=\"vec\">u</span><sub>1</sub>, <span class=\"vec\">u</span><sub>2</sub></strong> = ความเร็วก่อนชนของวัตถุที่ 1 และ 2 (m/s)</li>\r\n            <li><strong class=\"math\"><span class=\"vec\">v</span><sub>1</sub>, <span class=\"vec\">v</span><sub>2</sub></strong> = ความเร็วหลังชนของวัตถุที่ 1 และ 2 (m/s)</li>\r\n          </ul>"
+    },
+    {
+      "id": "6.5",
+      "code": "6.5",
+      "shortTitle": "6.5 การชนและการดีดตัวแยกจากกัน",
+      "title": "6.5 การชนและการดีดตัวแยกจากกัน",
+      "subtitle": "หัวข้อที่ 6.5",
+      "notesHtml": "<h3>6.5.1 การชนของวัตถุในหนึ่งมิติ (Collisions in 1D)</h3>\r\n          <p>\r\n            ในหลักสูตร สสวท. การชนในแนวเส้นตรงแบ่งตามการอนุรักษ์พลังงานจลน์ออกเป็น 2 ประเภทหลัก:\r\n          </p>\r\n\r\n          <div class=\"table-wrap\">\r\n            <table class=\"compare-table\">\r\n              <thead>\r\n                <tr>\r\n                  <th>ประเภทการชน</th>\r\n                  <th>โมเมนตัมรวม (&Sigma;<span class=\"math vec\">p</span>)</th>\r\n                  <th>พลังงานจลน์รวม (&Sigma;E<sub>k</sub>)</th>\r\n                  <th>สมการสำคัญเพิ่มเติม</th>\r\n                </tr>\r\n              </thead>\r\n              <tbody>\r\n                <tr>\r\n                  <td><strong>1. การชนแบบยืดหยุ่น</strong><br /><span style=\"font-size:0.85rem;color:var(--text-muted);\">(Elastic Collision)</span></td>\r\n                  <td><strong style=\"color:var(--success);\">อนุรักษ์ (คงที่)</strong><br /><span class=\"math\">&Sigma;p<sub>ก่อน</sub> = &Sigma;p<sub>หลัง</sub></span></td>\r\n                  <td><strong style=\"color:var(--success);\">อนุรักษ์ (คงที่)</strong><br /><span class=\"math\">&Sigma;E<sub>k,ก่อน</sub> = &Sigma;E<sub>k,หลัง</sub></span></td>\r\n                  <td>\r\n                    <span class=\"math\">u<sub>1</sub> + v<sub>1</sub> = u<sub>2</sub> + v<sub>2</sub></span><br />\r\n                    <span style=\"font-size:0.85rem;color:var(--text-muted);\">ถ้า m<sub>1</sub> = m<sub>2</sub> จะแลกเปลี่ยนความเร็วกัน</span>\r\n                  </td>\r\n                </tr>\r\n                <tr>\r\n                  <td><strong>2. การชนแบบไม่ยืดหยุ่น</strong><br /><span style=\"font-size:0.85rem;color:var(--text-muted);\">(Inelastic Collision)</span></td>\r\n                  <td><strong style=\"color:var(--success);\">อนุรักษ์ (คงที่)</strong><br /><span class=\"math\">&Sigma;p<sub>ก่อน</sub> = &Sigma;p<sub>หลัง</sub></span></td>\r\n                  <td><strong style=\"color:var(--danger);\">ไม่อนุรักษ์ (ลดลง)</strong><br /><span class=\"math\">&Sigma;E<sub>k,ก่อน</sub> &gt; &Sigma;E<sub>k,หลัง</sub></span></td>\r\n                  <td>สูญเสียพลังงานเป็นความร้อน เสียง หรือการเปลี่ยนรูป</td>\r\n                </tr>\r\n                <tr>\r\n                  <td><strong>กรณีพิเศษ: ชนแล้วติดกันไป</strong><br /><span style=\"font-size:0.85rem;color:var(--text-muted);\">(Perfectly Inelastic)</span></td>\r\n                  <td><strong style=\"color:var(--success);\">อนุรักษ์ (คงที่)</strong></td>\r\n                  <td><strong style=\"color:var(--danger);\">สูญเสียพลังงานมากที่สุด</strong></td>\r\n                  <td><span class=\"math\">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v</span></td>\r\n                </tr>\r\n              </tbody>\r\n            </table>\r\n          </div>\r\n\r\n          <div class=\"info-callout\">\r\n            <strong>เชื่อมโยงกับบทที่ 5 (ลูกตุ้มขีปนาวุธ — Ballistic Pendulum):</strong>\r\n            เมื่อกระสุนวิ่งเข้าฝังในแท่งไม้แล้วแกว่งขึ้นสูง การแก้โจทย์ต้องแบ่งเป็น 2 ช่วง คือ\r\n            (1) <em>ขณะชนฝัง</em> ใช้ <strong>กฎการอนุรักษ์โมเมนตัม</strong> (พลังงานจลน์ไม่คงที่!) และ\r\n            (2) <em>ขณะแกว่งขึ้นสูง</em> ใช้ <strong>กฎการอนุรักษ์พลังงานกล</strong> จากบทที่ 5\r\n            \r\n          </div>\r\n\r\n          <!-- ภาพที่ 3 แบบเคลื่อนไหวและโต้ตอบได้ (การชนใน 1 มิติ) -->\r\n          \r\n\r\n          <h3>6.5.2 การดีดตัวแยกจากกันของวัตถุในหนึ่งมิติ (Recoil / Separation)</h3>\r\n          <p>\r\n            เมื่อวัตถุสองก้อนเคยอยู่นิ่งติดกัน (เช่น ปืนใหญ่กับลูกปืน หรือมวลสองก้อนอัดติดสปริง) แล้วเกิดการระเบิดหรือดีดตัวแยกออกจากกัน\r\n            โมเมนตัมรวมเริ่มต้นเป็นศูนย์ (<span class=\"math\">&Sigma;p<sub>ก่อน</sub> = 0</span>) ดังนั้นหลังแยกจากกันวัตถุทั้งสองจะเคลื่อนที่ไปใน <strong>ทิศตรงข้าม</strong>\r\n            ด้วยขนาดโมเมนตัมเท่ากัน:\r\n          </p>\r\n          <div class=\"formula-box math\">\r\n            0 = <i>m</i><sub>1</sub><span class=\"vec\">v</span><sub>1</sub> + <i>m</i><sub>2</sub><span class=\"vec\">v</span><sub>2</sub>\r\n            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;\r\n            <span class=\"frac\"><span class=\"num\"><i>v</i><sub>1</sub></span><span class=\"den\"><i>v</i><sub>2</sub></span></span>\r\n            =\r\n            <span class=\"frac\"><span class=\"num\"><i>E</i><sub>k1</sub></span><span class=\"den\"><i>E</i><sub>k2</sub></span></span>\r\n            =\r\n            <span class=\"frac\"><span class=\"num\"><i>m</i><sub>2</sub></span><span class=\"den\"><i>m</i><sub>1</sub></span></span>\r\n          </div>\r\n          <p style=\"font-size:0.94rem;color:var(--text-muted);\">\r\n            ข้อสังเกต: มวลก้อนที่<strong>เบากว่า</strong>จะได้<strong>อัตราเร็วและพลังงานจลน์มากกว่า</strong>ในอัตราส่วนผกผันกับมวล\r\n          </p>\r\n\r\n          <h3>6.5.3 เสริมพื้นฐาน: การชนในสองมิติ (Collisions in 2D)</h3>\r\n          <p>\r\n            หากแนวการเคลื่อนที่ก่อนและหลังชนไม่ได้อยู่ในแนวเส้นตรงเดียวกัน (เช่น การชนของลูกบิลเลียดหรือรถที่ทางแยก)\r\n            ให้<strong>แยกคิดกฎการอนุรักษ์โมเมนตัมตามแกน X และแกน Y อย่างอิสระ</strong>:\r\n          </p>\r\n          <div class=\"formula-grid\">\r\n            <div>\r\n              <div class=\"formula-box math\">\r\n                &Sigma;<i>p</i><sub>x,ก่อน</sub> = &Sigma;<i>p</i><sub>x,หลัง</sub>\r\n              </div>\r\n            </div>\r\n            <div>\r\n              <div class=\"formula-box math\">\r\n                &Sigma;<i>p</i><sub>y,ก่อน</sub> = &Sigma;<i>p</i><sub>y,หลัง</sub>\r\n              </div>\r\n            </div>\r\n          </div>\r\n          <p style=\"font-size:0.94rem;color:var(--text-muted);\">\r\n            กรณีพิเศษ: หากวัตถุมวลเท่ากัน (m<sub>1</sub> = m<sub>2</sub>) ชนวัตถุที่อยู่นิ่งแบบยืดหยุ่นในสองมิติ หลังชนวัตถุทั้งสองจะแยกออกจากกันทำมุมตั้งฉากเสมอ (&theta;<sub>1</sub> + &theta;<sub>2</sub> = 90&deg;)\r\n          </p>"
+    }
+  ],
+  "problemSets": [
+    {
+      "id": "set1",
+      "label": "ชุดที่ 1 (พื้นฐาน สสวท.)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch6",
+          "heading": "บทที่ 6 โมเมนตัมและการชน — ชุดที่ 1 (พื้นฐาน สสวท.)",
+          "problems": [
+            {
+              "id": "ch6-set1-1",
+              "num": "1",
+              "badge": "โมเมนตัม (p = mv)",
+              "topicLabel": "โมเมนตัม (p = mv)",
+              "promptHtml": "รถยนต์มวล 1,200 กิโลกรัม กำลังเคลื่อนที่ไปทางทิศตะวันออกด้วยอัตราเร็ว 15 เมตร/วินาที รถยนต์คันนี้มีขนาดโมเมนตัมเท่าใด",
+              "expectedAnswer": 18000,
+              "unit": "kg·m/s",
+              "givenHtml": "m = 1,200 kg, v = 15 m/s (ทิศตะวันออก)",
+              "formulaHtml": "p = m &middot; v",
+              "stepsHtml": [
+                "โมเมนตัมเป็นปริมาณเวกเตอร์ที่มีทิศทางเดียวกับความเร็ว โดยมีขนาดคำนวณจากสมการ p = mv",
+                "แทนค่าลงในสมการ: p = 1,200 &times; 15",
+                "p = 18,000 kg&middot;m/s (ทิศตะวันออก)"
+              ],
+              "finalAnswer": "18,000 กิโลกรัม·เมตร/วินาที (kg·m/s)"
+            },
+            {
+              "id": "ch6-set1-2",
+              "num": "2",
+              "badge": "หาอัตราเร็วจากโมเมนตัม",
+              "topicLabel": "หาอัตราเร็วจากโมเมนตัม",
+              "promptHtml": "วัตถุมวล 4 กิโลกรัม เคลื่อนที่ด้วยโมเมนตัมขนาด 36 กิโลกรัม·เมตร/วินาที วัตถุก้อนนี้กำลังเคลื่อนที่ด้วยอัตราเร็วเท่าใด",
+              "expectedAnswer": 9,
+              "unit": "m/s",
+              "givenHtml": "m = 4 kg, p = 36 kg·m/s",
+              "formulaHtml": "p = m &middot; v &rArr; v = p / m",
+              "stepsHtml": [
+                "จากสมการโมเมนตัม p = mv ย้ายข้างเพื่อหาขนาดความเร็ว: v = p / m",
+                "แทนค่า: v = 36 / 4 = 9 m/s"
+              ],
+              "finalAnswer": "9 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-3",
+              "num": "3",
+              "badge": "การเปลี่ยนโมเมนตัม (ทิศเดิม)",
+              "topicLabel": "การเปลี่ยนโมเมนตัม (ทิศเดิม)",
+              "promptHtml": "วัตถุมวล 2 กิโลกรัม เดิมเคลื่อนที่ไปทางขวาด้วยความเร็ว 3 เมตร/วินาที ต่อมาถูกแรงกระทำในทิศทางเดิมจนมีความเร็วเพิ่มขึ้นเป็น 11 เมตร/วินาที จงหาขนาดของโมเมนตัมที่เปลี่ยนไป",
+              "expectedAnswer": 16,
+              "unit": "kg·m/s",
+              "givenHtml": "m = 2 kg, u = +3 m/s, v = +11 m/s (กำหนดทิศไปทางขวาเป็นบวก)",
+              "formulaHtml": "&Delta;p = m(v &minus; u)",
+              "stepsHtml": [
+                "คำนวณโมเมนตัมก่อนเปลี่ยน: p<sub>1</sub> = m &middot; u = 2 &times; 3 = 6 kg&middot;m/s",
+                "คำนวณโมเมนตัมหลังเปลี่ยน: p<sub>2</sub> = m &middot; v = 2 &times; 11 = 22 kg&middot;m/s",
+                "โมเมนตัมที่เปลี่ยนไป: &Delta;p = p<sub>2</sub> &minus; p<sub>1</sub> = 22 &minus; 6 = 16 kg&middot;m/s"
+              ],
+              "finalAnswer": "16 กิโลกรัม·เมตร/วินาที (kg·m/s)"
+            },
+            {
+              "id": "ch6-set1-4",
+              "num": "4",
+              "badge": "การดลเมื่อสะท้อนกลับ",
+              "topicLabel": "การดลเมื่อสะท้อนกลับ",
+              "promptHtml": "ลูกบอลมวล 0.5 กิโลกรัม เคลื่อนที่เข้าชนกำแพงในแนวตั้งฉากด้วยอัตราเร็ว 12 เมตร/วินาที แล้วสะท้อนกลับออกมาในแนวเดิมด้วยอัตราเร็ว 8 เมตร/วินาที จงหาขนาดของการดลที่กำแพงกระทำต่อลูกบอล",
+              "expectedAnswer": 10,
+              "unit": "N·s",
+              "givenHtml": "m = 0.5 kg, u = +12 m/s (ทิศเข้าหากำแพงเป็นบวก), v = &minus;8 m/s (ทิศสะท้อนกลับเป็นลบ)",
+              "formulaHtml": "I = &Delta;p = m(v &minus; u)",
+              "stepsHtml": [
+                "เนื่องจากโมเมนตัมเป็นปริมาณเวกเตอร์ จึงต้องกำหนดเครื่องหมายทิศทาง: ให้ทิศเข้าชนกำแพงเป็นบวก (+) และทิศสะท้อนกลับเป็นลบ (&minus;)",
+                "แทนค่าในสมการการดล: I = 0.5 &times; [(&minus;8) &minus; (+12)]",
+                "I = 0.5 &times; (&minus;20) = &minus;10 N&middot;s (เครื่องหมายลบบอกว่าแรงดลมีทิศพุ่งออกจากกำแพง)",
+                "ดังนั้น ขนาดของการดล |I| = 10 N&middot;s"
+              ],
+              "finalAnswer": "10 นิวตัน·วินาที (N·s)"
+            },
+            {
+              "id": "ch6-set1-5",
+              "num": "5",
+              "badge": "แรงดลเฉลี่ย",
+              "topicLabel": "แรงดลเฉลี่ย",
+              "promptHtml": "นักฟุตบอลเตะลูกบอลมวล 0.4 กิโลกรัม ที่วางอยู่นิ่งให้พุ่งออกไปด้วยความเร็ว 25 เมตร/วินาที หากเท้าสัมผัสลูกบอลเป็นเวลา 0.05 วินาที จงหาขนาดของแรงดลเฉลี่ยที่เท้ากระทำต่อลูกบอล",
+              "expectedAnswer": 200,
+              "unit": "N",
+              "givenHtml": "m = 0.4 kg, u = 0 m/s, v = 25 m/s, &Delta;t = 0.05 s",
+              "formulaHtml": "F<sub>avg</sub> = &Delta;p / &Delta;t = m(v &minus; u) / &Delta;t",
+              "stepsHtml": [
+                "หาการเปลี่ยนแปลงโมเมนตัมของลูกบอล: &Delta;p = 0.4 &times; (25 &minus; 0) = 10 kg&middot;m/s",
+                "หาขนาดแรงดลเฉลี่ย: F<sub>avg</sub> = &Delta;p / &Delta;t = 10 / 0.05",
+                "F<sub>avg</sub> = 200 N"
+              ],
+              "finalAnswer": "200 นิวตัน (N)"
+            },
+            {
+              "id": "ch6-set1-6",
+              "num": "6",
+              "badge": "การดลจากกราฟ F-t (สามเหลี่ยม)",
+              "topicLabel": "การดลจากกราฟ F-t (สามเหลี่ยม)",
+              "promptHtml": "กราฟความสัมพันธ์ระหว่างแรงดล (F) กับเวลา (t) ที่กระทำต่อวัตถุชิ้นหนึ่งมีลักษณะเป็นรูปสามเหลี่ยม โดยมีช่วงเวลาที่แรงกระทำตั้งแต่ t = 0 ถึง t = 0.4 วินาที และมีแรงสูงสุดเท่ากับ 60 นิวตัน จงหาขนาดของการดลทั้งหมดที่เกิดขึ้น",
+              "expectedAnswer": 12,
+              "unit": "N·s",
+              "givenHtml": "กราฟ F-t รูปสามเหลี่ยม ฐาน &Delta;t = 0.4 s, สูง F<sub>max</sub> = 60 N",
+              "formulaHtml": "I = พื้นที่ใต้กราฟ F-t = &frac12; &times; ฐาน &times; สูง",
+              "stepsHtml": [
+                "การดลสามารถหาได้จาก \"พื้นที่ใต้กราฟ\" ระหว่างแรง (แกน y) และเวลา (แกน x)",
+                "พื้นที่ใต้กราฟเป็นรูปสามเหลี่ยมที่มีฐาน = 0.4 s และความสูง = 60 N",
+                "คำนวณพื้นที่: I = &frac12; &times; 0.4 &times; 60 = 12 N&middot;s"
+              ],
+              "finalAnswer": "12 นิวตัน·วินาที (N·s)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:380px;\">\n        <svg viewBox=\"0 0 320 190\" width=\"100%\" height=\"170\" aria-label=\"กราฟ F-t ข้อ 6\">\n          <polygon points=\"50,150 155,35 260,150\" fill=\"rgba(37,99,235,0.18)\" stroke=\"#2563eb\" stroke-width=\"2.5\" />\n          <line x1=\"50\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"15\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"50\" y1=\"35\" x2=\"155\" y2=\"35\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\" />\n          <text x=\"42\" y=\"40\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\">60</text>\n          <text x=\"42\" y=\"155\" text-anchor=\"end\" font-size=\"12\">0</text>\n          <text x=\"155\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">0.2</text>\n          <text x=\"260\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">0.4</text>\n          <text x=\"294\" y=\"154\" font-size=\"12\" font-weight=\"600\">t (s)</text>\n          <text x=\"55\" y=\"20\" font-size=\"12\" font-weight=\"600\">F (N)</text>\n          <text x=\"155\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\" font-weight=\"700\">พื้นที่ = 12 N·s</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch6-set1-7",
+              "num": "7",
+              "badge": "กราฟ F-t (สี่เหลี่ยมคางหมู)",
+              "topicLabel": "กราฟ F-t (สี่เหลี่ยมคางหมู)",
+              "promptHtml": "วัตถุมวล 5 กิโลกรัม กำลังเคลื่อนที่ด้วยความเร็ว 4 เมตร/วินาที ต่อมามีแรงกระทำในทิศเดียวกับการเคลื่อนที่ตามกราฟ F-t โดยช่วงเวลา 0 ถึง 1 วินาที แรงคงที่ 20 นิวตัน จากนั้นช่วงเวลา 1 ถึง 2 วินาที แรงลดลงสม่ำเสมอจนเหลือ 0 นิวตัน จงหาความเร็วของวัตถุที่เวลา t = 2 วินาที",
+              "expectedAnswer": 10,
+              "unit": "m/s",
+              "givenHtml": "m = 5 kg, u = 4 m/s, กราฟ F-t สี่เหลี่ยมคางหมู (คู่ขนาน = 1 s และ 2 s, สูง = 20 N)",
+              "formulaHtml": "I = พื้นที่ใต้กราฟ F-t = m(v &minus; u)",
+              "stepsHtml": [
+                "หาการดลจากพื้นที่ใต้กราฟ (แบ่งเป็นสี่เหลี่ยมผืนผ้า + สามเหลี่ยม หรือใช้สูตรสี่เหลี่ยมคางหมู):",
+                "พื้นที่ = (20 &times; 1) + (&frac12; &times; 1 &times; 20) = 20 + 10 = 30 N&middot;s",
+                "ตั้งสมการการดล: I = m(v &minus; u) &rArr; 30 = 5(v &minus; 4)",
+                "6 = v &minus; 4 &rArr; v = 10 m/s"
+              ],
+              "finalAnswer": "10 เมตร/วินาที (m/s)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:380px;\">\n        <svg viewBox=\"0 0 320 190\" width=\"100%\" height=\"170\" aria-label=\"กราฟ F-t ข้อ 7\">\n          <polygon points=\"50,150 50,45 155,45 260,150\" fill=\"rgba(22,163,74,0.16)\" stroke=\"#16a34a\" stroke-width=\"2.5\" />\n          <line x1=\"50\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"15\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"155\" y1=\"45\" x2=\"155\" y2=\"150\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\" />\n          <text x=\"42\" y=\"50\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\">20</text>\n          <text x=\"42\" y=\"155\" text-anchor=\"end\" font-size=\"12\">0</text>\n          <text x=\"155\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">1</text>\n          <text x=\"260\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">2</text>\n          <text x=\"294\" y=\"154\" font-size=\"12\" font-weight=\"600\">t (s)</text>\n          <text x=\"55\" y=\"20\" font-size=\"12\" font-weight=\"600\">F (N)</text>\n          <text x=\"130\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\" font-weight=\"700\">I = 30 N·s</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch6-set1-8",
+              "num": "8",
+              "badge": "ชนติดกันไป (วัตถุที่สองนิ่ง)",
+              "topicLabel": "ชนติดกันไป (วัตถุที่สองนิ่ง)",
+              "promptHtml": "รถทดลองมวล 2 กิโลกรัม เคลื่อนที่ด้วยความเร็ว 6 เมตร/วินาที เข้าชนรถทดลองมวล 4 กิโลกรัม ที่จอดอยู่นิ่งบนรางลื่น หลังชนรถทั้งสองติดกันไป จงหาความเร็วหลังชนของรถทั้งสอง",
+              "expectedAnswer": 2,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 2 kg, u<sub>1</sub> = 6 m/s, m<sub>2</sub> = 4 kg, u<sub>2</sub> = 0 m/s (หลังชนติดกันไป)",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v",
+              "stepsHtml": [
+                "ใช้กฎการอนุรักษ์โมเมนตัม: &Sigma;p<sub>ก่อน</sub> = &Sigma;p<sub>หลัง</sub>",
+                "แทนค่า: (2 &times; 6) + (4 &times; 0) = (2 + 4)v",
+                "12 = 6v &rArr; v = 12 / 6 = 2 m/s (ทิศเดียวกับรถคันแรก)"
+              ],
+              "finalAnswer": "2 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-9",
+              "num": "9",
+              "badge": "ชนติดกันไป (วิ่งสวนทางกัน)",
+              "topicLabel": "ชนติดกันไป (วิ่งสวนทางกัน)",
+              "promptHtml": "วัตถุ A มวล 3 กิโลกรัม เคลื่อนที่ไปทางขวาด้วยความเร็ว 8 เมตร/วินาที เข้าชนวัตถุ B มวล 2 กิโลกรัม ที่เคลื่อนที่สวนทางมาทางซ้ายด้วยความเร็ว 7 เมตร/วินาที หลังชนวัตถุทั้งสองติดกันไป จงหาขนาดความเร็วหลังชน",
+              "expectedAnswer": 2,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 3 kg, u<sub>A</sub> = +8 m/s (ขวาเป็นบวก), m<sub>B</sub> = 2 kg, u<sub>B</sub> = &minus;7 m/s (ซ้ายเป็นลบ)",
+              "formulaHtml": "m<sub>A</sub>u<sub>A</sub> + m<sub>B</sub>u<sub>B</sub> = (m<sub>A</sub> + m<sub>B</sub>)v",
+              "stepsHtml": [
+                "กำหนดทิศไปทางขวาเป็นบวก (+) และทิศไปทางซ้ายเป็นลบ (&minus;)",
+                "แทนค่าในสมการอนุรักษ์โมเมนตัม: (3 &times; 8) + (2 &times; (&minus;7)) = (3 + 2)v",
+                "24 &minus; 14 = 5v &rArr; 10 = 5v &rArr; v = +2 m/s (เคลื่อนที่ไปทางขวา)"
+              ],
+              "finalAnswer": "2 เมตร/วินาที (ไปทางขวา)"
+            },
+            {
+              "id": "ch6-set1-10",
+              "num": "10",
+              "badge": "ชนแล้วแยกจากกัน (1 มิติ)",
+              "topicLabel": "ชนแล้วแยกจากกัน (1 มิติ)",
+              "promptHtml": "วัตถุมวล 4 กิโลกรัม เคลื่อนที่ไปทางขวาด้วยความเร็ว 5 เมตร/วินาที เข้าชนวัตถุมวล 2 กิโลกรัม ที่อยู่นิ่ง หลังชนวัตถุมวล 4 กิโลกรัม ยังคงเคลื่อนที่ไปทางขวาด้วยความเร็ว 2 เมตร/วินาที จงหาความเร็วของวัตถุมวล 2 กิโลกรัม หลังชน",
+              "expectedAnswer": 6,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 4 kg, u<sub>1</sub> = 5 m/s, m<sub>2</sub> = 2 kg, u<sub>2</sub> = 0, v<sub>1</sub> = 2 m/s",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>",
+              "stepsHtml": [
+                "ตั้งสมการกฎการอนุรักษ์โมเมนตัม: (4 &times; 5) + (2 &times; 0) = (4 &times; 2) + 2v<sub>2</sub>",
+                "20 = 8 + 2v<sub>2</sub>",
+                "2v<sub>2</sub> = 20 &minus; 8 = 12 &rArr; v<sub>2</sub> = 6 m/s (ไปทางขวา)"
+              ],
+              "finalAnswer": "6 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-11",
+              "num": "11",
+              "badge": "พลังงานจลน์ที่สูญเสียในการชน",
+              "topicLabel": "พลังงานจลน์ที่สูญเสียในการชน",
+              "promptHtml": "ลูกบอลมวล 2 กิโลกรัม วิ่งด้วยความเร็ว 6 เมตร/วินาที เข้าชนลูกบอลมวล 4 กิโลกรัม ที่อยู่นิ่งแล้วติดกันไป (ความเร็วร่วมหลังชน 2 เมตร/วินาที) การชนครั้งนี้สูญเสียพลังงานจลน์ไปกี่จูล",
+              "expectedAnswer": 24,
+              "unit": "J",
+              "givenHtml": "m<sub>1</sub> = 2 kg, u<sub>1</sub> = 6 m/s, m<sub>2</sub> = 4 kg, u<sub>2</sub> = 0, ความเร็วหลังชน v = 2 m/s",
+              "formulaHtml": "&Delta;E<sub>k,สูญเสีย</sub> = E<sub>k,ก่อน</sub> &minus; E<sub>k,หลัง</sub>",
+              "stepsHtml": [
+                "หาพลังงานจลน์รวมก่อนชน: E<sub>k,ก่อน</sub> = &frac12;(2)(6)<sup>2</sup> + 0 = 36 J",
+                "หาพลังงานจลน์รวมหลังชน: E<sub>k,หลัง</sub> = &frac12;(2 + 4)(2)<sup>2</sup> = 3 &times; 4 = 12 J",
+                "พลังงานจลน์ที่สูญเสียไป: 36 &minus; 12 = 24 J (เปลี่ยนเป็นความร้อนและเสียง)"
+              ],
+              "finalAnswer": "24 จูล (J)"
+            },
+            {
+              "id": "ch6-set1-12",
+              "num": "12",
+              "badge": "การชนแบบยืดหยุ่น (มวลเท่ากัน)",
+              "topicLabel": "การชนแบบยืดหยุ่น (มวลเท่ากัน)",
+              "promptHtml": "ลูกแก้วมวล 0.2 กิโลกรัม เคลื่อนที่ด้วยความเร็ว 5 เมตร/วินาที เข้าชนแบบยืดหยุ่นตรงแนวกับลูกแก้วอีกใบที่มีมวล 0.2 กิโลกรัมเท่ากันซึ่งวางอยู่นิ่ง หลังการชนลูกแก้วใบที่สองจะเคลื่อนที่ด้วยความเร็วเท่าใด",
+              "expectedAnswer": 5,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = m<sub>2</sub> = 0.2 kg, u<sub>1</sub> = 5 m/s, u<sub>2</sub> = 0 m/s, ชนแบบยืดหยุ่น",
+              "formulaHtml": "เมื่อ m<sub>1</sub> = m<sub>2</sub> และชนแบบยืดหยุ่น วัตถุจะแลกเปลี่ยนความเร็วกัน (v<sub>1</sub> = u<sub>2</sub>, v<sub>2</sub> = u<sub>1</sub>)",
+              "stepsHtml": [
+                "สมบัติเฉพาะของการชนแบบยืดหยุ่นตรงแนวเมื่อวัตถุมีมวลเท่ากัน (m<sub>1</sub> = m<sub>2</sub>): วัตถุทั้งสองจะแลกเปลี่ยนความเร็วกัน",
+                "ดังนั้น ลูกแก้วใบแรกจะหยุดนิ่ง (v<sub>1</sub> = 0 m/s) และลูกแก้วใบที่สองจะรับความเร็วเดิมไปทั้งหมด",
+                "จะได้ v<sub>2</sub> = u<sub>1</sub> = 5 m/s"
+              ],
+              "finalAnswer": "5 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-13",
+              "num": "13",
+              "badge": "การชนแบบยืดหยุ่น (มวลต่างกัน)",
+              "topicLabel": "การชนแบบยืดหยุ่น (มวลต่างกัน)",
+              "promptHtml": "วัตถุมวล 3 กิโลกรัม เคลื่อนที่ด้วยความเร็ว 6 เมตร/วินาที เข้าชนแบบยืดหยุ่นในหนึ่งมิติกับวัตถุมวล 1 กิโลกรัม ที่อยู่นิ่ง จงหาความเร็วของวัตถุมวล 1 กิโลกรัม หลังการชน",
+              "expectedAnswer": 9,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 3 kg, u<sub>1</sub> = 6 m/s, m<sub>2</sub> = 1 kg, u<sub>2</sub> = 0 m/s, ชนแบบยืดหยุ่น",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> และ u<sub>1</sub> + v<sub>1</sub> = u<sub>2</sub> + v<sub>2</sub>",
+              "stepsHtml": [
+                "จากกฎการอนุรักษ์โมเมนตัม: 3(6) + 0 = 3v<sub>1</sub> + 1v<sub>2</sub> &rArr; 3v<sub>1</sub> + v<sub>2</sub> = 18  ...(1)",
+                "จากการชนแบบยืดหยุ่น 1 มิติ (อนุรักษ์พลังงานจลน์): u<sub>1</sub> + v<sub>1</sub> = u<sub>2</sub> + v<sub>2</sub> &rArr; 6 + v<sub>1</sub> = v<sub>2</sub> &rArr; v<sub>1</sub> = v<sub>2</sub> &minus; 6  ...(2)",
+                "แทน (2) ลงใน (1): 3(v<sub>2</sub> &minus; 6) + v<sub>2</sub> = 18 &rArr; 4v<sub>2</sub> &minus; 18 = 18",
+                "4v<sub>2</sub> = 36 &rArr; v<sub>2</sub> = 9 m/s (และ v<sub>1</sub> = 3 m/s)"
+              ],
+              "finalAnswer": "9 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-14",
+              "num": "14",
+              "badge": "การชนแบบยืดหยุ่น (เคลื่อนที่ตามกัน)",
+              "topicLabel": "การชนแบบยืดหยุ่น (เคลื่อนที่ตามกัน)",
+              "promptHtml": "รถทดลอง A มวล 2 กิโลกรัม วิ่งด้วยความเร็ว 8 เมตร/วินาที เข้าชนท้ายรถทดลอง B มวล 2 กิโลกรัม ที่กำลังวิ่งไปทางเดียวกันด้วยความเร็ว 3 เมตร/วินาที แบบยืดหยุ่นสมบูรณ์ หลังชนรถ A จะมีความเร็วเท่าใด",
+              "expectedAnswer": 3,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = m<sub>B</sub> = 2 kg, u<sub>A</sub> = 8 m/s, u<sub>B</sub> = 3 m/s, ชนแบบยืดหยุ่น",
+              "formulaHtml": "m<sub>A</sub> = m<sub>B</sub> ชนแบบยืดหยุ่น &rArr; v<sub>A</sub> = u<sub>B</sub> และ v<sub>B</sub> = u<sub>A</sub>",
+              "stepsHtml": [
+                "เนื่องจากรถทั้งสองมีมวลเท่ากันและเป็นการชนแบบยืดหยุ่นในหนึ่งมิติ จะเกิดการแลกเปลี่ยนความเร็วกัน",
+                "ความเร็วหลังชนของรถ A จะเท่ากับความเร็วก่อนชนของรถ B: v<sub>A</sub> = u<sub>B</sub> = 3 m/s",
+                "(สามารถตรวจคำตอบได้: &Sigma;p = 2(8)+2(3) = 22 และหลังชน 2(3)+2(8) = 22 เท่ากัน)"
+              ],
+              "finalAnswer": "3 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-15",
+              "num": "15",
+              "badge": "การดีดตัวแยกจากกัน (ปืนใหญ่)",
+              "topicLabel": "การดีดตัวแยกจากกัน (ปืนใหญ่)",
+              "promptHtml": "ปืนใหญ่กระบอกหนึ่งมีมวล 500 กิโลกรัม ยิงกระสุนมวล 5 กิโลกรัม ออกไปในแนวระดับด้วยความเร็ว 200 เมตร/วินาที จงหาอัตราเร็วการถอยหลังของปืนใหญ่ขณะยิง",
+              "expectedAnswer": 2,
+              "unit": "m/s",
+              "givenHtml": "m<sub>ปืน</sub> = 500 kg, m<sub>ลูก</sub> = 5 kg, v<sub>ลูก</sub> = +200 m/s, ก่อนยิงทั้งคู่หยุดนิ่ง",
+              "formulaHtml": "0 = m<sub>ปืน</sub>v<sub>ปืน</sub> + m<sub>ลูก</sub>v<sub>ลูก</sub>",
+              "stepsHtml": [
+                "ก่อนยิงระบบอยู่นิ่ง โมเมนตัมรวมเริ่มต้นจึงเป็นศูนย์ (&Sigma;p<sub>ก่อน</sub> = 0)",
+                "หลังยิงโมเมนตัมรวมต้องเป็นศูนย์เช่นเดิม: 0 = 500 v<sub>ปืน</sub> + (5 &times; 200)",
+                "500 v<sub>ปืน</sub> = &minus;1,000 &rArr; v<sub>ปืน</sub> = &minus;2 m/s",
+                "ดังนั้น ปืนใหญ่จะถอยหลังด้วยอัตราเร็ว 2 m/s"
+              ],
+              "finalAnswer": "2 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-16",
+              "num": "16",
+              "badge": "การดีดตัว (นักสเก็ตน้ำแข็ง)",
+              "topicLabel": "การดีดตัว (นักสเก็ตน้ำแข็ง)",
+              "promptHtml": "นักสเก็ตน้ำแข็ง A มวล 60 กิโลกรัม และ B มวล 40 กิโลกรัม ยืนนิ่งหันหน้าเข้าหากันบนลานน้ำแข็งลื่น เมื่อทั้งสองใช้มือผลักกัน ทำให้นักสเก็ต B เคลื่อนที่ถอยหลังไปทางขวาด้วยอัตราเร็ว 3 เมตร/วินาที นักสเก็ต A จะเคลื่อนที่ไปทางซ้ายด้วยอัตราเร็วเท่าใด",
+              "expectedAnswer": 2,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 60 kg, m<sub>B</sub> = 40 kg, v<sub>B</sub> = +3 m/s, ก่อนผลักหยุดนิ่ง",
+              "formulaHtml": "m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub> = 0",
+              "stepsHtml": [
+                "ตั้งสมการอนุรักษ์โมเมนตัมของการดีดตัว: 0 = 60 v<sub>A</sub> + 40(3)",
+                "60 v<sub>A</sub> = &minus;120 &rArr; v<sub>A</sub> = &minus;2 m/s",
+                "เครื่องหมายลบแสดงว่าเคลื่อนที่ไปทางซ้าย ด้วยอัตราเร็ว 2 m/s"
+              ],
+              "finalAnswer": "2 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-17",
+              "num": "17",
+              "badge": "การดีดตัว + พลังงานจลน์",
+              "topicLabel": "การดีดตัว + พลังงานจลน์",
+              "promptHtml": "วัตถุ A มวล 1 กิโลกรัม และวัตถุ B มวล 3 กิโลกรัม วางอัดติดกับสปริงเบาแล้วปล่อยให้ดีดตัวแยกออกจากกันบนพื้นราบไร้แรงเสียดทาน หากวัตถุ B เคลื่อนที่ออกไปด้วยอัตราเร็ว 2 เมตร/วินาที วัตถุ A จะมีพลังงานจลน์กี่จูล",
+              "expectedAnswer": 18,
+              "unit": "J",
+              "givenHtml": "m<sub>A</sub> = 1 kg, m<sub>B</sub> = 3 kg, v<sub>B</sub> = 2 m/s",
+              "formulaHtml": "m<sub>A</sub>v<sub>A</sub> = m<sub>B</sub>v<sub>B</sub> และ E<sub>kA</sub> = &frac12;m<sub>A</sub>v<sub>A</sub><sup>2</sup>",
+              "stepsHtml": [
+                "จากกฎการอนุรักษ์โมเมนตัมขนาดเท่ากันทิศตรงข้าม: m<sub>A</sub>v<sub>A</sub> = m<sub>B</sub>v<sub>B</sub>",
+                "แทนค่าหาอัตราเร็วของ A: 1 &times; v<sub>A</sub> = 3 &times; 2 &rArr; v<sub>A</sub> = 6 m/s",
+                "คำนวณพลังงานจลน์ของวัตถุ A: E<sub>kA</sub> = &frac12; &times; 1 &times; (6)<sup>2</sup> = 18 J"
+              ],
+              "finalAnswer": "18 จูล (J)"
+            },
+            {
+              "id": "ch6-set1-18",
+              "num": "18",
+              "badge": "การชนใน 2 มิติ (มุมฉาก)",
+              "topicLabel": "การชนใน 2 มิติ (มุมฉาก)",
+              "promptHtml": "รถยนต์ A มวล 1,000 กิโลกรัม แล่นไปทางทิศตะวันออก (แกน +x) ด้วยความเร็ว 8 เมตร/วินาที ชนประสานงากับรถยนต์ B มวล 1,000 กิโลกรัม ที่แล่นมาทางทิศเหนือ (แกน +y) ด้วยความเร็ว 6 เมตร/วินาที ณ ทางแยกแล้วไถลติดกันไป จงหาขนาดความเร็วของซากรถทั้งสองหลังชน",
+              "expectedAnswer": 5,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 1,000 kg (u<sub>Ax</sub> = 8 m/s), m<sub>B</sub> = 1,000 kg (u<sub>By</sub> = 6 m/s)",
+              "formulaHtml": "p<sub>รวม</sub> = &radic;(p<sub>x</sub><sup>2</sup> + p<sub>y</sub><sup>2</sup>) = (m<sub>A</sub> + m<sub>B</sub>)v",
+              "stepsHtml": [
+                "หาโมเมนตัมรวมในแต่ละแกน: p<sub>x</sub> = 1,000 &times; 8 = 8,000 kg&middot;m/s และ p<sub>y</sub> = 1,000 &times; 6 = 6,000 kg&middot;m/s",
+                "รวมโมเมนตัมเวกเตอร์ที่ตั้งฉากกันด้วยพีทาโغรัส: p<sub>รวม</sub> = &radic;(8,000<sup>2</sup> + 6,000<sup>2</sup>) = 10,000 kg&middot;m/s",
+                "หลังชนติดกันไป (มวลรวม = 2,000 kg): v = p<sub>รวม</sub> / (m<sub>A</sub> + m<sub>B</sub>) = 10,000 / 2,000 = 5 m/s"
+              ],
+              "finalAnswer": "5 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set1-19",
+              "num": "19",
+              "badge": "ประยุกต์ร่วมบทที่ 5 (ลูกตุ้มขีปนาวุธ)",
+              "topicLabel": "ประยุกต์ร่วมบทที่ 5 (ลูกตุ้มขีปนาวุธ)",
+              "promptHtml": "ยิงลูกปืนมวล 0.02 กิโลกรัม ด้วยความเร็ว 200 เมตร/วินาที เข้าฝังในแท่งไม้มวล 0.98 กิโลกรัม ที่แขวนห้อยอยู่นิ่งด้วยเชือกเบา (g = 10 m/s²) หลังกระสุนฝังในแท่งไม้แล้ว แท่งไม้และลูกปืนจะแกว่งขึ้นไปได้สูงจากระดับเดิมกี่เมตร",
+              "expectedAnswer": 0.8,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 0.02 kg, u<sub>1</sub> = 200 m/s, m<sub>2</sub> = 0.98 kg, u<sub>2</sub> = 0, g = 10 m/s²",
+              "formulaHtml": "ช่วงชน: m<sub>1</sub>u<sub>1</sub> = (m<sub>1</sub> + m<sub>2</sub>)v &nbsp;|&nbsp; ช่วงแกว่งขึ้น (บทที่ 5): &frac12;Mv<sup>2</sup> = Mgh",
+              "stepsHtml": [
+                "ขั้นตอนที่ 1 (กฎการอนุรักษ์โมเมนตัมขณะชนฝัง): 0.02 &times; 200 = (0.02 + 0.98)v",
+                "4 = 1.00 &times; v &rArr; ความเร็วร่วมหลังฝังทันทีคือ v = 4 m/s",
+                "ขั้นตอนที่ 2 (กฎการอนุรักษ์พลังงานกลจากบทที่ 5 ขณะแกว่งขึ้น): &frac12;Mv<sup>2</sup> = Mgh &rArr; h = v<sup>2</sup> / (2g)",
+                "แทนค่า: h = 4<sup>2</sup> / (2 &times; 10) = 16 / 20 = 0.8 m"
+              ],
+              "finalAnswer": "0.8 เมตร (m)"
+            },
+            {
+              "id": "ch6-set1-20",
+              "num": "20",
+              "badge": "ประยุกต์ร่วมบทที่ 5 (ชน + พื้นฝืด)",
+              "topicLabel": "ประยุกต์ร่วมบทที่ 5 (ชน + พื้นฝืด)",
+              "promptHtml": "วัตถุ A มวล 2 กิโลกรัม เคลื่อนที่ด้วยความเร็ว 10 เมตร/วินาที เข้าชนวัตถุ B มวล 3 กิโลกรัม ที่อยู่นิ่งแล้วติดกันไป จากนั้นไถลเข้าสู่บริเวณพื้นฝืดที่มีแรงเสียดทานรวมกระทำ 20 นิวตัน วัตถุทั้งสองจะไถลไปบนพื้นฝืดได้ไกลกี่เมตรก่อนหยุดนิ่ง",
+              "expectedAnswer": 2,
+              "unit": "m",
+              "givenHtml": "m<sub>A</sub> = 2 kg, u<sub>A</sub> = 10 m/s, m<sub>B</sub> = 3 kg, f = 20 N, สุดท้ายหยุดนิ่ง (v<sub>สุดท้าย</sub> = 0)",
+              "formulaHtml": "ช่วงชน: m<sub>A</sub>u<sub>A</sub> = (m<sub>A</sub> + m<sub>B</sub>)v &nbsp;|&nbsp; ช่วงไถล (บทที่ 5): W<sub>f</sub> = &Delta;E<sub>k</sub>",
+              "stepsHtml": [
+                "ขั้นตอนที่ 1 (อนุรักษ์โมเมนตัมขณะชน): 2 &times; 10 = (2 + 3)v &rArr; 20 = 5v &rArr; v = 4 m/s",
+                "ขั้นตอนที่ 2 (ทฤษฎีบทงานและพลังงานจลน์จากบทที่ 5): &minus;f &middot; s = 0 &minus; &frac12;Mv<sup>2</sup>",
+                "แทนค่า (M = 5 kg): &minus;20 &times; s = &minus;&frac12; &times; 5 &times; (4)<sup>2</sup> = &minus;40",
+                "s = 40 / 20 = 2 m"
+              ],
+              "finalAnswer": "2 เมตร (m)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set2",
+      "label": "ชุดที่ 2 (ฝึกทักษะเพิ่มเติม)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch6",
+          "heading": "บทที่ 6 โมเมนตัมและการชน — ชุดที่ 2 (ฝึกทักษะเพิ่มเติม)",
+          "problems": [
+            {
+              "id": "ch6-set2-1",
+              "num": "1",
+              "badge": "โมเมนตัม (p = mv)",
+              "topicLabel": "โมเมนตัม (p = mv)",
+              "promptHtml": "รถบรรทุกมวล 2,500 กิโลกรัม เคลื่อนที่ไปทางทิศเหนือด้วยอัตราเร็ว 12 เมตร/วินาที มีขนาดโมเมนตัมเท่าใด",
+              "expectedAnswer": 30000,
+              "unit": "kg·m/s",
+              "givenHtml": "m = 2,500 kg, v = 12 m/s",
+              "formulaHtml": "p = m &middot; v",
+              "stepsHtml": [
+                "p = 2,500 &times; 12 = 30,000 kg&middot;m/s"
+              ],
+              "finalAnswer": "30,000 กิโลกรัม·เมตร/วินาที (kg·m/s)"
+            },
+            {
+              "id": "ch6-set2-2",
+              "num": "2",
+              "badge": "หาอัตราเร็วจากโมเมนตัม",
+              "topicLabel": "หาอัตราเร็วจากโมเมนตัม",
+              "promptHtml": "วัตถุมวล 8 กิโลกรัม มีโมเมนตัมขนาด 72 กิโลกรัม·เมตร/วินาที วัตถุนี้เคลื่อนที่ด้วยอัตราเร็วเท่าใด",
+              "expectedAnswer": 9,
+              "unit": "m/s",
+              "givenHtml": "m = 8 kg, p = 72 kg·m/s",
+              "formulaHtml": "v = p / m",
+              "stepsHtml": [
+                "v = 72 / 8 = 9 m/s"
+              ],
+              "finalAnswer": "9 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-3",
+              "num": "3",
+              "badge": "การเปลี่ยนโมเมนตัม (ทิศเดิม)",
+              "topicLabel": "การเปลี่ยนโมเมนตัม (ทิศเดิม)",
+              "promptHtml": "วัตถุมวล 3 กิโลกรัม เคลื่อนที่ไปทางขวาด้วยความเร็ว 4 เมตร/วินาที ต่อมามีความเร็วเพิ่มขึ้นในทิศเดิมเป็น 14 เมตร/วินาที จงหาขนาดของโมเมนตัมที่เปลี่ยนไป",
+              "expectedAnswer": 30,
+              "unit": "kg·m/s",
+              "givenHtml": "m = 3 kg, u = +4 m/s, v = +14 m/s",
+              "formulaHtml": "&Delta;p = m(v &minus; u)",
+              "stepsHtml": [
+                "&Delta;p = 3 &times; (14 &minus; 4) = 30 kg&middot;m/s"
+              ],
+              "finalAnswer": "30 กิโลกรัม·เมตร/วินาที (kg·m/s)"
+            },
+            {
+              "id": "ch6-set2-4",
+              "num": "4",
+              "badge": "การดลเมื่อสะท้อนกลับ",
+              "topicLabel": "การดลเมื่อสะท้อนกลับ",
+              "promptHtml": "ลูกเทนนิสมวล 0.4 กิโลกรัม พุ่งชนกำแพงในแนวตั้งฉากด้วยอัตราเร็ว 15 เมตร/วินาที แล้วสะท้อนกลับออกมาในแนวเดิมด้วยอัตราเร็ว 10 เมตร/วินาที จงหาขนาดของการดล",
+              "expectedAnswer": 10,
+              "unit": "N·s",
+              "givenHtml": "m = 0.4 kg, u = +15 m/s, v = &minus;10 m/s",
+              "formulaHtml": "I = m(v &minus; u)",
+              "stepsHtml": [
+                "I = 0.4 &times; [(&minus;10) &minus; 15] = 0.4 &times; (&minus;25) = &minus;10 N&middot;s",
+                "ขนาดของการดล |I| = 10 N&middot;s"
+              ],
+              "finalAnswer": "10 นิวตัน·วินาที (N·s)"
+            },
+            {
+              "id": "ch6-set2-5",
+              "num": "5",
+              "badge": "แรงดลเฉลี่ย (ตีสวนกลับ)",
+              "topicLabel": "แรงดลเฉลี่ย (ตีสวนกลับ)",
+              "promptHtml": "ลูกเบสบอลมวล 0.2 กิโลกรัม พุ่งเข้าหาไม้ตีด้วยอัตราเร็ว 15 เมตร/วินาที ถูกตีสวนกลับไปในแนวเดิมด้วยอัตราเร็ว 25 เมตร/วินาที หากไม้กระทบลูกนาน 0.04 วินาที แรงดลเฉลี่ยมีขนาดกี่นิวตัน",
+              "expectedAnswer": 200,
+              "unit": "N",
+              "givenHtml": "m = 0.2 kg, u = &minus;15 m/s, v = +25 m/s, &Delta;t = 0.04 s",
+              "formulaHtml": "F<sub>avg</sub> = m(v &minus; u) / &Delta;t",
+              "stepsHtml": [
+                "&Delta;p = 0.2 &times; [25 &minus; (&minus;15)] = 0.2 &times; 40 = 8 N&middot;s",
+                "F<sub>avg</sub> = 8 / 0.04 = 200 N"
+              ],
+              "finalAnswer": "200 นิวตัน (N)"
+            },
+            {
+              "id": "ch6-set2-6",
+              "num": "6",
+              "badge": "การดลจากกราฟ F-t (สามเหลี่ยม)",
+              "topicLabel": "การดลจากกราฟ F-t (สามเหลี่ยม)",
+              "promptHtml": "กราฟแรงดล F กับเวลา t มีลักษณะเป็นรูปสามเหลี่ยม ตั้งแต่ t = 0 ถึง t = 0.6 วินาที และมีแรงสูงสุดเท่ากับ 80 นิวตัน จงหาขนาดของการดลทั้งหมด",
+              "expectedAnswer": 24,
+              "unit": "N·s",
+              "givenHtml": "กราฟ F-t สามเหลี่ยม ฐาน 0.6 s, สูง 80 N",
+              "formulaHtml": "I = &frac12; &times; ฐาน &times; สูง",
+              "stepsHtml": [
+                "I = &frac12; &times; 0.6 &times; 80 = 24 N&middot;s"
+              ],
+              "finalAnswer": "24 นิวตัน·วินาที (N·s)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:360px;\">\n        <svg viewBox=\"0 0 320 185\" width=\"100%\" height=\"165\" aria-label=\"กราฟ F-t เฉลย ชุด 2 ข้อ 6\">\n          <polygon points=\"50,145 155,32 260,145\" fill=\"rgba(37,99,235,0.18)\" stroke=\"#2563eb\" stroke-width=\"2.5\" />\n          <line x1=\"50\" y1=\"145\" x2=\"290\" y2=\"145\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"50\" y1=\"145\" x2=\"50\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <text x=\"42\" y=\"37\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\">80</text>\n          <text x=\"260\" y=\"163\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">0.6</text>\n          <text x=\"155\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\" font-weight=\"700\">I = 24 N·s</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch6-set2-7",
+              "num": "7",
+              "badge": "กราฟ F-t (สี่เหลี่ยมผืนผ้า)",
+              "topicLabel": "กราฟ F-t (สี่เหลี่ยมผืนผ้า)",
+              "promptHtml": "วัตถุมวล 4 กิโลกรัม กำลังเคลื่อนที่ด้วยความเร็ว 2 เมตร/วินาที ถูกแรงคงที่ 16 นิวตัน กระทำในทิศเดียวกับการเคลื่อนที่เป็นเวลา 2 วินาที (ดังกราฟ F-t) ความเร็วสุดท้ายของวัตถุเป็นเท่าใด",
+              "expectedAnswer": 10,
+              "unit": "m/s",
+              "givenHtml": "m = 4 kg, u = 2 m/s, F = 16 N, &Delta;t = 2 s",
+              "formulaHtml": "I = พื้นที่ใต้กราฟ F-t = m(v &minus; u)",
+              "stepsHtml": [
+                "I = 16 &times; 2 = 32 N&middot;s",
+                "32 = 4(v &minus; 2) &rArr; 8 = v &minus; 2 &rArr; v = 10 m/s"
+              ],
+              "finalAnswer": "10 เมตร/วินาที (m/s)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:360px;\">\n        <svg viewBox=\"0 0 320 175\" width=\"100%\" height=\"155\" aria-label=\"กราฟ F-t เฉลย ชุด 2 ข้อ 7\">\n          <rect x=\"50\" y=\"45\" width=\"190\" height=\"95\" fill=\"rgba(22,163,74,0.16)\" stroke=\"#16a34a\" stroke-width=\"2.5\" />\n          <line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"50\" y1=\"140\" x2=\"50\" y2=\"16\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <text x=\"42\" y=\"50\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\">16</text>\n          <text x=\"240\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">2</text>\n          <text x=\"145\" y=\"98\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\" font-weight=\"700\">I = 32 N·s</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch6-set2-8",
+              "num": "8",
+              "badge": "ชนติดกันไป (วัตถุที่สองนิ่ง)",
+              "topicLabel": "ชนติดกันไป (วัตถุที่สองนิ่ง)",
+              "promptHtml": "วัตถุมวล 3 กิโลกรัม วิ่งด้วยความเร็ว 10 เมตร/วินาที เข้าชนวัตถุมวล 2 กิโลกรัม ที่อยู่นิ่งแล้วติดกันไป จงหาความเร็วหลังชน",
+              "expectedAnswer": 6,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 3 kg, u<sub>1</sub> = 10 m/s, m<sub>2</sub> = 2 kg, u<sub>2</sub> = 0",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> = (m<sub>1</sub> + m<sub>2</sub>)v",
+              "stepsHtml": [
+                "3 &times; 10 = (3 + 2)v &rArr; 30 = 5v &rArr; v = 6 m/s"
+              ],
+              "finalAnswer": "6 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-9",
+              "num": "9",
+              "badge": "ชนติดกันไป (วิ่งสวนทางกัน)",
+              "topicLabel": "ชนติดกันไป (วิ่งสวนทางกัน)",
+              "promptHtml": "รถ A มวล 4 กิโลกรัม วิ่งไปทางขวาด้วยความเร็ว 5 เมตร/วินาที ชนประสานงากับรถ B มวล 1 กิโลกรัม ที่วิ่งมาทางซ้ายด้วยความเร็ว 10 เมตร/วินาที แล้วติดกันไป ขนาดความเร็วหลังชนเป็นเท่าใด",
+              "expectedAnswer": 2,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 4 kg (u<sub>A</sub> = +5 m/s), m<sub>B</sub> = 1 kg (u<sub>B</sub> = &minus;10 m/s)",
+              "formulaHtml": "m<sub>A</sub>u<sub>A</sub> + m<sub>B</sub>u<sub>B</sub> = (m<sub>A</sub> + m<sub>B</sub>)v",
+              "stepsHtml": [
+                "(4 &times; 5) + (1 &times; (&minus;10)) = (4 + 1)v",
+                "20 &minus; 10 = 5v &rArr; v = +2 m/s"
+              ],
+              "finalAnswer": "2 เมตร/วินาที (ไปทางขวา)"
+            },
+            {
+              "id": "ch6-set2-10",
+              "num": "10",
+              "badge": "ชนแล้วแยกจากกัน (1 มิติ)",
+              "topicLabel": "ชนแล้วแยกจากกัน (1 มิติ)",
+              "promptHtml": "มวล 5 กิโลกรัม วิ่งไปทางขวาด้วยความเร็ว 6 เมตร/วินาที เข้าชนมวล 3 กิโลกรัม ที่อยู่นิ่ง หลังชนมวล 5 กิโลกรัม เคลื่อนที่ไปทางขวาด้วยความเร็ว 3 เมตร/วินาที มวล 3 กิโลกรัม จะมีความเร็วหลังชนเท่าใด",
+              "expectedAnswer": 5,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 5 kg, u<sub>1</sub> = 6 m/s, m<sub>2</sub> = 3 kg, u<sub>2</sub> = 0, v<sub>1</sub> = 3 m/s",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>",
+              "stepsHtml": [
+                "5 &times; 6 = (5 &times; 3) + 3v<sub>2</sub> &rArr; 30 = 15 + 3v<sub>2</sub> &rArr; v<sub>2</sub> = 5 m/s"
+              ],
+              "finalAnswer": "5 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-11",
+              "num": "11",
+              "badge": "พลังงานจลน์ที่สูญเสียในการชน",
+              "topicLabel": "พลังงานจลน์ที่สูญเสียในการชน",
+              "promptHtml": "มวล 3 กิโลกรัม วิ่งด้วยความเร็ว 10 เมตร/วินาที เข้าชนมวล 2 กิโลกรัม ที่อยู่นิ่งแล้วติดกันไป (ความเร็วร่วมหลังชน 6 เมตร/วินาที) การชนครั้งนี้สูญเสียพลังงานจลน์ไปกี่จูล",
+              "expectedAnswer": 60,
+              "unit": "J",
+              "givenHtml": "m<sub>1</sub> = 3 kg, u<sub>1</sub> = 10 m/s, m<sub>2</sub> = 2 kg, v = 6 m/s",
+              "formulaHtml": "&Delta;E<sub>k,สูญเสีย</sub> = E<sub>k,ก่อน</sub> &minus; E<sub>k,หลัง</sub>",
+              "stepsHtml": [
+                "E<sub>k,ก่อน</sub> = &frac12;(3)(10)<sup>2</sup> = 150 J",
+                "E<sub>k,หลัง</sub> = &frac12;(5)(6)<sup>2</sup> = 90 J",
+                "สูญเสีย = 150 &minus; 90 = 60 J"
+              ],
+              "finalAnswer": "60 จูล (J)"
+            },
+            {
+              "id": "ch6-set2-12",
+              "num": "12",
+              "badge": "การชนแบบยืดหยุ่น (มวลเท่ากัน)",
+              "topicLabel": "การชนแบบยืดหยุ่น (มวลเท่ากัน)",
+              "promptHtml": "ลูกบิลเลียดมวล 0.5 กิโลกรัม วิ่งด้วยความเร็ว 7 เมตร/วินาที ชนตรงแนวแบบยืดหยุ่นกับลูกบิลเลียดมวล 0.5 กิโลกรัม ที่อยู่นิ่ง หลังชนลูกที่สองมีความเร็วเท่าใด",
+              "expectedAnswer": 7,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = m<sub>2</sub> = 0.5 kg, u<sub>1</sub> = 7 m/s, u<sub>2</sub> = 0",
+              "formulaHtml": "m<sub>1</sub> = m<sub>2</sub> ชนยืดหยุ่น &rArr; แลกเปลี่ยนความเร็วกัน",
+              "stepsHtml": [
+                "เมื่อมวลเท่ากันและชนยืดหยุ่นตรงแนว จะแลกเปลี่ยนความเร็วกัน: v<sub>2</sub> = u<sub>1</sub> = 7 m/s"
+              ],
+              "finalAnswer": "7 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-13",
+              "num": "13",
+              "badge": "การชนแบบยืดหยุ่น (มวลต่างกัน)",
+              "topicLabel": "การชนแบบยืดหยุ่น (มวลต่างกัน)",
+              "promptHtml": "วัตถุมวล 4 กิโลกรัม ความเร็ว 5 เมตร/วินาที ชนแบบยืดหยุ่นในหนึ่งมิติกับวัตถุมวล 1 กิโลกรัม ที่อยู่นิ่ง หลังชนวัตถุมวล 1 กิโลกรัม มีความเร็วเท่าใด",
+              "expectedAnswer": 8,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 4 kg, u<sub>1</sub> = 5 m/s, m<sub>2</sub> = 1 kg, u<sub>2</sub> = 0",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> และ u<sub>1</sub> + v<sub>1</sub> = v<sub>2</sub>",
+              "stepsHtml": [
+                "4(5) = 4v<sub>1</sub> + v<sub>2</sub> &rArr; 4v<sub>1</sub> + v<sub>2</sub> = 20 และ v<sub>1</sub> = v<sub>2</sub> &minus; 5",
+                "4(v<sub>2</sub> &minus; 5) + v<sub>2</sub> = 20 &rArr; 5v<sub>2</sub> = 40 &rArr; v<sub>2</sub> = 8 m/s"
+              ],
+              "finalAnswer": "8 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-14",
+              "num": "14",
+              "badge": "การชนแบบยืดหยุ่น (วิ่งตามกัน)",
+              "topicLabel": "การชนแบบยืดหยุ่น (วิ่งตามกัน)",
+              "promptHtml": "วัตถุ A มวล 3 กิโลกรัม วิ่งด้วยความเร็ว 9 เมตร/วินาที ชนท้ายวัตถุ B มวล 3 กิโลกรัม ที่กำลังวิ่งไปทางเดียวกันด้วยความเร็ว 4 เมตร/วินาที แบบยืดหยุ่นสมบูรณ์ หลังชนวัตถุ A มีความเร็วเท่าใด",
+              "expectedAnswer": 4,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = m<sub>B</sub> = 3 kg, u<sub>A</sub> = 9 m/s, u<sub>B</sub> = 4 m/s",
+              "formulaHtml": "มวลเท่ากันชนยืดหยุ่น 1 มิติ &rArr; v<sub>A</sub> = u<sub>B</sub>",
+              "stepsHtml": [
+                "วัตถุแลกเปลี่ยนความเร็วกัน: v<sub>A</sub> = u<sub>B</sub> = 4 m/s"
+              ],
+              "finalAnswer": "4 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-15",
+              "num": "15",
+              "badge": "การดีดตัวแยกจากกัน (ปืนใหญ่)",
+              "topicLabel": "การดีดตัวแยกจากกัน (ปืนใหญ่)",
+              "promptHtml": "ปืนใหญ่มวล 800 กิโลกรัม ยิงกระสุนมวล 4 กิโลกรัม ออกไปในแนวระดับด้วยอัตราเร็ว 300 เมตร/วินาที อัตราเร็วถอยหลังของปืนใหญ่เป็นเท่าใด",
+              "expectedAnswer": 1.5,
+              "unit": "m/s",
+              "givenHtml": "m<sub>ปืน</sub> = 800 kg, m<sub>ลูก</sub> = 4 kg, v<sub>ลูก</sub> = 300 m/s",
+              "formulaHtml": "0 = m<sub>ปืน</sub>v<sub>ปืน</sub> + m<sub>ลูก</sub>v<sub>ลูก</sub>",
+              "stepsHtml": [
+                "800 v<sub>ปืน</sub> = &minus;(4 &times; 300) = &minus;1,200 &rArr; |v<sub>ปืน</sub>| = 1.5 m/s"
+              ],
+              "finalAnswer": "1.5 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-16",
+              "num": "16",
+              "badge": "การดีดตัว (นักสเก็ตน้ำแข็ง)",
+              "topicLabel": "การดีดตัว (นักสเก็ตน้ำแข็ง)",
+              "promptHtml": "นักสเก็ต A มวล 50 กิโลกรัม และ B มวล 75 กิโลกรัม ยืนนิ่งผลักกันบนลานน้ำแข็งลื่น ถ้านักสเก็ต A ถอยหลังด้วยอัตราเร็ว 6 เมตร/วินาที นักสเก็ต B จะเคลื่อนที่ด้วยอัตราเร็วเท่าใด",
+              "expectedAnswer": 4,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 50 kg, m<sub>B</sub> = 75 kg, v<sub>A</sub> = 6 m/s",
+              "formulaHtml": "m<sub>A</sub>v<sub>A</sub> = m<sub>B</sub>v<sub>B</sub>",
+              "stepsHtml": [
+                "50 &times; 6 = 75 &times; v<sub>B</sub> &rArr; v<sub>B</sub> = 300 / 75 = 4 m/s"
+              ],
+              "finalAnswer": "4 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-17",
+              "num": "17",
+              "badge": "การดีดตัว + พลังงานจลน์",
+              "topicLabel": "การดีดตัว + พลังงานจลน์",
+              "promptHtml": "รถทดลอง A มวล 2 กิโลกรัม และ B มวล 6 กิโลกรัม อัดสปริงเบาแล้วดีดตัวแยกจากกัน หากรถ B เคลื่อนที่ออกไปด้วยอัตราเร็ว 3 เมตร/วินาที รถ A จะมีพลังงานจลน์กี่จูล",
+              "expectedAnswer": 81,
+              "unit": "J",
+              "givenHtml": "m<sub>A</sub> = 2 kg, m<sub>B</sub> = 6 kg, v<sub>B</sub> = 3 m/s",
+              "formulaHtml": "m<sub>A</sub>v<sub>A</sub> = m<sub>B</sub>v<sub>B</sub> และ E<sub>kA</sub> = &frac12;m<sub>A</sub>v<sub>A</sub><sup>2</sup>",
+              "stepsHtml": [
+                "2 &times; v<sub>A</sub> = 6 &times; 3 &rArr; v<sub>A</sub> = 9 m/s",
+                "E<sub>kA</sub> = &frac12; &times; 2 &times; (9)<sup>2</sup> = 81 J"
+              ],
+              "finalAnswer": "81 จูล (J)"
+            },
+            {
+              "id": "ch6-set2-18",
+              "num": "18",
+              "badge": "การชนใน 2 มิติ (มุมฉาก)",
+              "topicLabel": "การชนใน 2 มิติ (มุมฉาก)",
+              "promptHtml": "วัตถุ A มวล 2 กิโลกรัม วิ่งไปทางทิศตะวันออก (+x) ด้วยความเร็ว 6 เมตร/วินาที ชนกับวัตถุ B มวล 2 กิโลกรัม ที่วิ่งมาทางทิศเหนือ (+y) ด้วยความเร็ว 8 เมตร/วินาที แล้วติดกันไป ขนาดความเร็วหลังชนเป็นเท่าใด",
+              "expectedAnswer": 5,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 2 kg (6 m/s +x), m<sub>B</sub> = 2 kg (8 m/s +y)",
+              "formulaHtml": "p<sub>รวม</sub> = &radic;(p<sub>x</sub><sup>2</sup> + p<sub>y</sub><sup>2</sup>) = (m<sub>A</sub> + m<sub>B</sub>)v",
+              "stepsHtml": [
+                "p<sub>x</sub> = 2 &times; 6 = 12, p<sub>y</sub> = 2 &times; 8 = 16 &rArr; p<sub>รวม</sub> = &radic;(12<sup>2</sup> + 16<sup>2</sup>) = 20 kg&middot;m/s",
+                "v = 20 / (2 + 2) = 5 m/s"
+              ],
+              "finalAnswer": "5 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set2-19",
+              "num": "19",
+              "badge": "ประยุกต์ร่วมบทที่ 5 (ลูกตุ้มขีปนาวุธ)",
+              "topicLabel": "ประยุกต์ร่วมบทที่ 5 (ลูกตุ้มขีปนาวุธ)",
+              "promptHtml": "กระสุนมวล 0.05 กิโลกรัม วิ่งด้วยความเร็ว 120 เมตร/วินาที เข้าฝังในแท่งไม้มวล 0.95 กิโลกรัม ที่แขวนอยู่นิ่ง แท่งไม้และกระสุนจะแกว่งขึ้นไปได้สูงจากเดิมกี่เมตร (g = 10 m/s²)",
+              "expectedAnswer": 1.8,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 0.05 kg, u<sub>1</sub> = 120 m/s, m<sub>2</sub> = 0.95 kg, g = 10 m/s²",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> = (m<sub>1</sub> + m<sub>2</sub>)v และ h = v<sup>2</sup> / (2g)",
+              "stepsHtml": [
+                "0.05 &times; 120 = 1.00 &times; v &rArr; v = 6 m/s",
+                "h = 6<sup>2</sup> / (2 &times; 10) = 36 / 20 = 1.8 m"
+              ],
+              "finalAnswer": "1.8 เมตร (m)"
+            },
+            {
+              "id": "ch6-set2-20",
+              "num": "20",
+              "badge": "ประยุกต์ร่วมบทที่ 5 (ชน + พื้นฝืด)",
+              "topicLabel": "ประยุกต์ร่วมบทที่ 5 (ชน + พื้นฝืด)",
+              "promptHtml": "มวล A 3 กิโลกรัม วิ่งด้วยความเร็ว 10 เมตร/วินาที ชนมวล B 2 กิโลกรัม ที่อยู่นิ่งแล้วติดกันไป จากนั้นไถลบนพื้นฝืดที่มีแรงเสียดทานรวม 30 นิวตัน วัตถุทั้งสองไถลได้ไกลกี่เมตรจึงหยุดนิ่ง",
+              "expectedAnswer": 3,
+              "unit": "m",
+              "givenHtml": "m<sub>A</sub> = 3 kg, u<sub>A</sub> = 10 m/s, m<sub>B</sub> = 2 kg, f = 30 N",
+              "formulaHtml": "m<sub>A</sub>u<sub>A</sub> = (m<sub>A</sub> + m<sub>B</sub>)v และ &minus;fs = &minus;&frac12;Mv<sup>2</sup>",
+              "stepsHtml": [
+                "3 &times; 10 = 5v &rArr; v = 6 m/s",
+                "&minus;30s = &minus;&frac12;(5)(6)<sup>2</sup> = &minus;90 &rArr; s = 3 m"
+              ],
+              "finalAnswer": "3 เมตร (m)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set3",
+      "label": "ชุดที่ 3 (ประยุกต์และติวสอบ)",
+      "badge": "20 ข้อ พร้อมเฉลยทีละขั้นตอน",
+      "groups": [
+        {
+          "sectionId": "ch6",
+          "heading": "บทที่ 6 โมเมนตัมและการชน — ชุดที่ 3 (ประยุกต์และติวสอบ)",
+          "problems": [
+            {
+              "id": "ch6-set3-1",
+              "num": "1",
+              "badge": "หาโมเมนตัมจากพลังงานจลน์",
+              "topicLabel": "หาโมเมนตัมจากพลังงานจลน์",
+              "promptHtml": "วัตถุมวล 4 kg เคลื่อนที่ด้วยพลังงานจลน์ 72 J วัตถุนี้มีขนาดโมเมนตัมกี่ kg·m/s",
+              "expectedAnswer": 24,
+              "unit": "kg·m/s",
+              "givenHtml": "m = 4 kg, E<sub>k</sub> = 72 J",
+              "formulaHtml": "p = &radic;(2mE<sub>k</sub>)",
+              "stepsHtml": [
+                "p = &radic;(2 &times; 4 &times; 72) = &radic;576 = 24 kg&middot;m/s"
+              ],
+              "finalAnswer": "24 กิโลกรัม·เมตร/วินาที (kg·m/s)"
+            },
+            {
+              "id": "ch6-set3-2",
+              "num": "2",
+              "badge": "การดลเมื่อตกกระทบพื้นและสะท้อนกลับ",
+              "topicLabel": "การดลเมื่อตกกระทบพื้นและสะท้อนกลับ",
+              "promptHtml": "ปล่อยลูกบอลมวล 0.5 kg ตกจากความสูง 5 m กระทบพื้นราบแล้วกระดอนขึ้นได้สูงสุด 1.25 m จงหาขนาดของการดลที่พื้นกระทำต่อลูกบอล (g = 10 m/s²)",
+              "expectedAnswer": 7.5,
+              "unit": "N·s",
+              "givenHtml": "m = 0.5 kg, h<sub>1</sub> = 5 m, h<sub>2</sub> = 1.25 m, g = 10 m/s²",
+              "formulaHtml": "u = &radic;(2gh<sub>1</sub>), v = &minus;&radic;(2gh<sub>2</sub>), I = m(v &minus; u)",
+              "stepsHtml": [
+                "ความเร็วก่อนกระทบพื้น: u = &radic;(2 &times; 10 &times; 5) = 10 m/s (ลง)",
+                "ความเร็วหลังสะท้อนขึ้น: v = &radic;(2 &times; 10 &times; 1.25) = 5 m/s (ขึ้น)",
+                "ขนาดการดล: |I| = 0.5 &times; (10 + 5) = 7.5 N&middot;s"
+              ],
+              "finalAnswer": "7.5 นิวตัน·วินาที (N·s)"
+            },
+            {
+              "id": "ch6-set3-3",
+              "num": "3",
+              "badge": "แรงจากสายน้ำพุ่งชนกำแพง",
+              "topicLabel": "แรงจากสายน้ำพุ่งชนกำแพง",
+              "promptHtml": "สายน้ำพุ่งออกจากท่อในแนวระดับด้วยอัตราเร็ว 10 m/s โดยมีมวลน้ำไหลผ่าน 2 kg/s เข้าชนกำแพงในแนวตั้งฉากแล้วน้ำตกลงตรงๆ ไม่กระดอนกลับ แรงเฉลี่ยที่น้ำกระทำต่อกำแพงมีขนาดกี่นิวตัน",
+              "expectedAnswer": 20,
+              "unit": "N",
+              "givenHtml": "&Delta;m / &Delta;t = 2 kg/s, u = 10 m/s, v = 0",
+              "formulaHtml": "F = (&Delta;m / &Delta;t) &middot; (u &minus; v)",
+              "stepsHtml": [
+                "F = 2 &times; (10 &minus; 0) = 20 N"
+              ],
+              "finalAnswer": "20 นิวตัน (N)"
+            },
+            {
+              "id": "ch6-set3-4",
+              "num": "4",
+              "badge": "ลูกบอลชนกำแพงทำมุม 30°",
+              "topicLabel": "ลูกบอลชนกำแพงทำมุม 30°",
+              "promptHtml": "ลูกบอลมวล 0.4 kg พุ่งเข้าชนกำแพงด้วยอัตราเร็ว 10 m/s ทำมุม 30° กับแนวกำแพง แล้วสะท้อนกลับด้วยอัตราเร็วเท่าเดิมและมุม 30° เท่าเดิม จงหาขนาดการดลที่กำแพงกระทำต่อลูกบอล (sin 30° = 0.5)",
+              "expectedAnswer": 4,
+              "unit": "N·s",
+              "givenHtml": "m = 0.4 kg, u = v = 10 m/s, มุมกับกำแพง &theta; = 30°",
+              "formulaHtml": "|I| = 2mv sin(&theta;)",
+              "stepsHtml": [
+                "คิดเฉพาะองค์ประกอบความเร็วที่ตั้งฉากกับกำแพง (v sin 30°): |I| = 2 &times; 0.4 &times; 10 &times; 0.5 = 4 N&middot;s"
+              ],
+              "finalAnswer": "4 นิวตัน·วินาที (N·s)"
+            },
+            {
+              "id": "ch6-set3-5",
+              "num": "5",
+              "badge": "กราฟ F-t (หลายช่วงเวลา)",
+              "topicLabel": "กราฟ F-t (หลายช่วงเวลา)",
+              "promptHtml": "วัตถุมวล 5 kg เดิมอยู่นิ่ง ถูกแรงกระทำตามกราฟ F-t โดยช่วง t = 0 ถึง 1 s แรงเพิ่มสม่ำเสมอจาก 0 เป็น 30 N และช่วง t = 1 ถึง 3 s แรงคงที่ 30 N ความเร็วของวัตถุที่ t = 3 วินาที เป็นเท่าใด",
+              "expectedAnswer": 15,
+              "unit": "m/s",
+              "givenHtml": "m = 5 kg, u = 0, ช่วงแรกสามเหลี่ยม (1 s, 30 N), ช่วงหลังสี่เหลี่ยม (2 s, 30 N)",
+              "formulaHtml": "I = พื้นที่ใต้กราฟ F-t = mv",
+              "stepsHtml": [
+                "I = (&frac12; &times; 1 &times; 30) + (2 &times; 30) = 15 + 60 = 75 N&middot;s",
+                "75 = 5v &rArr; v = 15 m/s"
+              ],
+              "finalAnswer": "15 เมตร/วินาที (m/s)",
+              "extraSvg": "<div class=\"svg-wrap\" style=\"margin:0.75rem 0;max-width:340px;\">\n        <svg viewBox=\"0 0 320 185\" width=\"100%\" height=\"160\" aria-label=\"กราฟ F-t เฉลย ชุด 3 ข้อ 5\">\n          <polygon points=\"50,145 120,42 260,42 260,145\" fill=\"rgba(37,99,235,0.18)\" stroke=\"#2563eb\" stroke-width=\"2.5\" />\n          <line x1=\"50\" y1=\"145\" x2=\"290\" y2=\"145\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <line x1=\"50\" y1=\"145\" x2=\"50\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"2\" />\n          <text x=\"165\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\" font-weight=\"700\">I = 75 N·s</text>\n        </svg>\n      </div>"
+            },
+            {
+              "id": "ch6-set3-6",
+              "num": "6",
+              "badge": "แรงปฏิกิริยาจากการยิงกระสุนรัว",
+              "topicLabel": "แรงปฏิกิริยาจากการยิงกระสุนรัว",
+              "promptHtml": "ปืนกลยิงกระสุนมวลนัดละ 0.02 kg ด้วยอัตราเร็ว 500 m/s ในอัตรา 10 นัดต่อวินาที แรงถีบเฉลี่ยที่กระทำต่อปืนกลมีขนาดกี่นิวตัน",
+              "expectedAnswer": 100,
+              "unit": "N",
+              "givenHtml": "n/t = 10 นัด/วินาที, m = 0.02 kg, v = 500 m/s",
+              "formulaHtml": "F = (n/t) &middot; mv",
+              "stepsHtml": [
+                "F = 10 &times; 0.02 &times; 500 = 100 N"
+              ],
+              "finalAnswer": "100 นิวตัน (N)"
+            },
+            {
+              "id": "ch6-set3-7",
+              "num": "7",
+              "badge": "การเปลี่ยนความเร็วจากแรงดล",
+              "topicLabel": "การเปลี่ยนความเร็วจากแรงดล",
+              "promptHtml": "วัตถุมวล 3 kg เดิมเคลื่อนที่ด้วยความเร็ว 2 m/s ถูกแรงลัพธ์คงที่ 12 N กระทำในทิศเดิมนาน 2 วินาที ความเร็วสุดท้ายเป็นกี่เมตร/วินาที",
+              "expectedAnswer": 10,
+              "unit": "m/s",
+              "givenHtml": "m = 3 kg, u = 2 m/s, F = 12 N, &Delta;t = 2 s",
+              "formulaHtml": "F&Delta;t = m(v &minus; u)",
+              "stepsHtml": [
+                "12 &times; 2 = 3(v &minus; 2) &rArr; 8 = v &minus; 2 &rArr; v = 10 m/s"
+              ],
+              "finalAnswer": "10 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set3-8",
+              "num": "8",
+              "badge": "กระสุนยิงทะลุผ่านแท่งไม้",
+              "topicLabel": "กระสุนยิงทะลุผ่านแท่งไม้",
+              "promptHtml": "กระสุนมวล 0.02 kg วิ่งด้วยความเร็ว 400 m/s ยิงทะลุผ่านแท่งไม้มวล 2 kg ที่วางอยู่นิ่งบนพื้นลื่น แล้วกระสุนออกมาด้วยความเร็ว 100 m/s แท่งไม้จะเคลื่อนที่ด้วยความเร็วเท่าใด",
+              "expectedAnswer": 3,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 0.02 kg, u<sub>1</sub> = 400 m/s, v<sub>1</sub> = 100 m/s, m<sub>2</sub> = 2 kg",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>",
+              "stepsHtml": [
+                "0.02(400) = 0.02(100) + 2v<sub>2</sub> &rArr; 8 = 2 + 2v<sub>2</sub> &rArr; v<sub>2</sub> = 3 m/s"
+              ],
+              "finalAnswer": "3 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set3-9",
+              "num": "9",
+              "badge": "ชนติดกันไป (วิ่งสวนทางกัน)",
+              "topicLabel": "ชนติดกันไป (วิ่งสวนทางกัน)",
+              "promptHtml": "รถทดลอง A มวล 4 kg วิ่งไปทางขวา 6 m/s ชนรถ B มวล 2 kg ที่วิ่งสวนทางมาทางซ้าย 3 m/s แล้วติดกันไป ความเร็วร่วมหลังชนมีค่ากี่เมตร/วินาที",
+              "expectedAnswer": 3,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = 4 kg (u<sub>A</sub> = +6), m<sub>B</sub> = 2 kg (u<sub>B</sub> = &minus;3)",
+              "formulaHtml": "m<sub>A</sub>u<sub>A</sub> + m<sub>B</sub>u<sub>B</sub> = (m<sub>A</sub> + m<sub>B</sub>)v",
+              "stepsHtml": [
+                "4(6) + 2(&minus;3) = 6v &rArr; 18 = 6v &rArr; v = 3 m/s"
+              ],
+              "finalAnswer": "3 เมตร/วินาที (ไปทางขวา)"
+            },
+            {
+              "id": "ch6-set3-10",
+              "num": "10",
+              "badge": "การชนแบบยืดหยุ่น (วิ่งสวนทางมวลต่าง)",
+              "topicLabel": "การชนแบบยืดหยุ่น (วิ่งสวนทางมวลต่าง)",
+              "promptHtml": "วัตถุมวล 2 kg วิ่งไปทางขวา 8 m/s ชนแบบยืดหยุ่น 1 มิติกับวัตถุมวล 3 kg ที่วิ่งมาทางซ้าย 2 m/s หลังชนวัตถุมวล 3 kg จะมีความเร็วหลังชนกี่เมตร/วินาที",
+              "expectedAnswer": 6,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 2 kg (u<sub>1</sub> = +8), m<sub>2</sub> = 3 kg (u<sub>2</sub> = &minus;2)",
+              "formulaHtml": "2(8) + 3(&minus;2) = 2v<sub>1</sub> + 3v<sub>2</sub> และ 8 + v<sub>1</sub> = &minus;2 + v<sub>2</sub>",
+              "stepsHtml": [
+                "2v<sub>1</sub> + 3v<sub>2</sub> = 10 และ v<sub>1</sub> = v<sub>2</sub> &minus; 10",
+                "2(v<sub>2</sub> &minus; 10) + 3v<sub>2</sub> = 10 &rArr; 5v<sub>2</sub> = 30 &rArr; v<sub>2</sub> = 6 m/s"
+              ],
+              "finalAnswer": "6 เมตร/วินาที (ไปทางขวา)"
+            },
+            {
+              "id": "ch6-set3-11",
+              "num": "11",
+              "badge": "ร้อยละพลังงานจลน์ที่สูญเสีย",
+              "topicLabel": "ร้อยละพลังงานจลน์ที่สูญเสีย",
+              "promptHtml": "วัตถุมวล m วิ่งเข้าชนวัตถุมวล m เท่ากันที่อยู่นิ่งแล้วติดกันไป การชนนี้สูญเสียพลังงานจลน์คิดเป็นร้อยละเท่าใดของพลังงานจลน์เริ่มต้น",
+              "expectedAnswer": 50,
+              "unit": "%",
+              "givenHtml": "m<sub>1</sub> = m<sub>2</sub> = m, u<sub>2</sub> = 0, ชนติดกันไป",
+              "formulaHtml": "v = u/2 &rArr; E<sub>k,หลัง</sub> = &frac12;(2m)(u/2)<sup>2</sup> = &frac12;E<sub>k,ก่อน</sub>",
+              "stepsHtml": [
+                "หลังชนติดกันไปความเร็วลดลงเหลือ u/2 แต่มวลรวมเป็น 2m",
+                "E<sub>k,หลัง</sub> / E<sub>k,ก่อน</sub> = 1/2 = 50% จึงสูญเสียไป 50%"
+              ],
+              "finalAnswer": "50%"
+            },
+            {
+              "id": "ch6-set3-12",
+              "num": "12",
+              "badge": "หามวลจากการชนแบบยืดหยุ่น",
+              "topicLabel": "หามวลจากการชนแบบยืดหยุ่น",
+              "promptHtml": "ลูกเหล็กมวล 1 kg วิ่งด้วยความเร็ว 10 m/s เข้าชนแบบยืดหยุ่น 1 มิติกับเป้าหมายมวล m ที่อยู่นิ่ง หลังชนลูกเหล็ก 1 kg กระดอนถอยหลังด้วยอัตราเร็ว 6 m/s มวล m มีค่ากี่กิโลกรัม",
+              "expectedAnswer": 4,
+              "unit": "kg",
+              "givenHtml": "m<sub>1</sub> = 1 kg, u<sub>1</sub> = +10 m/s, v<sub>1</sub> = &minus;6 m/s, u<sub>2</sub> = 0",
+              "formulaHtml": "u<sub>1</sub> + v<sub>1</sub> = u<sub>2</sub> + v<sub>2</sub> และ m<sub>1</sub>u<sub>1</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>",
+              "stepsHtml": [
+                "หาความเร็วหลังชนของเป้าหมาย: v<sub>2</sub> = 10 + (&minus;6) = 4 m/s",
+                "อนุรักษ์โมเมนตัม: 1(10) = 1(&minus;6) + m<sub>2</sub>(4) &rArr; 16 = 4m<sub>2</sub> &rArr; m<sub>2</sub> = 4 kg"
+              ],
+              "finalAnswer": "4 กิโลกรัม (kg)"
+            },
+            {
+              "id": "ch6-set3-13",
+              "num": "13",
+              "badge": "พลังงานจลน์ที่สูญเสีย (ตู้รถไฟ)",
+              "topicLabel": "พลังงานจลน์ที่สูญเสีย (ตู้รถไฟ)",
+              "promptHtml": "ตู้รถไฟมวล 10,000 kg วิ่งด้วยความเร็ว 5 m/s เข้าชนและพ่วงติดกับตู้รถไฟมวล 15,000 kg ที่จอดนิ่ง การชนครั้งนี้สูญเสียพลังงานจลน์ไปกี่จูล",
+              "expectedAnswer": 75000,
+              "unit": "J",
+              "givenHtml": "m<sub>1</sub> = 10,000 kg, u<sub>1</sub> = 5 m/s, m<sub>2</sub> = 15,000 kg",
+              "formulaHtml": "v = m<sub>1</sub>u<sub>1</sub> / (m<sub>1</sub> + m<sub>2</sub>) และ &Delta;E<sub>k</sub> = E<sub>k,ก่อน</sub> &minus; E<sub>k,หลัง</sub>",
+              "stepsHtml": [
+                "v = 50,000 / 25,000 = 2 m/s",
+                "E<sub>k,ก่อน</sub> = &frac12;(10,000)(5)<sup>2</sup> = 125,000 J, E<sub>k,หลัง</sub> = &frac12;(25,000)(2)<sup>2</sup> = 50,000 J",
+                "สูญเสีย = 125,000 &minus; 50,000 = 75,000 J"
+              ],
+              "finalAnswer": "75,000 จูล (หรือ 75 kJ)"
+            },
+            {
+              "id": "ch6-set3-14",
+              "num": "14",
+              "badge": "พลังงานจลน์หลังชนแบบยืดหยุ่น",
+              "topicLabel": "พลังงานจลน์หลังชนแบบยืดหยุ่น",
+              "promptHtml": "วัตถุ A มวล 2 kg ความเร็ว 6 m/s ชนแบบยืดหยุ่น 1 มิติกับวัตถุ B มวล 4 kg ที่อยู่นิ่ง หลังการชนวัตถุ B จะได้รับพลังงานจลน์กี่จูล",
+              "expectedAnswer": 32,
+              "unit": "J",
+              "givenHtml": "m<sub>A</sub> = 2 kg, u<sub>A</sub> = 6 m/s, m<sub>B</sub> = 4 kg, u<sub>B</sub> = 0",
+              "formulaHtml": "v<sub>B</sub> = 2m<sub>A</sub>u<sub>A</sub> / (m<sub>A</sub> + m<sub>B</sub>) และ E<sub>kB</sub> = &frac12;m<sub>B</sub>v<sub>B</sub><sup>2</sup>",
+              "stepsHtml": [
+                "v<sub>B</sub> = (2 &times; 2 &times; 6) / (2 + 4) = 24 / 6 = 4 m/s",
+                "E<sub>kB</sub> = &frac12;(4)(4)<sup>2</sup> = 32 J"
+              ],
+              "finalAnswer": "32 จูล (J)"
+            },
+            {
+              "id": "ch6-set3-15",
+              "num": "15",
+              "badge": "การระเบิดแยกเป็น 2 ส่วน (ทราบพลังงานรวม)",
+              "topicLabel": "การระเบิดแยกเป็น 2 ส่วน (ทราบพลังงานรวม)",
+              "promptHtml": "ระเบิดมวล 5 kg วางอยู่นิ่ง เกิดระเบิดแยกออกเป็น 2 ชิ้นส่วนที่มีมวล 1 kg และ 4 kg โดยมีพลังงานจลน์รวมหลังระเบิดเท่ากับ 250 J ชิ้นส่วนมวล 1 kg จะเคลื่อนที่ด้วยอัตราเร็วเท่าใด",
+              "expectedAnswer": 20,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 1 kg, m<sub>2</sub> = 4 kg, E<sub>k1</sub> + E<sub>k2</sub> = 250 J",
+              "formulaHtml": "E<sub>k1</sub> / E<sub>k2</sub> = m<sub>2</sub> / m<sub>1</sub>",
+              "stepsHtml": [
+                "อัตราส่วนพลังงานจลน์: E<sub>k1</sub> : E<sub>k2</sub> = 4 : 1",
+                "ดังนั้น E<sub>k1</sub> = (4/5) &times; 250 = 200 J",
+                "&frac12;(1)v<sub>1</sub><sup>2</sup> = 200 &rArr; v<sub>1</sub><sup>2</sup> = 400 &rArr; v<sub>1</sub> = 20 m/s"
+              ],
+              "finalAnswer": "20 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set3-16",
+              "num": "16",
+              "badge": "คนเดินบนรถเข็น (ความเร็วสัมพัทธ์)",
+              "topicLabel": "คนเดินบนรถเข็น (ความเร็วสัมพัทธ์)",
+              "promptHtml": "คนมวล 60 kg ยืนบนรถเข็นมวล 180 kg ที่จอดนิ่งบนรางลื่น เมื่อคนเดินไปข้างหน้าด้วยความเร็วสัมพัทธ์เทียบกับรถเข็น 4 m/s รถเข็นจะถอยหลังด้วยอัตราเร็วเทียบกับพื้นกี่เมตร/วินาที",
+              "expectedAnswer": 1,
+              "unit": "m/s",
+              "givenHtml": "m = 60 kg, M = 180 kg, v<sub>คน/รถ</sub> = 4 m/s",
+              "formulaHtml": "m(v<sub>รถ</sub> + 4) + Mv<sub>รถ</sub> = 0",
+              "stepsHtml": [
+                "60(v<sub>รถ</sub> + 4) + 180 v<sub>รถ</sub> = 0 &rArr; 240 v<sub>รถ</sub> = &minus;240 &rArr; |v<sub>รถ</sub>| = 1 m/s"
+              ],
+              "finalAnswer": "1 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set3-17",
+              "num": "17",
+              "badge": "การชน 2 มิติแบบยืดหยุ่น (มวลเท่ากัน)",
+              "topicLabel": "การชน 2 มิติแบบยืดหยุ่น (มวลเท่ากัน)",
+              "promptHtml": "ลูกแก้ว A เคลื่อนที่ด้วยความเร็ว 10 m/s ชนลูกแก้ว B ที่มีมวลเท่ากันและอยู่นิ่งแบบยืดหยุ่นใน 2 มิติ หลังชนลูกแก้ว A เฉียงทำมุม 37° จากแนวเดิม ลูกแก้ว B จะมีความเร็วหลังชนกี่เมตร/วินาที (sin 37° = 0.6)",
+              "expectedAnswer": 6,
+              "unit": "m/s",
+              "givenHtml": "m<sub>A</sub> = m<sub>B</sub>, u<sub>A</sub> = 10 m/s, &theta;<sub>A</sub> = 37°",
+              "formulaHtml": "&theta;<sub>A</sub> + &theta;<sub>B</sub> = 90° (&theta;<sub>B</sub> = 53°) และ v<sub>B</sub> = u<sub>A</sub> sin 37°",
+              "stepsHtml": [
+                "มวลเท่ากันชนยืดหยุ่น 2 มิติ จะแยกตั้งฉากกัน (37° + 53° = 90°)",
+                "จากเวกเตอร์สามเหลี่ยมมุมฉาก: v<sub>B</sub> = u<sub>A</sub> sin 37° = 10 &times; 0.6 = 6 m/s"
+              ],
+              "finalAnswer": "6 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set3-18",
+              "num": "18",
+              "badge": "การชนใน 2 มิติ (มวลต่างกันติดกันไป)",
+              "topicLabel": "การชนใน 2 มิติ (มวลต่างกันติดกันไป)",
+              "promptHtml": "วัตถุมวล 3 kg วิ่งไปทางแกน +x ด้วยความเร็ว 8 m/s ชนกับวัตถุมวล 2 kg ที่วิ่งมาทางแกน +y ด้วยความเร็ว 9 m/s แล้วติดกันไป ขนาดความเร็วหลังชนเป็นเท่าใด",
+              "expectedAnswer": 6,
+              "unit": "m/s",
+              "givenHtml": "m<sub>1</sub> = 3 kg (8 m/s +x), m<sub>2</sub> = 2 kg (9 m/s +y)",
+              "formulaHtml": "p = &radic;(p<sub>x</sub><sup>2</sup> + p<sub>y</sub><sup>2</sup>) = (m<sub>1</sub> + m<sub>2</sub>)v",
+              "stepsHtml": [
+                "p<sub>x</sub> = 24, p<sub>y</sub> = 18 &rArr; p = &radic;(24<sup>2</sup> + 18<sup>2</sup>) = 30 kg&middot;m/s",
+                "v = 30 / (3 + 2) = 6 m/s"
+              ],
+              "finalAnswer": "6 เมตร/วินาที (m/s)"
+            },
+            {
+              "id": "ch6-set3-19",
+              "num": "19",
+              "badge": "ประยุกต์ 3 ขั้น (ไถล + ชน + สปริง)",
+              "topicLabel": "ประยุกต์ 3 ขั้น (ไถล + ชน + สปริง)",
+              "promptHtml": "มวล A 2 kg ไถลจากหยุดนิ่งลงมาจากรางโค้งลื่นสูง 5 m แล้วเข้าชนมวล B 3 kg ที่อยู่นิ่งติดกันไป จากนั้นเคลื่อนที่เข้าอัดสปริงค่านิจ 320 N/m สปริงจะหดตัวมากที่สุดกี่เมตร (g = 10 m/s²)",
+              "expectedAnswer": 0.5,
+              "unit": "m",
+              "givenHtml": "m<sub>A</sub> = 2 kg, h = 5 m, m<sub>B</sub> = 3 kg, k = 320 N/m",
+              "formulaHtml": "u<sub>A</sub>=&radic;(2gh), v=m<sub>A</sub>u<sub>A</sub>/M, &frac12;Mv<sup>2</sup>=&frac12;kx<sup>2</sup>",
+              "stepsHtml": [
+                "ความเร็วก่อนชน: u<sub>A</sub> = &radic;(2 &times; 10 &times; 5) = 10 m/s",
+                "ความเร็วหลังชนติดกัน: v = (2 &times; 10) / 5 = 4 m/s",
+                "อัดสปริง: 5 &times; 4<sup>2</sup> = 320 x<sup>2</sup> &rArr; x<sup>2</sup> = 80 / 320 = 0.25 &rArr; x = 0.5 m"
+              ],
+              "finalAnswer": "0.5 เมตร (m)"
+            },
+            {
+              "id": "ch6-set3-20",
+              "num": "20",
+              "badge": "ประยุกต์ร่วมบทที่ 5 (ฝัง + พื้นฝืด)",
+              "topicLabel": "ประยุกต์ร่วมบทที่ 5 (ฝัง + พื้นฝืด)",
+              "promptHtml": "ยิงกระสุนมวล 0.01 kg ด้วยความเร็ว 500 m/s เข้าฝังในแท่งไม้มวล 0.99 kg ที่วางบนพื้นราบมีสัมประสิทธิ์ความเสียดทานจลน์ 0.25 แท่งไม้ไถลไปได้ไกลกี่เมตรก่อนหยุด (g = 10 m/s²)",
+              "expectedAnswer": 5,
+              "unit": "m",
+              "givenHtml": "m<sub>1</sub> = 0.01 kg, u<sub>1</sub> = 500 m/s, m<sub>2</sub> = 0.99 kg, &mu;<sub>k</sub> = 0.25",
+              "formulaHtml": "m<sub>1</sub>u<sub>1</sub> = Mv และ &mu;<sub>k</sub>gs = &frac12;v<sup>2</sup>",
+              "stepsHtml": [
+                "0.01 &times; 500 = 1.00 &times; v &rArr; v = 5 m/s",
+                "0.25 &times; 10 &times; s = &frac12;(5)<sup>2</sup> &rArr; 2.5s = 12.5 &rArr; s = 5 m"
+              ],
+              "finalAnswer": "5 เมตร (m)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalProblems": 60
+}
