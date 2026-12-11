@@ -56,7 +56,7 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/courses/physics/mechanics/mechanical-equilibrium"
+                href="/learn/physics/mechanics/mechanical-equilibrium"
                 className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-800 transition hover:bg-sky-100"
               >
                 <Atom className="h-4 w-4 text-sky-600" />
@@ -64,7 +64,7 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/courses/chemistry/stoichiometry-gases/solutions"
+                href="/learn/chemistry/stoichiometry-gases/solutions"
                 className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
               >
                 <FlaskConical className="h-4 w-4 text-emerald-600" />

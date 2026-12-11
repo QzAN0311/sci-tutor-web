@@ -339,7 +339,7 @@ function CourseCatalogInner({
                 <div className="mt-5 border-t border-slate-100 pt-4">
                   {ready ? (
                     <Link
-                      href={`/courses/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
+                      href={`/learn/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
                     >
                       <BookOpen className="h-4 w-4" />

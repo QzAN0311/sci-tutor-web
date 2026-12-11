@@ -60,18 +60,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 สารบัญบทเรียน
               </Link>
               <Link
-                href="/courses/physics/mechanics/projectile-motion"
-                className="hidden rounded-lg px-3 py-1.5 text-sky-700 transition hover:bg-sky-50 md:inline-block"
-              >
-                ตัวอย่างฟิสิกส์
-              </Link>
-              <Link
-                href="/courses/chemistry/kinetics-equilibrium/acid-base-titration"
-                className="hidden rounded-lg px-3 py-1.5 text-emerald-700 transition hover:bg-emerald-50 md:inline-block"
-              >
-                ตัวอย่างเคมี
-              </Link>
-              <Link
                 href="/dashboard"
                 className="rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow-xs transition hover:bg-indigo-700"
               >

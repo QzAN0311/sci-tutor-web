@@ -79,10 +79,10 @@ export default async function LearnLessonPage({ params }: LearnLessonPageProps) 
         mdxContent={mdxResult?.content}
         mdxDuration={mdxResult?.frontmatter.duration}
         extractedBundle={extractedBundle}
-        backHref="/dashboard"
-        backLabel="กลับไปศูนย์รวมบทเรียน"
-        rootCrumbHref="/dashboard"
-        rootCrumbLabel="ศูนย์รวมบทเรียน"
+        backHref="/courses"
+        backLabel="กลับไปหน้าสารบัญบทเรียน"
+        rootCrumbHref="/courses"
+        rootCrumbLabel="สารบัญบทเรียน"
       />
     </div>
   );
