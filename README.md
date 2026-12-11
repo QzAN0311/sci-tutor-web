@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SciTutor Web — สื่อการสอนฟิสิกส์และเคมี ม.ปลาย (MVP Phase 1)
 
-## Getting Started
+เว็บไซต์สื่อการสอนวิชาฟิสิกส์และเคมีระดับ ม.4–ม.6 สำหรับใช้ประกอบการสอนพิเศษและเตรียมสอบ A-Level พัฒนาด้วย **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MDX**, และ **KaTeX + mhchem**
 
-First, run the development server:
+## โครงสร้างโปรเจกต์ (Phase 1)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```plaintext
+sci-tutor-web/
+├── content/                         # บทเรียนรูปแบบ MDX (รองรับสมการ KaTeX และ \ce{...})
+│   ├── physics/mechanics/projectile-motion.mdx
+│   └── chemistry/kinetics-equilibrium/acid-base-titration.mdx
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                 # หน้าแรกแนะนำระบบและวิชาหลัก
+│   │   ├── courses/page.tsx         # หน้าสารบัญบทเรียนพร้อมตัวกรอง
+│   │   └── courses/[subject]/[track]/[lesson]/page.tsx  # หน้าบทเรียน MDX + KaTeX
+│   ├── components/
+│   │   ├── CourseCatalog.tsx        # ระบบกรองบทเรียนตามวิชา ชั้นปี แท็ก และคำค้นหา
+│   │   └── mdx/ScienceCallouts.tsx  # กล่อง FormulaBox และ ConceptNote สำหรับ MDX
+│   ├── data/curriculum.ts           # ข้อมูลรายวิชา 5 หมวดต่อวิชา และรายการบทเรียน
+│   └── lib/mdx.ts                   # ตัวแปลง MDX พร้อม remark-math + rehype-katex + mhchem
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## การรันบนเครื่อง (Local Development)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+เปิดเบราว์เซอร์ไปที่ [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## การนำขึ้น GitHub และ Deploy ออนไลน์ (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+1. สร้าง Repository ใหม่บน GitHub (เช่น `sci-tutor-web`)
+2. เชื่อมต่อ remote แล้ว push โค้ดขึ้น GitHub:
+   ```bash
+   git remote add origin https://github.com/<your-username>/sci-tutor-web.git
+   git push -u origin main
+   ```
+3. นำเข้า Repository ใน [Vercel](https://vercel.com) เพื่อ Deploy อัตโนมัติ (Framework Preset: Next.js)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## แผนการพัฒนาเฟสถัดไป
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Phase 2:** เชื่อมต่อ Supabase (PostgreSQL + Auth + RLS) และระบบสมาชิก
+- **Phase 3:** เชื่อมต่อสื่อจำลองเชิงโต้ตอบ (Interactive Labs), ชีทสรุป PDF และระบบทำข้อสอบ (`QuizEngine`)
+- **Phase 4:** นำเข้าเนื้อหาต้นแบบ ทดสอบบน iPad/มือถือ และเปิดใช้งานสอนจริง
