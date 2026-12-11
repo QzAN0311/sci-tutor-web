@@ -71,6 +71,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 ตัวอย่างเคมี
               </Link>
+              <Link
+                href="/dashboard"
+                className="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 sm:px-3"
+              >
+                แดชบอร์ด
+              </Link>
+              <Link
+                href="/login"
+                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow-xs transition hover:bg-indigo-700"
+              >
+                เข้าสู่ระบบ
+              </Link>
             </nav>
           </div>
         </header>
