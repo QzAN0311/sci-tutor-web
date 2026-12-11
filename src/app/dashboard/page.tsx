@@ -8,7 +8,9 @@ import {
   HelpCircle,
   Sliders,
 } from "lucide-react";
-import { isLessonReady, LESSONS, TRACKS } from "@/data/curriculum";
+import { SubjectBadge } from "@/components/ui/SubjectBadge";
+import { isLessonReady, LESSONS, SUBJECTS, TRACKS } from "@/data/curriculum";
+import { SUBJECT_THEME } from "@/lib/subject-theme";
 
 export const metadata: Metadata = {
   title: "ศูนย์รวมบทเรียน | SciTutor",
@@ -18,10 +20,6 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   const readyLessons = LESSONS.filter((l) => isLessonReady(l));
-  const physicsLessons = readyLessons.filter((l) => l.subjectId === "physics");
-  const chemistryLessons = readyLessons.filter(
-    (l) => l.subjectId === "chemistry"
-  );
   const totalProblems = readyLessons.reduce(
     (sum, l) => sum + (l.problemCount ?? 0),
     0
@@ -31,6 +29,13 @@ export default function DashboardPage() {
   const trackTitleMap = new Map(
     TRACKS.map((t) => [`${t.subjectId}:${t.slug}`, t.title])
   );
+
+  const subjectGroups = (["physics", "chemistry"] as const).map((subjectId) => ({
+    subject: SUBJECTS[subjectId],
+    theme: SUBJECT_THEME[subjectId],
+    Icon: subjectId === "physics" ? Atom : FlaskConical,
+    lessons: readyLessons.filter((l) => l.subjectId === subjectId),
+  }));
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-10 sm:px-6">
@@ -91,93 +96,58 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* Physics Ready Lessons */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Atom className="h-5 w-5 text-sky-600" />
-          <h2 className="text-xl font-bold text-slate-900">
-            วิชาฟิสิกส์ ({physicsLessons.length} บท)
-          </h2>
-        </div>
+      {/* Subject Ready Lesson Groups */}
+      {subjectGroups.map(({ subject, theme, Icon, lessons }) => (
+        <section key={subject.id} className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Icon className={`h-5 w-5 ${theme.iconColorClass}`} />
+            <h2 className="text-xl font-bold text-slate-900">
+              วิชา{subject.title} ({lessons.length} บท)
+            </h2>
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {physicsLessons.map((lesson) => (
-            <Link
-              key={lesson.slug}
-              href={`/learn/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-sky-300 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
-                    {trackTitleMap.get(
-                      `${lesson.subjectId}:${lesson.trackSlug}`
-                    ) ?? lesson.trackSlug}{" "}
-                    • {lesson.gradeLevel}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {lessons.map((lesson) => {
+              const trackTitle =
+                trackTitleMap.get(`${lesson.subjectId}:${lesson.trackSlug}`) ??
+                lesson.trackSlug;
+              return (
+                <Link
+                  key={lesson.slug}
+                  href={`/learn/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
+                  className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:shadow-md ${theme.cardHoverClass}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <SubjectBadge
+                        subjectId={lesson.subjectId}
+                        label={`${trackTitle} • ${lesson.gradeLevel}`}
+                      />
+                      {typeof lesson.problemCount === "number" && (
+                        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                          {lesson.problemCount} โจทย์
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-3 text-lg font-bold text-slate-900">
+                      {lesson.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      {lesson.summary}
+                    </p>
+                  </div>
+                  <span
+                    className={`mt-4 inline-flex items-center gap-1 text-sm font-semibold ${theme.linkClass}`}
+                  >
+                    เข้าเรียนบทนี้
+                    <ArrowRight className="h-4 w-4" />
                   </span>
-                  {typeof lesson.problemCount === "number" && (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                      {lesson.problemCount} โจทย์
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-3 text-lg font-bold text-slate-900">
-                  {lesson.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-slate-600">{lesson.summary}</p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-700">
-                เข้าเรียนบทนี้
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Chemistry Ready Lessons */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <FlaskConical className="h-5 w-5 text-emerald-600" />
-          <h2 className="text-xl font-bold text-slate-900">
-            วิชาเคมี ({chemistryLessons.length} บท)
-          </h2>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {chemistryLessons.map((lesson) => (
-            <Link
-              key={lesson.slug}
-              href={`/learn/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-emerald-300 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                    {trackTitleMap.get(
-                      `${lesson.subjectId}:${lesson.trackSlug}`
-                    ) ?? lesson.trackSlug}{" "}
-                    • {lesson.gradeLevel}
-                  </span>
-                  {typeof lesson.problemCount === "number" && (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                      {lesson.problemCount} โจทย์
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-3 text-lg font-bold text-slate-900">
-                  {lesson.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-slate-600">{lesson.summary}</p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700">
-                เข้าเรียนบทนี้
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

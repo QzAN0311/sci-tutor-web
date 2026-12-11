@@ -21,6 +21,7 @@ import {
   type GradeLevel,
   type SubjectId,
 } from "@/data/curriculum";
+import { SubjectBadge } from "@/components/ui/SubjectBadge";
 
 const GRADES: Array<"all" | GradeLevel> = ["all", "ม.4", "ม.5", "ม.6"];
 
@@ -265,7 +266,6 @@ function CourseCatalogInner({
             const track = trackLookup.get(
               `${lesson.subjectId}:${lesson.trackSlug}`
             );
-            const isPhysics = lesson.subjectId === "physics";
             const ready = isLessonReady(lesson);
 
             return (
@@ -279,20 +279,10 @@ function CourseCatalogInner({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        isPhysics
-                          ? "bg-sky-50 text-sky-700"
-                          : "bg-emerald-50 text-emerald-700"
-                      }`}
-                    >
-                      {isPhysics ? (
-                        <Atom className="h-3.5 w-3.5" />
-                      ) : (
-                        <FlaskConical className="h-3.5 w-3.5" />
-                      )}
-                      {subject.title} • {lesson.gradeLevel}
-                    </span>
+                    <SubjectBadge
+                      subjectId={lesson.subjectId}
+                      label={`${subject.title} • ${lesson.gradeLevel}`}
+                    />
 
                     <div className="flex items-center gap-1.5">
                       {typeof lesson.problemCount === "number" && (

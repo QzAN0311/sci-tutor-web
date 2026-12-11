@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import type { SubjectId } from "@/data/curriculum";
+import { getExerciseSetPdfUrl } from "@/lib/pdf-paths";
 import type { ExtractedProblem, ExtractedProblemSet } from "@/types/lesson-content";
 
 interface PracticeWorkspaceProps {
@@ -90,7 +91,11 @@ export function PracticeWorkspace({
     return null;
   }
 
-  const activeSetPdfUrl = `/sheets/${subjectId}/${lessonSlug}-${activeSet.id}.pdf`;
+  const activeSetPdfUrl = getExerciseSetPdfUrl(
+    subjectId,
+    lessonSlug,
+    activeSet.id
+  );
 
   const toggleReveal = (problemId: string) => {
     setRevealedIds((prev) => ({ ...prev, [problemId]: !prev[problemId] }));

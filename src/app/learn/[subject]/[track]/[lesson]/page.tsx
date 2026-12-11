@@ -11,6 +11,7 @@ import {
 } from "@/data/curriculum";
 import { getExtractedLesson } from "@/lib/extracted-lessons";
 import { getLessonMdx } from "@/lib/mdx";
+import { getLessonSummaryPdfUrl } from "@/lib/pdf-paths";
 
 interface LearnLessonPageProps {
   params: Promise<{
@@ -79,7 +80,7 @@ export default async function LearnLessonPage({ params }: LearnLessonPageProps) 
         mdxContent={mdxResult?.content}
         mdxDuration={mdxResult?.frontmatter.duration}
         extractedBundle={extractedBundle}
-        pdfUrl={lessonMeta.sheetPdfPath ? `/sheets/${lessonMeta.sheetPdfPath}` : null}
+        pdfUrl={getLessonSummaryPdfUrl(lessonMeta.sheetPdfPath)}
         backHref="/courses"
         backLabel="กลับไปหน้าสารบัญบทเรียน"
         rootCrumbHref="/courses"

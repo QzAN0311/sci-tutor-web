@@ -4,17 +4,20 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  Atom,
   BookOpen,
   ChevronRight,
   Clock,
-  FlaskConical,
   HelpCircle,
   Sliders,
 } from "lucide-react";
 import type { LessonItem, SubjectInfo, Track } from "@/data/curriculum";
 import type { ExtractedLessonBundle } from "@/types/lesson-content";
+import { SubjectBadge } from "@/components/ui/SubjectBadge";
 import { SimulationRegistry } from "@/components/simulations/SimulationRegistry";
+import {
+  getExerciseSetPdfUrl,
+  getLessonSummaryPdfUrl,
+} from "@/lib/pdf-paths";
 import { PdfSheetViewer } from "./PdfSheetViewer";
 import { PracticeWorkspace } from "./PracticeWorkspace";
 import { StudyNotesViewer } from "./StudyNotesViewer";
@@ -62,7 +65,6 @@ export function LessonView({
     hasNotes ? "notes" : hasPractice ? "practice" : "lab"
   );
 
-  const isPhysics = subjectInfo.id === "physics";
   const problemTotal = extractedBundle?.totalProblems ?? lessonMeta.problemCount ?? 0;
 
   return (
@@ -91,20 +93,11 @@ export function LessonView({
       {/* Lesson Header */}
       <header className="sci-lesson-header rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-              isPhysics
-                ? "bg-sky-50 text-sky-700"
-                : "bg-emerald-50 text-emerald-700"
-            }`}
-          >
-            {isPhysics ? (
-              <Atom className="h-3.5 w-3.5" />
-            ) : (
-              <FlaskConical className="h-3.5 w-3.5" />
-            )}
-            {subjectInfo.title} • {trackInfo.title}
-          </span>
+          <SubjectBadge
+            subjectId={subjectInfo.id}
+            label={`${subjectInfo.title} • ${trackInfo.title}`}
+            size="md"
+          />
 
           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
             {lessonMeta.gradeLevel}
@@ -222,14 +215,15 @@ export function LessonView({
       {/* Pre-prepared PDF Sheet Bar */}
       <PdfSheetViewer
         lessonTitle={lessonMeta.title}
-        pdfUrl={
-          pdfUrl ??
-          (lessonMeta.sheetPdfPath ? `/sheets/${lessonMeta.sheetPdfPath}` : null)
-        }
+        pdfUrl={pdfUrl ?? getLessonSummaryPdfUrl(lessonMeta.sheetPdfPath)}
         exerciseSetPdfs={(extractedBundle?.problemSets ?? []).map((setItem) => ({
           id: setItem.id,
           label: setItem.label,
-          pdfUrl: `/sheets/${subjectInfo.id}/${lessonMeta.slug}-${setItem.id}.pdf`,
+          pdfUrl: getExerciseSetPdfUrl(
+            subjectInfo.id,
+            lessonMeta.slug,
+            setItem.id
+          ),
         }))}
       />
 
