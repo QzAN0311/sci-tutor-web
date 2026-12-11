@@ -48,3 +48,31 @@ npm run dev
 2. เปิด **SQL Editor** แล้วรันไฟล์ใน `supabase/migrations/` ตามลำดับ (`0001` → `0002` → `0003`)
 3. คัดลอก `.env.local.example` เป็น `.env.local` แล้วใส่ `NEXT_PUBLIC_SUPABASE_URL` และ `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 4. เพิ่ม Redirect URL `http://localhost:3000/auth/callback` (และโดเมน Vercel) ใน **Authentication → URL Configuration**
+
+## Phase 4: เช็กลิสต์ก่อนเปิดใช้งานจริง (GitHub → Supabase → Vercel)
+
+1. **นำโค้ดขึ้น GitHub:**
+   ```bash
+   git remote add origin https://github.com/<your-username>/sci-tutor-web.git
+   git push -u origin main
+   ```
+   *(GitHub Actions CI ใน `.github/workflows/ci.yml` จะตรวจ `npm run lint` และ `npm run build` ให้อัตโนมัติ)*
+2. **ตั้งสิทธิ์ผู้สอน (Tutor) ใน Supabase SQL Editor:**
+   ```sql
+   UPDATE public.profiles
+   SET role = 'tutor'
+   WHERE id = '<your-auth-user-uuid>';
+   ```
+3. **เปิดสิทธิ์คอร์สให้นักเรียนรายคน:**
+   ```sql
+   INSERT INTO public.enrollments (user_id, subject_id)
+   SELECT '<student-auth-user-uuid>', id
+   FROM public.subjects
+   WHERE slug IN ('physics', 'chemistry')
+   ON CONFLICT (user_id, subject_id) DO NOTHING;
+   ```
+4. **Deploy ออนไลน์บน Vercel:**
+   - Import repository `sci-tutor-web` ใน [Vercel](https://vercel.com) (Framework Preset: Next.js)
+   - ตั้งค่า Environment Variables `NEXT_PUBLIC_SUPABASE_URL` และ `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - Deploy และนำโดเมนจริงไปเพิ่มใน Supabase **Authentication → URL Configuration** (`https://<your-domain>/auth/callback`)
+
