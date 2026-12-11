@@ -226,6 +226,11 @@ export function LessonView({
           pdfUrl ??
           (lessonMeta.sheetPdfPath ? `/sheets/${lessonMeta.sheetPdfPath}` : null)
         }
+        exerciseSetPdfs={(extractedBundle?.problemSets ?? []).map((setItem) => ({
+          id: setItem.id,
+          label: setItem.label,
+          pdfUrl: `/sheets/${subjectInfo.id}/${lessonMeta.slug}-${setItem.id}.pdf`,
+        }))}
       />
 
       {/* Back Link */}

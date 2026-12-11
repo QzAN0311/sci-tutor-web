@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const BASE_URL = process.env.PDF_BASE_URL || "http://localhost:3000";
 const SHEETS_ROOT = path.join(process.cwd(), "public", "sheets");
 
-const LESSONS_TO_RENDER = [
+const LESSON_SUMMARY_PDFS = [
   {
     route: "/learn/physics/mechanics/mechanical-equilibrium",
     outRel: "physics/mechanical-equilibrium.pdf",
@@ -37,6 +37,47 @@ const LESSONS_TO_RENDER = [
   },
 ];
 
+const EXERCISE_SET_PDFS = [
+  // Physics Ch.4-7 (3 sets each = 12 PDFs)
+  ...["set1", "set2", "set3"].flatMap((setId) => [
+    {
+      route: `/print-exercises/physics/mechanics/mechanical-equilibrium/${setId}`,
+      outRel: `physics/mechanical-equilibrium-${setId}.pdf`,
+    },
+    {
+      route: `/print-exercises/physics/mechanics/work-and-energy/${setId}`,
+      outRel: `physics/work-and-energy-${setId}.pdf`,
+    },
+    {
+      route: `/print-exercises/physics/mechanics/momentum-and-collisions/${setId}`,
+      outRel: `physics/momentum-and-collisions-${setId}.pdf`,
+    },
+    {
+      route: `/print-exercises/physics/mechanics/projectile-motion/${setId}`,
+      outRel: `physics/projectile-motion-${setId}.pdf`,
+    },
+  ]),
+  // Chemistry Ch.4 (original, new) & Ch.5 (practice, exam) = 4 PDFs
+  {
+    route:
+      "/print-exercises/chemistry/stoichiometry-gases/mole-and-chemical-formulas/original",
+    outRel: "chemistry/mole-and-chemical-formulas-original.pdf",
+  },
+  {
+    route:
+      "/print-exercises/chemistry/stoichiometry-gases/mole-and-chemical-formulas/new",
+    outRel: "chemistry/mole-and-chemical-formulas-new.pdf",
+  },
+  {
+    route: "/print-exercises/chemistry/stoichiometry-gases/solutions/practice",
+    outRel: "chemistry/solutions-practice.pdf",
+  },
+  {
+    route: "/print-exercises/chemistry/stoichiometry-gases/solutions/exam",
+    outRel: "chemistry/solutions-exam.pdf",
+  },
+];
+
 function findBrowserExecutable() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -64,6 +105,11 @@ async function ensureServerReachable() {
 }
 
 async function main() {
+  const exercisesOnly = process.argv.includes("--exercises-only");
+  const targets = exercisesOnly
+    ? EXERCISE_SET_PDFS
+    : [...LESSON_SUMMARY_PDFS, ...EXERCISE_SET_PDFS];
+
   const browserPath = findBrowserExecutable();
   await ensureServerReachable();
 
@@ -73,7 +119,11 @@ async function main() {
 
   try {
     console.log("Using browser:", browserPath);
-    for (const item of LESSONS_TO_RENDER) {
+    console.log(
+      `Generating ${targets.length} PDFs (${exercisesOnly ? "exercises only" : "summaries + exercises"})...`
+    );
+
+    for (const item of targets) {
       const outPath = path.join(SHEETS_ROOT, item.outRel);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
@@ -103,11 +153,10 @@ async function main() {
         );
       }
 
-      console.log(
-        ` - ${item.outRel}: ${(stats.size / 1024).toFixed(1)} KB`
-      );
+      console.log(` - ${item.outRel}: ${(stats.size / 1024).toFixed(1)} KB`);
     }
-    console.log(`Generated ${LESSONS_TO_RENDER.length} PDFs successfully.`);
+
+    console.log(`Generated ${targets.length} PDFs successfully.`);
   } finally {
     fs.rmSync(tempProfile, { recursive: true, force: true });
   }

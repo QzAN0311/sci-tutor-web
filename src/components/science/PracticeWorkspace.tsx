@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import {
   CheckCircle2,
+  Download,
+  ExternalLink,
   Eye,
   EyeOff,
   HelpCircle,
@@ -27,6 +29,8 @@ interface AnswerCheckState {
 }
 
 export function PracticeWorkspace({
+  subjectId,
+  lessonSlug,
   problemSets,
 }: PracticeWorkspaceProps) {
   const [activeSetId, setActiveSetId] = useState<string>(
@@ -85,6 +89,8 @@ export function PracticeWorkspace({
   if (problemSets.length === 0 || !activeSet) {
     return null;
   }
+
+  const activeSetPdfUrl = `/sheets/${subjectId}/${lessonSlug}-${activeSet.id}.pdf`;
 
   const toggleReveal = (problemId: string) => {
     setRevealedIds((prev) => ({ ...prev, [problemId]: !prev[problemId] }));
@@ -197,24 +203,44 @@ export function PracticeWorkspace({
             )}
           </div>
 
-          {numericCheckSummary.totalNumeric > 0 && (
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
-                <Trophy className="h-3.5 w-3.5 text-amber-600" />
-                ตอบถูก {numericCheckSummary.correct} /{" "}
-                {numericCheckSummary.totalNumeric} ข้อ (ตรวจแล้ว{" "}
-                {numericCheckSummary.attempted})
-              </span>
-              <button
-                type="button"
-                onClick={handleResetSetAnswers}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                รีเซ็ตคำตอบชุดนี้
-              </button>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={activeSetPdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              เปิดอ่าน PDF ชุดนี้
+            </a>
+            <a
+              href={activeSetPdfUrl}
+              download
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700"
+            >
+              <Download className="h-3.5 w-3.5" />
+              ดาวน์โหลด PDF ชุดนี้
+            </a>
+
+            {numericCheckSummary.totalNumeric > 0 && (
+              <>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
+                  <Trophy className="h-3.5 w-3.5 text-amber-600" />
+                  ตอบถูก {numericCheckSummary.correct} /{" "}
+                  {numericCheckSummary.totalNumeric} ข้อ (ตรวจแล้ว{" "}
+                  {numericCheckSummary.attempted})
+                </span>
+                <button
+                  type="button"
+                  onClick={handleResetSetAnswers}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  รีเซ็ตคำตอบชุดนี้
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
