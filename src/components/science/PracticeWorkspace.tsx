@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import {
-  CheckCircle2,
   Download,
   ExternalLink,
   Eye,
@@ -11,22 +10,17 @@ import {
   RotateCcw,
   Search,
   Trophy,
-  XCircle,
 } from "lucide-react";
 import type { SubjectId } from "@/data/curriculum";
+import { usePracticeProgress } from "@/hooks/usePracticeProgress";
 import { getExerciseSetPdfUrl } from "@/lib/pdf-paths";
-import type { ExtractedProblem, ExtractedProblemSet } from "@/types/lesson-content";
+import type { ExtractedProblemSet } from "@/types/lesson-content";
+import { ProblemCard } from "./ProblemCard";
 
 interface PracticeWorkspaceProps {
   subjectId: SubjectId;
-  trackSlug: string;
   lessonSlug: string;
   problemSets: ExtractedProblemSet[];
-}
-
-interface AnswerCheckState {
-  input: string;
-  isCorrect: boolean | null;
 }
 
 export function PracticeWorkspace({
@@ -39,10 +33,17 @@ export function PracticeWorkspace({
   );
   const [selectedGroupId, setSelectedGroupId] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
-  const [checkedAnswers, setCheckedAnswers] = useState<
-    Record<string, AnswerCheckState>
-  >({});
+
+  const {
+    checkedAnswers,
+    revealedIds,
+    setAnswerInput,
+    checkNumericAnswer,
+    toggleReveal,
+    setAllRevealed,
+    resetProblems,
+    getSummary,
+  } = usePracticeProgress(subjectId, lessonSlug);
 
   const activeSet = useMemo(
     () => problemSets.find((s) => s.id === activeSetId) ?? problemSets[0],
@@ -69,23 +70,24 @@ export function PracticeWorkspace({
       .filter((g) => g.problems.length > 0);
   }, [activeSet, selectedGroupId, searchQuery]);
 
-  const numericCheckSummary = useMemo(() => {
-    if (!activeSet) return { totalNumeric: 0, correct: 0, attempted: 0 };
-    const allProblems = activeSet.groups.flatMap((g) => g.problems);
-    const numericProblems = allProblems.filter(
-      (p) => typeof p.expectedAnswer === "number"
-    );
-    let correct = 0;
-    let attempted = 0;
-    for (const p of numericProblems) {
-      const state = checkedAnswers[p.id];
-      if (state && state.isCorrect !== null) {
-        attempted += 1;
-        if (state.isCorrect) correct += 1;
-      }
-    }
-    return { totalNumeric: numericProblems.length, correct, attempted };
-  }, [activeSet, checkedAnswers]);
+  const activeSetProblems = useMemo(
+    () => (activeSet ? activeSet.groups.flatMap((g) => g.problems) : []),
+    [activeSet]
+  );
+
+  const visibleProblemIds = useMemo(
+    () => filteredGroups.flatMap((g) => g.problems.map((p) => p.id)),
+    [filteredGroups]
+  );
+
+  const allVisibleRevealed =
+    visibleProblemIds.length > 0 &&
+    visibleProblemIds.every((id) => Boolean(revealedIds[id]));
+
+  const numericCheckSummary = useMemo(
+    () => getSummary(activeSetProblems),
+    [getSummary, activeSetProblems]
+  );
 
   if (problemSets.length === 0 || !activeSet) {
     return null;
@@ -96,53 +98,12 @@ export function PracticeWorkspace({
     lessonSlug,
     activeSet.id
   );
-
-  const toggleReveal = (problemId: string) => {
-    setRevealedIds((prev) => ({ ...prev, [problemId]: !prev[problemId] }));
-  };
-
-  const handleCheckNumeric = (problem: ExtractedProblem) => {
-    if (typeof problem.expectedAnswer !== "number") return;
-    const raw = checkedAnswers[problem.id]?.input ?? "";
-    const parsed = Number.parseFloat(raw.replace(/,/g, "").trim());
-    if (Number.isNaN(parsed)) {
-      setCheckedAnswers((prev) => ({
-        ...prev,
-        [problem.id]: { input: raw, isCorrect: false },
-      }));
-      return;
-    }
-
-    const expected = problem.expectedAnswer;
-    const tolerance = Math.max(0.02, Math.abs(expected) * 0.02);
-    const isCorrect = Math.abs(parsed - expected) <= tolerance;
-
-    setCheckedAnswers((prev) => ({
-      ...prev,
-      [problem.id]: { input: raw, isCorrect },
-    }));
-  };
-
-  const handleResetSetAnswers = () => {
-    if (!activeSet) return;
-    const idsInSet = new Set(
-      activeSet.groups.flatMap((g) => g.problems.map((p) => p.id))
-    );
-    setCheckedAnswers((prev) => {
-      const next = { ...prev };
-      for (const id of idsInSet) {
-        delete next[id];
-      }
-      return next;
-    });
-    setRevealedIds((prev) => {
-      const next = { ...prev };
-      for (const id of idsInSet) {
-        delete next[id];
-      }
-      return next;
-    });
-  };
+  const progressPercent =
+    numericCheckSummary.totalNumeric > 0
+      ? Math.round(
+          (numericCheckSummary.correct / numericCheckSummary.totalNumeric) * 100
+        )
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -158,7 +119,7 @@ export function PracticeWorkspace({
                   setActiveSetId(setItem.id);
                   setSelectedGroupId("all");
                 }}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${
                   activeSet.id === setItem.id
                     ? "bg-indigo-600 text-white shadow-xs"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -209,6 +170,28 @@ export function PracticeWorkspace({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {visibleProblemIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setAllRevealed(visibleProblemIds, !allVisibleRevealed)
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
+              >
+                {allVisibleRevealed ? (
+                  <>
+                    <EyeOff className="h-3.5 w-3.5" />
+                    ซ่อนเฉลยทั้งหมด
+                  </>
+                ) : (
+                  <>
+                    <Eye className="h-3.5 w-3.5" />
+                    ขยายเฉลยทั้งหมด
+                  </>
+                )}
+              </button>
+            )}
+
             <a
               href={activeSetPdfUrl}
               target="_blank"
@@ -237,8 +220,10 @@ export function PracticeWorkspace({
                 </span>
                 <button
                   type="button"
-                  onClick={handleResetSetAnswers}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                  onClick={() =>
+                    resetProblems(activeSetProblems.map((p) => p.id))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   รีเซ็ตคำตอบชุดนี้
@@ -247,6 +232,27 @@ export function PracticeWorkspace({
             )}
           </div>
         </div>
+
+        {/* Numeric Progress Bar */}
+        {numericCheckSummary.totalNumeric > 0 && (
+          <div className="mt-4 space-y-1.5 border-t border-slate-100 pt-3">
+            <div className="flex items-center justify-between text-xs text-slate-600">
+              <span>
+                ความคืบหน้า: ตรวจแล้ว {numericCheckSummary.attempted} /{" "}
+                {numericCheckSummary.totalNumeric} ข้อ
+              </span>
+              <span className="font-semibold text-emerald-700">
+                ถูกต้อง {numericCheckSummary.correct} ข้อ ({progressPercent}%)
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Problem Groups */}
@@ -269,175 +275,17 @@ export function PracticeWorkspace({
               )}
 
               <div className="space-y-4">
-                {group.problems.map((problem) => {
-                  const isRevealed = Boolean(revealedIds[problem.id]);
-                  const checkState = checkedAnswers[problem.id];
-                  const hasNumericAnswer =
-                    typeof problem.expectedAnswer === "number";
-
-                  return (
-                    <article
-                      key={problem.id}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-indigo-600 px-2 text-xs font-bold text-white">
-                            ข้อ {problem.num}
-                          </span>
-                          {problem.badge && (
-                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
-                              {problem.badge}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div
-                        className="sci-notes-prose mt-3 text-slate-800"
-                        dangerouslySetInnerHTML={{ __html: problem.promptHtml }}
-                      />
-
-                      {problem.extraSvg && (
-                        <div
-                          className="mt-3 overflow-x-auto"
-                          dangerouslySetInnerHTML={{ __html: problem.extraSvg }}
-                        />
-                      )}
-
-                      {/* Numeric Check Bar (for Physics problems with numeric answers) */}
-                      <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
-                        {hasNumericAnswer && (
-                          <div className="flex flex-wrap items-center gap-2">
-                            <input
-                              type="text"
-                              inputMode="decimal"
-                              value={checkState?.input ?? ""}
-                              onChange={(e) =>
-                                setCheckedAnswers((prev) => ({
-                                  ...prev,
-                                  [problem.id]: {
-                                    input: e.target.value,
-                                    isCorrect: null,
-                                  },
-                                }))
-                              }
-                              placeholder="พิมพ์คำตอบตัวเลข"
-                              aria-label={`คำตอบข้อ ${problem.num}`}
-                              className="w-36 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
-                            />
-                            {problem.unit && (
-                              <span className="text-xs font-medium text-slate-500">
-                                {problem.unit}
-                              </span>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => handleCheckNumeric(problem)}
-                              className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-700"
-                            >
-                              ตรวจคำตอบ
-                            </button>
-
-                            {checkState?.isCorrect === true && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                                ถูกต้อง!
-                              </span>
-                            )}
-                            {checkState?.isCorrect === false && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-700">
-                                <XCircle className="h-4 w-4 text-rose-600" />
-                                ยังไม่ตรง ลองดูวิธีทำด้านล่าง
-                              </span>
-                            )}
-                          </div>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => toggleReveal(problem.id)}
-                          className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
-                        >
-                          {isRevealed ? (
-                            <>
-                              <EyeOff className="h-3.5 w-3.5" />
-                              ซ่อนเฉลย
-                            </>
-                          ) : (
-                            <>
-                              <Eye className="h-3.5 w-3.5" />
-                              แสดงเฉลยวิธีทำ
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                      {/* Solution Drawer */}
-                      {isRevealed && (
-                        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-slate-800">
-                          {problem.solutionHtml ? (
-                            <div
-                              className="sci-notes-prose"
-                              dangerouslySetInnerHTML={{
-                                __html: problem.solutionHtml,
-                              }}
-                            />
-                          ) : (
-                            <div className="space-y-2">
-                              {problem.givenHtml && (
-                                <p>
-                                  <strong className="text-emerald-950">
-                                    กำหนดให้:{" "}
-                                  </strong>
-                                  <span
-                                    dangerouslySetInnerHTML={{
-                                      __html: problem.givenHtml,
-                                    }}
-                                  />
-                                </p>
-                              )}
-                              {problem.formulaHtml && (
-                                <p>
-                                  <strong className="text-emerald-950">
-                                    สูตรที่ใช้:{" "}
-                                  </strong>
-                                  <span
-                                    dangerouslySetInnerHTML={{
-                                      __html: problem.formulaHtml,
-                                    }}
-                                  />
-                                </p>
-                              )}
-                              {problem.stepsHtml && problem.stepsHtml.length > 0 && (
-                                <div>
-                                  <strong className="text-emerald-950">
-                                    วิธีทำทีละขั้นตอน:
-                                  </strong>
-                                  <ol className="mt-1 list-decimal space-y-1 pl-5">
-                                    {problem.stepsHtml.map((step, sIdx) => (
-                                      <li
-                                        key={sIdx}
-                                        dangerouslySetInnerHTML={{
-                                          __html: step,
-                                        }}
-                                      />
-                                    ))}
-                                  </ol>
-                                </div>
-                              )}
-                              {problem.finalAnswer && (
-                                <p className="pt-1 font-semibold text-emerald-900">
-                                  คำตอบ: {problem.finalAnswer}
-                                </p>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
+                {group.problems.map((problem) => (
+                  <ProblemCard
+                    key={problem.id}
+                    problem={problem}
+                    checkState={checkedAnswers[problem.id]}
+                    isRevealed={Boolean(revealedIds[problem.id])}
+                    onInputChange={(val) => setAnswerInput(problem.id, val)}
+                    onCheckAnswer={() => checkNumericAnswer(problem)}
+                    onToggleReveal={() => toggleReveal(problem.id)}
+                  />
+                ))}
               </div>
             </div>
           ))}

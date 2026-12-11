@@ -202,7 +202,6 @@ export function LessonView({
       {activeTab === "practice" && extractedBundle && (
         <PracticeWorkspace
           subjectId={subjectInfo.id}
-          trackSlug={trackInfo.slug}
           lessonSlug={lessonMeta.slug}
           problemSets={extractedBundle.problemSets}
         />
