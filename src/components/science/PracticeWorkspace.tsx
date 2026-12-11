@@ -6,13 +6,12 @@ import {
   Eye,
   EyeOff,
   HelpCircle,
-  Save,
+  RotateCcw,
   Search,
   Trophy,
   XCircle,
 } from "lucide-react";
 import type { SubjectId } from "@/data/curriculum";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import type { ExtractedProblem, ExtractedProblemSet } from "@/types/lesson-content";
 
 interface PracticeWorkspaceProps {
@@ -28,9 +27,6 @@ interface AnswerCheckState {
 }
 
 export function PracticeWorkspace({
-  subjectId,
-  trackSlug,
-  lessonSlug,
   problemSets,
 }: PracticeWorkspaceProps) {
   const [activeSetId, setActiveSetId] = useState<string>(
@@ -42,8 +38,6 @@ export function PracticeWorkspace({
   const [checkedAnswers, setCheckedAnswers] = useState<
     Record<string, AnswerCheckState>
   >({});
-  const [saveStatus, setSaveStatus] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
 
   const activeSet = useMemo(
     () => problemSets.find((s) => s.id === activeSetId) ?? problemSets[0],
@@ -118,65 +112,25 @@ export function PracticeWorkspace({
     }));
   };
 
-  const handleSaveProgress = async () => {
-    setSaveStatus(null);
-    const supabase = createBrowserSupabaseClient();
-    if (!supabase) {
-      setSaveStatus(
-        `บันทึกผลชั่วคราวบนหน้าจอ: ถูก ${numericCheckSummary.correct} จาก ${numericCheckSummary.totalNumeric} ข้อ (เชื่อมต่อ Supabase เพื่อบันทึกลงบัญชี)`
-      );
-      return;
-    }
-
-    setSaving(true);
-    try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) {
-        setSaveStatus(
-          "กรุณาเข้าสู่ระบบก่อนบันทึกคะแนนลงในแดชบอร์ดผู้เรียน"
-        );
-        return;
+  const handleResetSetAnswers = () => {
+    if (!activeSet) return;
+    const idsInSet = new Set(
+      activeSet.groups.flatMap((g) => g.problems.map((p) => p.id))
+    );
+    setCheckedAnswers((prev) => {
+      const next = { ...prev };
+      for (const id of idsInSet) {
+        delete next[id];
       }
-
-      const { data: lessonRow } = await supabase
-        .from("lessons")
-        .select("id, tracks!inner(subjects!inner(slug))")
-        .eq("slug", lessonSlug)
-        .eq("tracks.slug", trackSlug)
-        .eq("tracks.subjects.slug", subjectId)
-        .maybeSingle();
-
-      if (!lessonRow) {
-        setSaveStatus(
-          "ยังไม่พบข้อมูลบทเรียนนี้ในฐานข้อมูล Supabase (กรุณารัน 0003_seed_curriculum.sql)"
-        );
-        return;
+      return next;
+    });
+    setRevealedIds((prev) => {
+      const next = { ...prev };
+      for (const id of idsInSet) {
+        delete next[id];
       }
-
-      const { error } = await supabase.from("quiz_attempts").insert({
-        user_id: user.id,
-        lesson_id: lessonRow.id,
-        score: numericCheckSummary.correct,
-        total_questions: numericCheckSummary.totalNumeric,
-        answers_snapshot: {
-          setId: activeSet.id,
-          attempted: numericCheckSummary.attempted,
-        },
-      });
-
-      if (error) {
-        setSaveStatus(`บันทึกคะแนนไม่สำเร็จ: ${error.message}`);
-      } else {
-        setSaveStatus(
-          `บันทึกคะแนนเรียบร้อยแล้ว (${numericCheckSummary.correct}/${numericCheckSummary.totalNumeric} ข้อ)`
-        );
-      }
-    } finally {
-      setSaving(false);
-    }
+      return next;
+    });
   };
 
   return (
@@ -192,7 +146,6 @@ export function PracticeWorkspace({
                 onClick={() => {
                   setActiveSetId(setItem.id);
                   setSelectedGroupId("all");
-                  setSaveStatus(null);
                 }}
                 className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                   activeSet.id === setItem.id
@@ -254,22 +207,15 @@ export function PracticeWorkspace({
               </span>
               <button
                 type="button"
-                onClick={handleSaveProgress}
-                disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:bg-slate-300"
+                onClick={handleResetSetAnswers}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
               >
-                <Save className="h-3.5 w-3.5" />
-                {saving ? "กำลังบันทึก..." : "บันทึกคะแนน"}
+                <RotateCcw className="h-3.5 w-3.5" />
+                รีเซ็ตคำตอบชุดนี้
               </button>
             </div>
           )}
         </div>
-
-        {saveStatus && (
-          <p className="mt-3 rounded-xl bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700">
-            {saveStatus}
-          </p>
-        )}
       </div>
 
       {/* Problem Groups */}

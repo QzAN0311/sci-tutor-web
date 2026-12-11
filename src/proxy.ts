@@ -1,10 +1,16 @@
-import type { NextRequest } from "next/server";
-import { updateSession } from "@/lib/supabase/middleware";
+import { NextResponse, type NextRequest } from "next/server";
 
-export async function proxy(request: NextRequest) {
-  return updateSession(request);
+export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/login") {
+    const coursesUrl = request.nextUrl.clone();
+    coursesUrl.pathname = "/courses";
+    coursesUrl.search = "";
+    return NextResponse.redirect(coursesUrl);
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/learn/:path*", "/login", "/auth/:path*"],
+  matcher: ["/login"],
 };
