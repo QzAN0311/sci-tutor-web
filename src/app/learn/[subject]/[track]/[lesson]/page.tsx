@@ -64,7 +64,7 @@ export default async function LearnLessonPage({ params }: LearnLessonPageProps) 
 
   const [mdxResult, extractedBundle] = await Promise.all([
     getLessonMdx(subjectId, track, lesson),
-    Promise.resolve(getExtractedLesson(subjectId, track, lesson)),
+    getExtractedLesson(subjectId, track, lesson),
   ]);
 
   if (!mdxResult && !extractedBundle) {

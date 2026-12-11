@@ -15,7 +15,7 @@ interface PrintExerciseSetPageProps {
   }>;
 }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   const paths: Array<{
     subject: string;
     track: string;
@@ -23,7 +23,8 @@ export function generateStaticParams() {
     setId: string;
   }> = [];
 
-  for (const bundle of getAllExtractedLessons()) {
+  const bundles = await getAllExtractedLessons();
+  for (const bundle of bundles) {
     for (const setItem of bundle.problemSets) {
       paths.push({
         subject: bundle.subjectId,
@@ -43,7 +44,7 @@ export async function generateMetadata({
   if (subject !== "physics" && subject !== "chemistry") {
     return { title: "ชุดแบบฝึกหัด | SciTutor" };
   }
-  const bundle = getExtractedLesson(subject, track, lesson);
+  const bundle = await getExtractedLesson(subject, track, lesson);
   const setItem = bundle?.problemSets.find((s) => s.id === setId);
   if (!bundle || !setItem) {
     return { title: "ชุดแบบฝึกหัด | SciTutor" };
@@ -63,7 +64,7 @@ export default async function PrintExerciseSetPage({
   }
 
   const subjectId: SubjectId = subject;
-  const bundle = getExtractedLesson(subjectId, track, lesson);
+  const bundle = await getExtractedLesson(subjectId, track, lesson);
   const problemSet = bundle?.problemSets.find((s) => s.id === setId);
 
   if (!bundle || !problemSet) {

@@ -1,9 +1,39 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { SimulationKey } from "@/data/curriculum";
-import { DilutionLab } from "./chemistry/DilutionLab";
-import { TitrationCurveLab } from "./chemistry/TitrationCurveLab";
-import { ProjectileLab } from "./physics/ProjectileLab";
+
+function SimulationLoadingFallback() {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 shadow-xs">
+      กำลังโหลดห้องทดลองเสมือน...
+    </div>
+  );
+}
+
+const ProjectileLab = dynamic(
+  () =>
+    import("./physics/ProjectileLab").then((mod) => ({
+      default: mod.ProjectileLab,
+    })),
+  { loading: () => <SimulationLoadingFallback /> }
+);
+
+const DilutionLab = dynamic(
+  () =>
+    import("./chemistry/DilutionLab").then((mod) => ({
+      default: mod.DilutionLab,
+    })),
+  { loading: () => <SimulationLoadingFallback /> }
+);
+
+const TitrationCurveLab = dynamic(
+  () =>
+    import("./chemistry/TitrationCurveLab").then((mod) => ({
+      default: mod.TitrationCurveLab,
+    })),
+  { loading: () => <SimulationLoadingFallback /> }
+);
 
 interface SimulationRegistryProps {
   simulationKey?: SimulationKey;

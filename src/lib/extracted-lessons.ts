@@ -1,36 +1,42 @@
-import chemistryCh4 from "@/data/extracted/chemistry-ch4.json";
-import chemistryCh5 from "@/data/extracted/chemistry-ch5.json";
-import physicsCh4 from "@/data/extracted/physics-ch4.json";
-import physicsCh5 from "@/data/extracted/physics-ch5.json";
-import physicsCh6 from "@/data/extracted/physics-ch6.json";
-import physicsCh7 from "@/data/extracted/physics-ch7.json";
 import type { SubjectId } from "@/data/curriculum";
 import type { ExtractedLessonBundle } from "@/types/lesson-content";
 
-const EXTRACTED_BUNDLES: ExtractedLessonBundle[] = [
-  physicsCh4 as ExtractedLessonBundle,
-  physicsCh5 as ExtractedLessonBundle,
-  physicsCh6 as ExtractedLessonBundle,
-  physicsCh7 as ExtractedLessonBundle,
-  chemistryCh4 as ExtractedLessonBundle,
-  chemistryCh5 as ExtractedLessonBundle,
-];
+type LessonLoader = () => Promise<{ default: unknown }>;
 
-export function getExtractedLesson(
+const LESSON_LOADERS: Record<string, LessonLoader> = {
+  "physics/mechanics/mechanical-equilibrium": () =>
+    import("@/data/extracted/physics-ch4.json"),
+  "physics/mechanics/work-and-energy": () =>
+    import("@/data/extracted/physics-ch5.json"),
+  "physics/mechanics/momentum-and-collisions": () =>
+    import("@/data/extracted/physics-ch6.json"),
+  "physics/mechanics/projectile-motion": () =>
+    import("@/data/extracted/physics-ch7.json"),
+  "chemistry/stoichiometry-gases/mole-and-chemical-formulas": () =>
+    import("@/data/extracted/chemistry-ch4.json"),
+  "chemistry/stoichiometry-gases/solutions": () =>
+    import("@/data/extracted/chemistry-ch5.json"),
+};
+
+export async function getExtractedLesson(
   subjectId: SubjectId,
   trackSlug: string,
   lessonSlug: string
-): ExtractedLessonBundle | null {
-  return (
-    EXTRACTED_BUNDLES.find(
-      (bundle) =>
-        bundle.subjectId === subjectId &&
-        bundle.trackSlug === trackSlug &&
-        bundle.lessonSlug === lessonSlug
-    ) ?? null
-  );
+): Promise<ExtractedLessonBundle | null> {
+  const loader = LESSON_LOADERS[`${subjectId}/${trackSlug}/${lessonSlug}`];
+  if (!loader) {
+    return null;
+  }
+
+  const mod = await loader();
+  return mod.default as ExtractedLessonBundle;
 }
 
-export function getAllExtractedLessons(): ExtractedLessonBundle[] {
-  return EXTRACTED_BUNDLES;
+export async function getAllExtractedLessons(): Promise<
+  ExtractedLessonBundle[]
+> {
+  const modules = await Promise.all(
+    Object.values(LESSON_LOADERS).map((loader) => loader())
+  );
+  return modules.map((mod) => mod.default as ExtractedLessonBundle);
 }
