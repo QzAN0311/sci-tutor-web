@@ -78,6 +78,47 @@ const EXERCISE_SET_PDFS = [
   },
 ];
 
+const COMBINED_SET_PDFS = [
+  // Physics Ch.4-7 combined (notes + interleaved exercises) = 12 PDFs
+  ...["set1", "set2", "set3"].flatMap((setId) => [
+    {
+      route: `/print-combined/physics/mechanics/mechanical-equilibrium/${setId}`,
+      outRel: `physics/mechanical-equilibrium-combined-${setId}.pdf`,
+    },
+    {
+      route: `/print-combined/physics/mechanics/work-and-energy/${setId}`,
+      outRel: `physics/work-and-energy-combined-${setId}.pdf`,
+    },
+    {
+      route: `/print-combined/physics/mechanics/momentum-and-collisions/${setId}`,
+      outRel: `physics/momentum-and-collisions-combined-${setId}.pdf`,
+    },
+    {
+      route: `/print-combined/physics/mechanics/projectile-motion/${setId}`,
+      outRel: `physics/projectile-motion-combined-${setId}.pdf`,
+    },
+  ]),
+  // Chemistry Ch.4 & Ch.5 combined = 4 PDFs
+  {
+    route:
+      "/print-combined/chemistry/stoichiometry-gases/mole-and-chemical-formulas/original",
+    outRel: "chemistry/mole-and-chemical-formulas-combined-original.pdf",
+  },
+  {
+    route:
+      "/print-combined/chemistry/stoichiometry-gases/mole-and-chemical-formulas/new",
+    outRel: "chemistry/mole-and-chemical-formulas-combined-new.pdf",
+  },
+  {
+    route: "/print-combined/chemistry/stoichiometry-gases/solutions/practice",
+    outRel: "chemistry/solutions-combined-practice.pdf",
+  },
+  {
+    route: "/print-combined/chemistry/stoichiometry-gases/solutions/exam",
+    outRel: "chemistry/solutions-combined-exam.pdf",
+  },
+];
+
 function findBrowserExecutable() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -106,9 +147,21 @@ async function ensureServerReachable() {
 
 async function main() {
   const exercisesOnly = process.argv.includes("--exercises-only");
-  const targets = exercisesOnly
-    ? EXERCISE_SET_PDFS
-    : [...LESSON_SUMMARY_PDFS, ...EXERCISE_SET_PDFS];
+  const combinedOnly = process.argv.includes("--combined-only");
+
+  let targets = [
+    ...LESSON_SUMMARY_PDFS,
+    ...EXERCISE_SET_PDFS,
+    ...COMBINED_SET_PDFS,
+  ];
+  let modeLabel = "all 39 PDFs (summaries + exercises + combined)";
+  if (exercisesOnly) {
+    targets = EXERCISE_SET_PDFS;
+    modeLabel = "exercises only";
+  } else if (combinedOnly) {
+    targets = COMBINED_SET_PDFS;
+    modeLabel = "combined only";
+  }
 
   const browserPath = findBrowserExecutable();
   await ensureServerReachable();
@@ -119,9 +172,7 @@ async function main() {
 
   try {
     console.log("Using browser:", browserPath);
-    console.log(
-      `Generating ${targets.length} PDFs (${exercisesOnly ? "exercises only" : "summaries + exercises"})...`
-    );
+    console.log(`Generating ${targets.length} PDFs (${modeLabel})...`);
 
     for (const item of targets) {
       const outPath = path.join(SHEETS_ROOT, item.outRel);

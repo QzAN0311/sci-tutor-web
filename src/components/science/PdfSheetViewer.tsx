@@ -13,12 +13,14 @@ interface PdfSheetViewerProps {
   lessonTitle: string;
   pdfUrl?: string | null;
   exerciseSetPdfs?: ExerciseSetPdfLink[];
+  combinedSetPdfs?: ExerciseSetPdfLink[];
 }
 
 export function PdfSheetViewer({
   lessonTitle,
   pdfUrl,
   exerciseSetPdfs = [],
+  combinedSetPdfs = [],
 }: PdfSheetViewerProps) {
   const [previewTarget, setPreviewTarget] = useState<{
     title: string;
@@ -43,7 +45,7 @@ export function PdfSheetViewer({
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
               {pdfUrl
-                ? `ไฟล์ PDF บท "${lessonTitle}" จัดหน้าขนาด A4 พร้อมใช้งานแล้ว`
+                ? `ไฟล์ PDF บท "${lessonTitle}" จัดหน้าขนาด A4 แบบไม่ตัดครึ่งหัวข้อ`
                 : `กำลังเตรียมไฟล์ PDF สำหรับบท "${lessonTitle}"`}
             </p>
           </div>
@@ -97,7 +99,7 @@ export function PdfSheetViewer({
       {exerciseSetPdfs.length > 0 && (
         <div className="border-t border-slate-100 pt-4">
           <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
-            ชีทแบบฝึกหัดแยกตามชุด (PDF สำเร็จรูป)
+            ชีทเฉพาะแบบฝึกหัดแยกตามชุด (PDF สำเร็จรูป)
           </h4>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {exerciseSetPdfs.map((setPdf) => {
@@ -146,6 +148,71 @@ export function PdfSheetViewer({
                       href={setPdf.pdfUrl}
                       download
                       className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-amber-700"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      ดาวน์โหลด
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Combined Notes + Interleaved Exercises PDFs Grid */}
+      {combinedSetPdfs.length > 0 && (
+        <div className="border-t border-slate-100 pt-4">
+          <h4 className="text-xs font-bold uppercase tracking-wide text-indigo-700">
+            ชีทแบบรวม: เนื้อหา + แบบฝึกหัดแทรกตามหัวข้อ (ไฟล์เดียวครบทั้งบท)
+          </h4>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {combinedSetPdfs.map((setPdf) => {
+              const isPreviewing = previewTarget?.url === setPdf.pdfUrl;
+              return (
+                <div
+                  key={`comb-${setPdf.id}`}
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5"
+                >
+                  <p className="text-xs font-bold text-indigo-950">
+                    เนื้อหา + {setPdf.label}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        togglePreview(
+                          `ชีทรวม ${lessonTitle} — ${setPdf.label}`,
+                          setPdf.pdfUrl
+                        )
+                      }
+                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-indigo-900 transition hover:bg-indigo-50"
+                    >
+                      {isPreviewing ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" />
+                          ซ่อน
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5" />
+                          ดูตัวอย่าง
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={setPdf.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-100 px-2.5 py-1.5 text-[11px] font-semibold text-indigo-900 transition hover:bg-indigo-200"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      เปิดอ่าน
+                    </a>
+                    <a
+                      href={setPdf.pdfUrl}
+                      download
+                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-indigo-700"
                     >
                       <Download className="h-3.5 w-3.5" />
                       ดาวน์โหลด

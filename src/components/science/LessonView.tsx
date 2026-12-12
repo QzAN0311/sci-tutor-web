@@ -15,6 +15,7 @@ import type { ExtractedLessonBundle } from "@/types/lesson-content";
 import { SubjectBadge } from "@/components/ui/SubjectBadge";
 import { SimulationRegistry } from "@/components/simulations/SimulationRegistry";
 import {
+  getCombinedLessonPdfUrl,
   getExerciseSetPdfUrl,
   getLessonSummaryPdfUrl,
 } from "@/lib/pdf-paths";
@@ -239,6 +240,15 @@ export function LessonView({
           id: setItem.id,
           label: setItem.label,
           pdfUrl: getExerciseSetPdfUrl(
+            subjectInfo.id,
+            lessonMeta.slug,
+            setItem.id
+          ),
+        }))}
+        combinedSetPdfs={(extractedBundle?.problemSets ?? []).map((setItem) => ({
+          id: setItem.id,
+          label: setItem.label,
+          pdfUrl: getCombinedLessonPdfUrl(
             subjectInfo.id,
             lessonMeta.slug,
             setItem.id

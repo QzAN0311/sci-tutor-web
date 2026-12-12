@@ -15,3 +15,11 @@ export function getExerciseSetPdfUrl(
 ): string {
   return `/sheets/${subjectId}/${lessonSlug}-${setId}.pdf`;
 }
+
+export function getCombinedLessonPdfUrl(
+  subjectId: SubjectId,
+  lessonSlug: string,
+  setId: string
+): string {
+  return `/sheets/${subjectId}/${lessonSlug}-combined-${setId}.pdf`;
+}

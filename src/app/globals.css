@@ -233,13 +233,14 @@ body {
 
 @page {
   size: A4 portrait;
-  margin: 14mm 14mm 15mm 14mm;
+  margin: 10mm 11mm 11mm 11mm;
 }
 
 .sci-section-card,
 .sci-lesson-header,
 .sci-callout-block,
 .sci-problem-card,
+.sci-phys-problem-slot,
 .sci-answer-key-item,
 .sci-mdx-block > blockquote,
 .sci-notes-prose .formula-box,
@@ -275,6 +276,24 @@ h3 {
   page-break-before: always;
 }
 
+.sci-phys-ex-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.sci-phys-problem-slot {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sci-blank-workspace {
+  flex: 1 1 auto;
+  min-height: 110px;
+}
+
 @media print {
   * {
     -webkit-print-color-adjust: exact;
@@ -291,20 +310,139 @@ h3 {
     background: #ffffff !important;
   }
 
-  .sci-lesson-header,
-  .sci-section-card,
-  .sci-problem-card,
-  .sci-mdx-block {
+  .sci-lesson-header {
     box-shadow: none !important;
-    padding: 0.9rem 1.15rem !important;
-    margin-bottom: 0.85rem !important;
+    padding: 0.6rem 0.9rem !important;
+    margin-bottom: 0.55rem !important;
     overflow: visible !important;
   }
 
-  .sci-notes-prose .formula-box,
+  .sci-section-card,
+  .sci-mdx-block {
+    box-shadow: none !important;
+    padding: 0.65rem 0.9rem !important;
+    margin-bottom: 0.55rem !important;
+    border-radius: 0.6rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-section-card .sci-section-header {
+    margin-bottom: 0.45rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  .sci-section-card .sci-section-header h2 {
+    margin-top: 0.2rem !important;
+    font-size: 1rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .sci-notes-prose {
+    font-size: 0.84rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .sci-notes-prose p {
+    margin: 0.3rem 0 !important;
+  }
+
+  .sci-notes-prose .note-grid {
+    gap: 0.45rem !important;
+  }
+
+  .sci-notes-prose .note-list,
+  .sci-notes-prose .var-list {
+    margin: 0.2rem 0 !important;
+    gap: 0.22rem !important;
+  }
+
+  .sci-notes-prose .formula-grid {
+    gap: 0.45rem !important;
+    margin: 0.35rem 0 !important;
+  }
+
+  .sci-notes-prose .formula-box {
+    margin: 0.35rem 0 !important;
+    padding: 0.5rem 0.75rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-notes-prose .formula-legend {
+    margin-top: 0.35rem !important;
+    padding-top: 0.3rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sci-notes-prose .note-tip,
+  .sci-notes-prose .info-callout {
+    padding: 0.45rem 0.7rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .sci-notes-prose .condition-grid {
+    gap: 0.4rem !important;
+    margin: 0.35rem 0 !important;
+  }
+
+  .sci-notes-prose .cond-box {
+    padding: 0.45rem 0.6rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sci-notes-prose .atomic-mass-card {
+    padding: 0.45rem 0.65rem !important;
+  }
+
+  .sci-notes-prose .atomic-mass-grid {
+    font-size: 0.75rem !important;
+    gap: 0.2rem 0.45rem !important;
+  }
+
+  .sci-notes-prose .mini-ref-table th,
+  .sci-notes-prose .mini-ref-table td,
+  .sci-notes-prose .compare-table th,
+  .sci-notes-prose .compare-table td,
+  .sci-notes-prose .factor-table th,
+  .sci-notes-prose .factor-table td {
+    padding: 0.25rem 0.45rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sci-problem-card {
+    box-shadow: none !important;
+    padding: 0.65rem 0.9rem !important;
+    margin-bottom: 0.55rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-phys-ex-page {
+    height: 268mm;
+    min-height: 268mm;
+    gap: 4.5mm;
+    margin-bottom: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sci-phys-ex-page-last {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .sci-phys-problem-slot {
+    box-shadow: none !important;
+    padding: 0.7rem 0.95rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-blank-workspace {
+    min-height: 55mm;
+  }
+
   .sci-notes-prose .table-wrap,
   .sci-notes-prose .hub-diagram-wrap,
   .katex-display {
     overflow: visible !important;
+    margin: 0.25rem 0 !important;
   }
 }
