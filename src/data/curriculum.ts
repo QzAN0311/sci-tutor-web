@@ -1,8 +1,15 @@
 export type SubjectId = "physics" | "chemistry";
 export type GradeLevel = "ม.4" | "ม.5" | "ม.6";
 export type SimulationKey =
+  | "force-equilibrium-lab"
+  | "torque-balance-lab"
+  | "roller-coaster-energy-lab"
+  | "collision-lab"
   | "projectile-lab"
+  | "circular-motion-lab"
+  | "mole-converter-lab"
   | "dilution-lab"
+  | "colligative-lab"
   | "titration-curve-lab";
 
 export interface LessonItem {
@@ -18,6 +25,7 @@ export interface LessonItem {
   problemCount?: number;
   hasSimulation?: boolean;
   simulationKey?: SimulationKey;
+  simulationKeys?: SimulationKey[];
   sheetPdfPath?: string;
 }
 
@@ -185,10 +193,20 @@ export const LESSONS: LessonItem[] = [
     summary:
       "สภาพสมดุล ศูนย์กลางมวล/ศูนย์ถ่วง สมดุลต่อการเลื่อนที่ โมเมนต์ สมดุลต่อการหมุน และเสถียรภาพ",
     gradeLevel: "ม.4",
-    tags: ["#ม4เทอม2", "#พื้นฐานแน่น", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    tags: [
+      "#ม4เทอม2",
+      "#พื้นฐานแน่น",
+      "#ALevel",
+      "#มีSimulation",
+      "#เน้นคำนวณ",
+      "#ชีทสรุปPDF",
+    ],
     hasMdxContent: false,
     hasExtractedContent: true,
     problemCount: 60,
+    hasSimulation: true,
+    simulationKey: "force-equilibrium-lab",
+    simulationKeys: ["force-equilibrium-lab", "torque-balance-lab"],
     sheetPdfPath: "physics/mechanical-equilibrium.pdf",
   },
   {
@@ -199,10 +217,13 @@ export const LESSONS: LessonItem[] = [
     summary:
       "งานของแรงคงตัวและไม่คงตัว กำลัง พลังงานจลน์ พลังงานศักย์ และทฤษฎีบทงาน–พลังงานกล",
     gradeLevel: "ม.4",
-    tags: ["#ม4เทอม2", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    tags: ["#ม4เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
     hasMdxContent: false,
     hasExtractedContent: true,
     problemCount: 60,
+    hasSimulation: true,
+    simulationKey: "roller-coaster-energy-lab",
+    simulationKeys: ["roller-coaster-energy-lab"],
     sheetPdfPath: "physics/work-and-energy.pdf",
   },
   {
@@ -213,10 +234,13 @@ export const LESSONS: LessonItem[] = [
     summary:
       "โมเมนตัม การดล กราฟ F-t กฎอนุรักษ์โมเมนตัม และการชนแบบยืดหยุ่น/ไม่ยืดหยุ่น",
     gradeLevel: "ม.4",
-    tags: ["#ม4เทอม2", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    tags: ["#ม4เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
     hasMdxContent: false,
     hasExtractedContent: true,
     problemCount: 60,
+    hasSimulation: true,
+    simulationKey: "collision-lab",
+    simulationKeys: ["collision-lab"],
     sheetPdfPath: "physics/momentum-and-collisions.pdf",
   },
   {
@@ -233,6 +257,7 @@ export const LESSONS: LessonItem[] = [
     problemCount: 60,
     hasSimulation: true,
     simulationKey: "projectile-lab",
+    simulationKeys: ["projectile-lab", "circular-motion-lab"],
     sheetPdfPath: "physics/projectile-motion.pdf",
   },
   {
@@ -315,10 +340,20 @@ export const LESSONS: LessonItem[] = [
     summary:
       "มวลอะตอม มวลโมเลกุล โมล ปริมาตรแก๊สที่ STP กฎสัดส่วนคงที่ สูตรเอมพิริคัล และแฟกเตอร์เปลี่ยนหน่วย",
     gradeLevel: "ม.4",
-    tags: ["#ม4เทอม2", "#พื้นฐานแน่น", "#ALevel", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
+    tags: [
+      "#ม4เทอม2",
+      "#พื้นฐานแน่น",
+      "#ALevel",
+      "#มีSimulation",
+      "#เน้นคำนวณ",
+      "#ชีทสรุปPDF",
+    ],
     hasMdxContent: false,
     hasExtractedContent: true,
     problemCount: 91,
+    hasSimulation: true,
+    simulationKey: "mole-converter-lab",
+    simulationKeys: ["mole-converter-lab"],
     sheetPdfPath: "chemistry/mole-and-chemical-formulas.pdf",
   },
   {
@@ -335,6 +370,7 @@ export const LESSONS: LessonItem[] = [
     problemCount: 79,
     hasSimulation: true,
     simulationKey: "dilution-lab",
+    simulationKeys: ["dilution-lab", "colligative-lab"],
     sheetPdfPath: "chemistry/solutions.pdf",
   },
   {
@@ -358,6 +394,7 @@ export const LESSONS: LessonItem[] = [
     hasMdxContent: true,
     hasSimulation: true,
     simulationKey: "titration-curve-lab",
+    simulationKeys: ["titration-curve-lab"],
     sheetPdfPath: "chemistry/acid-base-titration.pdf",
   },
   {

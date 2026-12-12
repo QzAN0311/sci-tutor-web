@@ -24,7 +24,11 @@ export default function DashboardPage() {
     (sum, l) => sum + (l.problemCount ?? 0),
     0
   );
-  const labCount = readyLessons.filter((l) => Boolean(l.simulationKey)).length;
+  const labCount = new Set(
+    readyLessons.flatMap(
+      (l) => l.simulationKeys ?? (l.simulationKey ? [l.simulationKey] : [])
+    )
+  ).size;
 
   const trackTitleMap = new Map(
     TRACKS.map((t) => [`${t.subjectId}:${t.slug}`, t.title])

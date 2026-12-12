@@ -59,7 +59,13 @@ export function LessonView({
   const hasPractice = Boolean(
     extractedBundle && extractedBundle.problemSets.length > 0
   );
-  const hasLab = Boolean(lessonMeta.simulationKey);
+  const lessonSimulationKeys =
+    lessonMeta.simulationKeys && lessonMeta.simulationKeys.length > 0
+      ? lessonMeta.simulationKeys
+      : lessonMeta.simulationKey
+        ? [lessonMeta.simulationKey]
+        : [];
+  const hasLab = lessonSimulationKeys.length > 0;
 
   const [activeTab, setActiveTab] = useState<LessonTab>(
     hasNotes ? "notes" : hasPractice ? "practice" : "lab"
@@ -198,7 +204,11 @@ export function LessonView({
       {activeTab === "notes" && (
         <div className="space-y-6">
           {extractedBundle && extractedBundle.sections.length > 0 && (
-            <StudyNotesViewer sections={extractedBundle.sections} />
+            <StudyNotesViewer
+              subjectId={subjectInfo.id}
+              lessonSlug={lessonMeta.slug}
+              sections={extractedBundle.sections}
+            />
           )}
 
           {mdxContent && (
@@ -218,7 +228,7 @@ export function LessonView({
       )}
 
       {activeTab === "lab" && hasLab && (
-        <SimulationRegistry simulationKey={lessonMeta.simulationKey} />
+        <SimulationRegistry simulationKeys={lessonSimulationKeys} />
       )}
 
       {/* Pre-prepared PDF Sheet Bar */}

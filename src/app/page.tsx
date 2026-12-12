@@ -18,6 +18,13 @@ export default function HomePage() {
     (sum, item) => sum + (item.problemCount ?? 0),
     0
   );
+  const totalLabsCount = new Set(
+    readyLessons.flatMap(
+      (item) =>
+        item.simulationKeys ??
+        (item.simulationKey ? [item.simulationKey] : [])
+    )
+  ).size;
 
   return (
     <div className="pb-16">
@@ -28,7 +35,7 @@ export default function HomePage() {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
               <CheckCircle2 className="h-3.5 w-3.5" />
               พร้อมเรียนแล้ว {readyLessonsCount} บทเรียน • คลังโจทย์{" "}
-              {totalExtractedProblems} ข้อ • 3 Interactive Labs
+              {totalExtractedProblems} ข้อ • {totalLabsCount} Interactive Labs
             </span>
 
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
@@ -196,8 +203,8 @@ export default function HomePage() {
               สื่อจำลองเชิงโต้ตอบ
             </h3>
             <p className="mt-1.5 text-sm text-slate-600">
-              ปรับค่าตัวแปรแบบเรียลไทม์ผ่าน ProjectileLab, DilutionLab และ
-              TitrationCurveLab
+              ปรับค่าตัวแปรพร้อมแอนิเมชันแบบเรียลไทม์ฝังในหัวข้อย่อยทั้ง 10
+              Interactive Labs
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-5">
