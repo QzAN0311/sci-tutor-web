@@ -751,6 +751,7 @@ function extractPhysics() {
           getPhysicsProblemDiagram(cfg.chapterCode, {
             topicLabel: item.topicLabel || "",
             promptHtml: item.question || "",
+            givenRaw: item.given || "",
             num: String(item.id ?? idx + 1),
           });
         return {

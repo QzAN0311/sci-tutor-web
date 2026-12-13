@@ -231,6 +231,17 @@ body {
   height: auto;
 }
 
+.sci-problem-diagram-host .svg-wrap {
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+.sci-problem-diagram-host svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 @page {
   size: A4 portrait;
   margin: 10mm 11mm 11mm 11mm;
