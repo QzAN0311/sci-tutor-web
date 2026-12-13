@@ -3,6 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 import katex from "katex";
 import "katex/contrib/mhchem";
+import { getPhysicsProblemDiagram } from "./physics-diagrams.mjs";
 
 const CHEM_ROOT = "C:/Users/nipoo/Documents/GitHub/ChemistryByQzAN.github.io";
 const PHYS_ROOT = "C:/Users/nipoo/Documents/GitHub/PhysicsByQzAN.github.io";
@@ -744,6 +745,14 @@ function extractPhysics() {
       const arr = physCtx[setCfg.varName] || [];
       const problems = arr.map((item, idx) => {
         totalProblems += 1;
+        const rawSvg = item.extraSvg ? item.extraSvg.trim() : "";
+        const computedSvg =
+          rawSvg ||
+          getPhysicsProblemDiagram(cfg.chapterCode, {
+            topicLabel: item.topicLabel || "",
+            promptHtml: item.question || "",
+            num: String(item.id ?? idx + 1),
+          });
         return {
           id: `${cfg.key}-${setCfg.id}-${item.id ?? idx + 1}`,
           num: String(item.id ?? idx + 1),
@@ -762,13 +771,19 @@ function extractPhysics() {
             : undefined,
           stepsHtml: Array.isArray(item.steps)
             ? item.steps.map((st) =>
-                renderPhysicsMixedText(st, { displayEquations: false })
+                renderPhysicsMixedText(
+                  String(st || "")
+                    .replace(/^\s*(?:ขั้น(?:ตอน)?ที่\s*\d+|Step\s*\d+)\s*(?:[:：\-]\s*)?/i, "")
+                    .replace(/^\s*[:：]\s*/, "")
+                    .trim(),
+                  { displayEquations: false }
+                )
               )
             : undefined,
           finalAnswer: item.finalAnswer
             ? renderPhysicsFinalAnswer(item.finalAnswer)
             : undefined,
-          extraSvg: item.extraSvg ? item.extraSvg.trim() : undefined,
+          extraSvg: computedSvg,
         };
       });
 

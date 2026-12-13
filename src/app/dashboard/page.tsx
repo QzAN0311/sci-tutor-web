@@ -38,7 +38,10 @@ export default function DashboardPage() {
     subject: SUBJECTS[subjectId],
     theme: SUBJECT_THEME[subjectId],
     Icon: subjectId === "physics" ? Atom : FlaskConical,
-    lessons: readyLessons.filter((l) => l.subjectId === subjectId),
+    lessons: LESSONS.filter(
+      (l) => l.subjectId === subjectId && (isLessonReady(l) || l.isPlaceholder)
+    ),
+    readyCount: readyLessons.filter((l) => l.subjectId === subjectId).length,
   }));
 
   return (
@@ -101,12 +104,12 @@ export default function DashboardPage() {
       </section>
 
       {/* Subject Ready Lesson Groups */}
-      {subjectGroups.map(({ subject, theme, Icon, lessons }) => (
+      {subjectGroups.map(({ subject, theme, Icon, lessons, readyCount }) => (
         <section key={subject.id} className="space-y-4">
           <div className="flex items-center gap-2">
             <Icon className={`h-5 w-5 ${theme.iconColorClass}`} />
             <h2 className="text-xl font-bold text-slate-900">
-              วิชา{subject.title} ({lessons.length} บท)
+              วิชา{subject.title} ({readyCount} บท)
             </h2>
           </div>
 
@@ -115,6 +118,9 @@ export default function DashboardPage() {
               const trackTitle =
                 trackTitleMap.get(`${lesson.subjectId}:${lesson.trackSlug}`) ??
                 lesson.trackSlug;
+              const isPlaceholder = Boolean(
+                lesson.isPlaceholder && !isLessonReady(lesson)
+              );
               return (
                 <Link
                   key={lesson.slug}
@@ -127,10 +133,16 @@ export default function DashboardPage() {
                         subjectId={lesson.subjectId}
                         label={`${trackTitle} • ${lesson.gradeLevel}`}
                       />
-                      {typeof lesson.problemCount === "number" && (
+                      {isPlaceholder ? (
                         <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                          {lesson.problemCount} โจทย์
+                          Coming Soon
                         </span>
+                      ) : (
+                        typeof lesson.problemCount === "number" && (
+                          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                            {lesson.problemCount} โจทย์
+                          </span>
+                        )
                       )}
                     </div>
                     <h3 className="mt-3 text-lg font-bold text-slate-900">
@@ -141,9 +153,11 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <span
-                    className={`mt-4 inline-flex items-center gap-1 text-sm font-semibold ${theme.linkClass}`}
+                    className={`mt-4 inline-flex items-center gap-1 text-sm font-semibold ${
+                      isPlaceholder ? "text-amber-800" : theme.linkClass
+                    }`}
                   >
-                    เข้าเรียนบทนี้
+                    {isPlaceholder ? "ดูสถานะบทเรียน" : "เข้าเรียนบทนี้"}
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>

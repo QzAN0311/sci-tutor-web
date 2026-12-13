@@ -43,6 +43,11 @@ export function LessonCard({ lesson, track }: LessonCardProps) {
                 <Sparkles className="h-3 w-3" />
                 พร้อมเรียน
               </span>
+            ) : lesson.isPlaceholder ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                <Clock className="h-3 w-3" />
+                Coming Soon
+              </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
                 <Clock className="h-3 w-3" />
@@ -82,6 +87,15 @@ export function LessonCard({ lesson, track }: LessonCardProps) {
           >
             <BookOpen className="h-4 w-4" />
             เข้าสู่บทเรียน
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        ) : lesson.isPlaceholder ? (
+          <Link
+            href={`/learn/${lesson.subjectId}/${lesson.trackSlug}/${lesson.slug}`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-sm font-semibold text-amber-900 transition hover:bg-amber-100"
+          >
+            <Clock className="h-4 w-4" />
+            เปิดดูหน้าบทเรียน (Coming Soon)
             <ArrowRight className="h-4 w-4" />
           </Link>
         ) : (

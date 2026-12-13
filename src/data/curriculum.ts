@@ -21,6 +21,7 @@ export interface LessonItem {
   tags: string[];
   hasMdxContent: boolean;
   hasExtractedContent?: boolean;
+  isPlaceholder?: boolean;
   problemCount?: number;
   hasSimulation?: boolean;
   simulationKey?: SimulationKey;
@@ -143,11 +144,11 @@ export const TRACKS: Track[] = [
   {
     slug: "kinetics-equilibrium",
     subjectId: "chemistry",
-    title: "อัตราการเกิดปฏิกิริยาและสมดุลเคมี",
-    englishTitle: "Kinetics & Equilibrium",
+    title: "อัตราการเกิดปฏิกิริยา สมดุลเคมี และกรด-เบส",
+    englishTitle: "Kinetics, Equilibrium & Acid-Base",
     gradeRange: "ม.5",
     description:
-      "อัตราการเกิดปฏิกิริยา ค่าคงที่สมดุล และหลักเลอชาเตอลิเอ",
+      "อัตราการเกิดปฏิกิริยา ค่าคงที่สมดุล หลักเลอชาเตอลิเอ กรด-เบส บัฟเฟอร์ และการไทเทรต",
     order: 3,
   },
   {
@@ -381,6 +382,18 @@ export const LESSONS: LessonItem[] = [
     gradeLevel: "ม.5",
     tags: ["#ม5เทอม1", "#ALevel", "#เน้นคำนวณ"],
     hasMdxContent: false,
+  },
+  {
+    slug: "acid-base-titration",
+    trackSlug: "kinetics-equilibrium",
+    subjectId: "chemistry",
+    title: "กรด-เบส บัฟเฟอร์ และการไทเทรต",
+    summary: "กำลังจัดเตรียมเนื้อหา แบบฝึกหัด และสื่อประกอบบทเรียน (Coming Soon)",
+    gradeLevel: "ม.5",
+    tags: ["#ม5เทอม2", "#ALevel"],
+    hasMdxContent: false,
+    hasExtractedContent: false,
+    isPlaceholder: true,
   },
   {
     slug: "galvanic-redox",

@@ -93,64 +93,52 @@ export function SolutionDrawer({ problem }: SolutionDrawerProps) {
         />
       )}
 
-      {/* Structured Physics line-by-line LaTeX solution */}
+      {/* Structured Physics line-by-line LaTeX solution in one unified container */}
       {!problem.solutionHtml &&
         !hasChemistrySubSolutions &&
         !hasCompletedTable && (
-          <div className="space-y-3">
+          <div className="space-y-2.5 rounded-xl border border-emerald-200/90 bg-white p-4">
             {problem.givenHtml && (
-              <div className="rounded-lg border border-emerald-200/80 bg-white px-3.5 py-2.5">
-                <p className="text-xs font-bold text-slate-500">
-                  สิ่งที่โจทย์กำหนด
-                </p>
-                <div
-                  className="sci-notes-prose mt-1 text-slate-800"
+              <div className="leading-relaxed text-slate-800">
+                <span className="font-semibold text-slate-600">
+                  สิ่งที่โจทย์กำหนด:{" "}
+                </span>
+                <span
+                  className="sci-notes-prose"
                   dangerouslySetInnerHTML={{ __html: problem.givenHtml }}
                 />
               </div>
             )}
 
             {problem.formulaHtml && (
-              <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5">
-                <p className="text-xs font-bold text-indigo-800">สูตรที่ใช้</p>
-                <div
-                  className="sci-notes-prose mt-1 text-indigo-950 [&_.katex-display]:my-1"
+              <div className="leading-relaxed text-indigo-950 [&_.katex-display]:my-1">
+                <span className="font-semibold text-indigo-800">
+                  สูตรที่ใช้:{" "}
+                </span>
+                <span
+                  className="sci-notes-prose"
                   dangerouslySetInnerHTML={{ __html: problem.formulaHtml }}
                 />
               </div>
             )}
 
             {problem.stepsHtml && problem.stepsHtml.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-emerald-950">
-                  วิธีทำทีละขั้นตอน:
-                </p>
-                <ol className="space-y-2">
-                  {problem.stepsHtml.map((step, sIdx) => (
-                    <li
-                      key={sIdx}
-                      className="flex items-start gap-2.5 rounded-lg border border-emerald-200/80 bg-white px-3.5 py-2.5"
-                    >
-                      <span className="mt-0.5 inline-flex h-5 shrink-0 items-center justify-center rounded-md bg-emerald-600 px-1.5 text-[11px] font-bold text-white">
-                        ขั้นที่ {sIdx + 1}
-                      </span>
-                      <div
-                        className="sci-notes-prose min-w-0 flex-1 text-slate-800"
-                        dangerouslySetInnerHTML={{ __html: step }}
-                      />
-                    </li>
-                  ))}
-                </ol>
+              <div className="space-y-1.5 border-t border-slate-100 pt-2.5">
+                <p className="text-xs font-semibold text-slate-500">วิธีทำ</p>
+                {problem.stepsHtml.map((step, sIdx) => (
+                  <div
+                    key={sIdx}
+                    className="sci-notes-prose leading-relaxed text-slate-800"
+                    dangerouslySetInnerHTML={{ __html: step }}
+                  />
+                ))}
               </div>
             )}
 
             {problem.finalAnswer && (
-              <div className="flex flex-wrap items-center gap-2 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-bold text-white">
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-emerald-100 pt-2.5 text-sm font-bold text-emerald-800">
                 <span>คำตอบ:</span>
-                <span
-                  className="[&_.katex]:text-white"
-                  dangerouslySetInnerHTML={{ __html: problem.finalAnswer }}
-                />
+                <span dangerouslySetInnerHTML={{ __html: problem.finalAnswer }} />
               </div>
             )}
           </div>
