@@ -9,8 +9,7 @@ export type SimulationKey =
   | "circular-motion-lab"
   | "mole-converter-lab"
   | "dilution-lab"
-  | "colligative-lab"
-  | "titration-curve-lab";
+  | "colligative-lab";
 
 export interface LessonItem {
   slug: string;
@@ -144,11 +143,11 @@ export const TRACKS: Track[] = [
   {
     slug: "kinetics-equilibrium",
     subjectId: "chemistry",
-    title: "อัตรา สมดุล และกรด-เบส",
-    englishTitle: "Kinetics, Equilibrium & Acid-Base",
+    title: "อัตราการเกิดปฏิกิริยาและสมดุลเคมี",
+    englishTitle: "Kinetics & Equilibrium",
     gradeRange: "ม.5",
     description:
-      "อัตราการเกิดปฏิกิริยา ค่าคงที่สมดุล หลักเลอชาเตอลิเอ การคำนวณ pH และการไทเทรต",
+      "อัตราการเกิดปฏิกิริยา ค่าคงที่สมดุล และหลักเลอชาเตอลิเอ",
     order: 3,
   },
   {
@@ -382,20 +381,6 @@ export const LESSONS: LessonItem[] = [
     gradeLevel: "ม.5",
     tags: ["#ม5เทอม1", "#ALevel", "#เน้นคำนวณ"],
     hasMdxContent: false,
-  },
-  {
-    slug: "acid-base-titration",
-    trackSlug: "kinetics-equilibrium",
-    subjectId: "chemistry",
-    title: "กรด-เบส บัฟเฟอร์ และการไทเทรต",
-    summary: "ทฤษฎีกรด-เบส การคำนวณ pH สารละลายบัฟเฟอร์ และกราฟจุดสมมูล",
-    gradeLevel: "ม.5",
-    tags: ["#ม5เทอม2", "#ALevel", "#มีSimulation", "#เน้นคำนวณ", "#ชีทสรุปPDF"],
-    hasMdxContent: true,
-    hasSimulation: true,
-    simulationKey: "titration-curve-lab",
-    simulationKeys: ["titration-curve-lab"],
-    sheetPdfPath: "chemistry/acid-base-titration.pdf",
   },
   {
     slug: "galvanic-redox",

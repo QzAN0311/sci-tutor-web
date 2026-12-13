@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ProblemBody } from "@/components/science/ProblemBody";
 import { SUBJECTS, type SubjectId } from "@/data/curriculum";
 import {
   getAllExtractedLessons,
@@ -137,17 +138,9 @@ export default async function PrintExerciseSetPage({
                     )}
                   </div>
 
-                  <div
-                    className="sci-notes-prose mt-2 text-slate-800"
-                    dangerouslySetInnerHTML={{ __html: problem.promptHtml }}
-                  />
-
-                  {problem.extraSvg && (
-                    <div
-                      className="mt-2 overflow-visible"
-                      dangerouslySetInnerHTML={{ __html: problem.extraSvg }}
-                    />
-                  )}
+                  <div className="mt-2">
+                    <ProblemBody problem={problem} />
+                  </div>
 
                   {/* Clean blank solution area (no lines) */}
                   <div className="sci-blank-workspace mt-2.5 rounded-lg border border-slate-200/80 bg-slate-50/30 px-3 py-2">
@@ -175,10 +168,14 @@ export default async function PrintExerciseSetPage({
                   <span className="font-semibold text-slate-700">
                     ข้อ {item.num}
                   </span>
-                  <span className="font-medium text-emerald-800">
-                    {item.finalAnswer ??
-                      `${item.expectedAnswer} ${item.unit ?? ""}`}
-                  </span>
+                  <span
+                    className="font-medium text-emerald-800"
+                    dangerouslySetInnerHTML={{
+                      __html:
+                        item.finalAnswer ??
+                        `${item.expectedAnswer} ${item.unit ?? ""}`,
+                    }}
+                  />
                 </div>
               ))}
             </div>
@@ -238,17 +235,9 @@ export default async function PrintExerciseSetPage({
                   )}
                 </div>
 
-                <div
-                  className="sci-notes-prose mt-2 text-slate-800"
-                  dangerouslySetInnerHTML={{ __html: problem.promptHtml }}
-                />
-
-                {problem.extraSvg && (
-                  <div
-                    className="mt-2 overflow-visible"
-                    dangerouslySetInnerHTML={{ __html: problem.extraSvg }}
-                  />
-                )}
+                <div className="mt-2">
+                  <ProblemBody problem={problem} />
+                </div>
 
                 <div className="mt-2.5 min-h-[26mm] rounded-lg border border-slate-200/80 bg-slate-50/30 px-3 py-1.5">
                   <span className="text-[10px] font-medium text-slate-400">

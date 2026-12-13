@@ -83,14 +83,6 @@ const ColligativeLab = dynamic(
   { loading: () => <SimulationLoadingFallback /> }
 );
 
-const TitrationCurveLab = dynamic(
-  () =>
-    import("./chemistry/TitrationCurveLab").then((mod) => ({
-      default: mod.TitrationCurveLab,
-    })),
-  { loading: () => <SimulationLoadingFallback /> }
-);
-
 const SECTION_SIMULATION_MAP: Record<string, SimulationKey> = {
   "physics/mechanical-equilibrium/4.3": "force-equilibrium-lab",
   "physics/mechanical-equilibrium/4.4": "torque-balance-lab",
@@ -133,8 +125,6 @@ function SingleSimulation({ simulationKey }: { simulationKey: SimulationKey }) {
       return <DilutionLab />;
     case "colligative-lab":
       return <ColligativeLab />;
-    case "titration-curve-lab":
-      return <TitrationCurveLab />;
     default:
       return null;
   }

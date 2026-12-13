@@ -3,6 +3,7 @@
 import { CheckCircle2, Eye, EyeOff, XCircle } from "lucide-react";
 import type { AnswerCheckState } from "@/hooks/usePracticeProgress";
 import type { ExtractedProblem } from "@/types/lesson-content";
+import { ProblemBody } from "./ProblemBody";
 import { SolutionDrawer } from "./SolutionDrawer";
 
 interface ProblemCardProps {
@@ -39,17 +40,9 @@ export function ProblemCard({
         </div>
       </div>
 
-      <div
-        className="sci-notes-prose mt-3 text-slate-800"
-        dangerouslySetInnerHTML={{ __html: problem.promptHtml }}
-      />
-
-      {problem.extraSvg && (
-        <div
-          className="mt-3 overflow-x-auto"
-          dangerouslySetInnerHTML={{ __html: problem.extraSvg }}
-        />
-      )}
+      <div className="mt-3">
+        <ProblemBody problem={problem} />
+      </div>
 
       {/* Action Bar */}
       <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">

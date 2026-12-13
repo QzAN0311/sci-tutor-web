@@ -20,7 +20,7 @@ JOIN (
     ('physics', 'modern-physics', 'ฟิสิกส์แผนใหม่', 5),
     ('chemistry', 'fundamentals-structure', 'พื้นฐานเคมีและโครงสร้างสาร', 1),
     ('chemistry', 'stoichiometry-gases', 'ปริมาณสัมพันธ์และสถานะสาร', 2),
-    ('chemistry', 'kinetics-equilibrium', 'อัตรา สมดุล และกรด-เบส', 3),
+    ('chemistry', 'kinetics-equilibrium', 'อัตราการเกิดปฏิกิริยาและสมดุลเคมี', 3),
     ('chemistry', 'electrochemistry', 'เคมีไฟฟ้า', 4),
     ('chemistry', 'organic-polymers', 'เคมีอินทรีย์และพอลิเมอร์', 5)
 ) AS v(subject_slug, slug, title, order_index)
@@ -65,7 +65,6 @@ JOIN (
     ('chemistry', 'stoichiometry-gases', 'mole-and-chemical-formulas', 'บทที่ 4 โมลและสูตรเคมี', 'ม.4', 1, 'chemistry/stoichiometry-gases/mole-and-chemical-formulas', 'chemistry/mole-and-chemical-formulas.pdf', NULL, true),
     ('chemistry', 'stoichiometry-gases', 'solutions', 'บทที่ 5 สารละลาย', 'ม.4', 2, 'chemistry/stoichiometry-gases/solutions', 'chemistry/solutions.pdf', 'dilution-lab', true),
     ('chemistry', 'stoichiometry-gases', 'gas-laws', 'แก๊สและสมบัติของแก๊ส', 'ม.5', 3, 'chemistry/stoichiometry-gases/gas-laws', NULL, NULL, false),
-    ('chemistry', 'kinetics-equilibrium', 'acid-base-titration', 'กรด-เบส บัฟเฟอร์ และการไทเทรต', 'ม.5', 1, 'chemistry/kinetics-equilibrium/acid-base-titration', 'chemistry/acid-base-titration.pdf', 'titration-curve-lab', true),
     ('chemistry', 'electrochemistry', 'galvanic-redox', 'ปฏิกิริยารีดอกซ์และเซลล์กัลวานิก', 'ม.5', 1, 'chemistry/electrochemistry/galvanic-redox', NULL, NULL, false),
     ('chemistry', 'organic-polymers', 'organic-functional-groups', 'หมู่ฟังก์ชันและการเรียกชื่อสารอินทรีย์ (IUPAC)', 'ม.6', 1, 'chemistry/organic-polymers/organic-functional-groups', NULL, NULL, false)
 ) AS v(subject_slug, track_slug, slug, title, grade_level, order_index, mdx_slug, sheet_pdf_path, simulation_key, is_free_preview)
@@ -84,7 +83,6 @@ JOIN public.tags tg ON tg.label = ANY(
     WHEN 'projectile-motion' THEN ARRAY['#ม4เทอม2', '#ALevel', '#มีSimulation', '#เน้นคำนวณ', '#ชีทสรุปPDF']
     WHEN 'mole-and-chemical-formulas' THEN ARRAY['#ม4เทอม2', '#พื้นฐานแน่น', '#ALevel', '#เน้นคำนวณ', '#ชีทสรุปPDF']
     WHEN 'solutions' THEN ARRAY['#ม4เทอม2', '#ALevel', '#มีSimulation', '#เน้นคำนวณ', '#ชีทสรุปPDF']
-    WHEN 'acid-base-titration' THEN ARRAY['#ม5เทอม2', '#ALevel', '#มีSimulation', '#เน้นคำนวณ', '#ชีทสรุปPDF']
     ELSE ARRAY[]::TEXT[]
   END
 )
@@ -94,7 +92,6 @@ WHERE l.slug IN (
   'momentum-and-collisions',
   'projectile-motion',
   'mole-and-chemical-formulas',
-  'solutions',
-  'acid-base-titration'
+  'solutions'
 )
 ON CONFLICT DO NOTHING;

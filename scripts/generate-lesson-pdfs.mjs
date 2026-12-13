@@ -31,10 +31,6 @@ const LESSON_SUMMARY_PDFS = [
     route: "/learn/chemistry/stoichiometry-gases/solutions",
     outRel: "chemistry/solutions.pdf",
   },
-  {
-    route: "/learn/chemistry/kinetics-equilibrium/acid-base-titration",
-    outRel: "chemistry/acid-base-titration.pdf",
-  },
 ];
 
 const EXERCISE_SET_PDFS = [
@@ -154,7 +150,7 @@ async function main() {
     ...EXERCISE_SET_PDFS,
     ...COMBINED_SET_PDFS,
   ];
-  let modeLabel = "all 39 PDFs (summaries + exercises + combined)";
+  let modeLabel = "all 38 PDFs (summaries + exercises + combined)";
   if (exercisesOnly) {
     targets = EXERCISE_SET_PDFS;
     modeLabel = "exercises only";
