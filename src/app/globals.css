@@ -231,17 +231,6 @@ body {
   height: auto;
 }
 
-.sci-problem-diagram-host .svg-wrap {
-  max-width: 100% !important;
-  margin: 0 !important;
-}
-
-.sci-problem-diagram-host svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 @page {
   size: A4 portrait;
   margin: 10mm 11mm 11mm 11mm;
@@ -296,13 +285,14 @@ h3 {
 
 .sci-phys-problem-slot {
   flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
 .sci-blank-workspace {
   flex: 1 1 auto;
-  min-height: 110px;
+  min-height: 90px;
 }
 
 @media print {
@@ -427,9 +417,10 @@ h3 {
   }
 
   .sci-phys-ex-page {
-    height: 268mm;
-    min-height: 268mm;
-    gap: 4.5mm;
+    height: 264mm;
+    min-height: 264mm;
+    box-sizing: border-box;
+    gap: 4mm;
     margin-bottom: 0 !important;
     break-after: page;
     page-break-after: always;
@@ -441,13 +432,15 @@ h3 {
   }
 
   .sci-phys-problem-slot {
+    min-height: 0;
     box-shadow: none !important;
-    padding: 0.7rem 0.95rem !important;
+    padding: 0.65rem 0.9rem !important;
     overflow: visible !important;
   }
 
   .sci-blank-workspace {
-    min-height: 55mm;
+    flex: 1 1 0;
+    min-height: 0;
   }
 
   .sci-notes-prose .table-wrap,

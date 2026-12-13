@@ -3,7 +3,6 @@ import path from "node:path";
 import vm from "node:vm";
 import katex from "katex";
 import "katex/contrib/mhchem";
-import { getPhysicsProblemDiagram } from "./physics-diagrams.mjs";
 
 const CHEM_ROOT = "C:/Users/nipoo/Documents/GitHub/ChemistryByQzAN.github.io";
 const PHYS_ROOT = "C:/Users/nipoo/Documents/GitHub/PhysicsByQzAN.github.io";
@@ -434,9 +433,56 @@ function renderPhysicsFormula(raw) {
   return renderPhysicsMixedText(raw, { displayEquations: true });
 }
 
+function cleanupStrayLatexOutsideKatex(html) {
+  if (!html || typeof html !== "string") return "";
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    const katexIdx = html.indexOf('<span class="katex', i);
+    const plainChunk = katexIdx === -1 ? html.slice(i) : html.slice(i, katexIdx);
+    if (plainChunk) {
+      out += plainChunk
+        .replace(/\\cdot\b/g, "·")
+        .replace(/\\times\b/g, "×")
+        .replace(/\\theta\b/g, "θ")
+        .replace(/\\omega\b/g, "ω")
+        .replace(/\\mu\b/g, "μ")
+        .replace(/\\alpha\b/g, "α")
+        .replace(/\\pi\b/g, "π")
+        .replace(/\\Delta\b/g, "Δ")
+        .replace(/\\Sigma\b/g, "Σ");
+    }
+    if (katexIdx === -1) break;
+
+    let depth = 0;
+    let pos = katexIdx;
+    while (pos < html.length) {
+      const nextOpen = html.indexOf("<span", pos);
+      const nextClose = html.indexOf("</span>", pos);
+      if (nextClose === -1) {
+        pos = html.length;
+        break;
+      }
+      if (nextOpen !== -1 && nextOpen < nextClose) {
+        depth += 1;
+        pos = nextOpen + 5;
+      } else {
+        depth -= 1;
+        pos = nextClose + 7;
+        if (depth <= 0) break;
+      }
+    }
+    out += html.slice(katexIdx, pos);
+    i = pos;
+  }
+  return out;
+}
+
 function renderPhysicsFinalAnswer(raw) {
   if (!raw || typeof raw !== "string") return "";
-  return renderPhysicsMixedText(raw, { displayEquations: false });
+  return cleanupStrayLatexOutsideKatex(
+    renderPhysicsMixedText(raw, { displayEquations: false })
+  );
 }
 
 // ---------- Chemistry Extraction ----------
@@ -745,46 +791,47 @@ function extractPhysics() {
       const arr = physCtx[setCfg.varName] || [];
       const problems = arr.map((item, idx) => {
         totalProblems += 1;
-        const rawSvg = item.extraSvg ? item.extraSvg.trim() : "";
-        const computedSvg =
-          rawSvg ||
-          getPhysicsProblemDiagram(cfg.chapterCode, {
-            topicLabel: item.topicLabel || "",
-            promptHtml: item.question || "",
-            givenRaw: item.given || "",
-            num: String(item.id ?? idx + 1),
-          });
+        const cleanedQuestion = (item.question || "")
+          .replace(/\(ดังรูป\s*/g, "(")
+          .replace(/\s*\(ดังรูป\)/g, "")
+          .replace(/ดังรูป/g, "");
         return {
           id: `${cfg.key}-${setCfg.id}-${item.id ?? idx + 1}`,
           num: String(item.id ?? idx + 1),
           badge: item.topicLabel || undefined,
           topicLabel: item.topicLabel || undefined,
           problemType: "calc",
-          promptHtml: renderPhysicsMixedText(item.question || "", {
-            displayEquations: false,
-          }),
+          promptHtml: cleanupStrayLatexOutsideKatex(
+            renderPhysicsMixedText(cleanedQuestion, {
+              displayEquations: false,
+            })
+          ),
           expectedAnswer:
             typeof item.answer === "number" ? item.answer : undefined,
           unit: item.unit || undefined,
-          givenHtml: item.given ? renderPhysicsGiven(item.given) : undefined,
+          givenHtml: item.given
+            ? cleanupStrayLatexOutsideKatex(renderPhysicsGiven(item.given))
+            : undefined,
           formulaHtml: item.formula
-            ? renderPhysicsFormula(item.formula)
+            ? cleanupStrayLatexOutsideKatex(renderPhysicsFormula(item.formula))
             : undefined,
           stepsHtml: Array.isArray(item.steps)
             ? item.steps.map((st) =>
-                renderPhysicsMixedText(
-                  String(st || "")
-                    .replace(/^\s*(?:ขั้น(?:ตอน)?ที่\s*\d+|Step\s*\d+)\s*(?:[:：\-]\s*)?/i, "")
-                    .replace(/^\s*[:：]\s*/, "")
-                    .trim(),
-                  { displayEquations: false }
+                cleanupStrayLatexOutsideKatex(
+                  renderPhysicsMixedText(
+                    String(st || "")
+                      .replace(/^\s*(?:ขั้น(?:ตอน)?ที่\s*\d+|Step\s*\d+)\s*(?:[:：\-]\s*)?/i, "")
+                      .replace(/^\s*[:：]\s*/, "")
+                      .trim(),
+                    { displayEquations: false }
+                  )
                 )
               )
             : undefined,
           finalAnswer: item.finalAnswer
             ? renderPhysicsFinalAnswer(item.finalAnswer)
             : undefined,
-          extraSvg: computedSvg,
+          extraSvg: undefined,
         };
       });
 

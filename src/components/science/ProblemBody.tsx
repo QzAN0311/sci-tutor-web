@@ -92,7 +92,7 @@ export function ProblemBody({ problem }: ProblemBodyProps) {
       {/* Diagram SVG */}
       {problem.extraSvg && (
         <div
-          className="sci-problem-diagram-host my-2.5 w-full max-w-[460px] overflow-x-auto print:max-w-[330px]"
+          className="overflow-x-auto"
           dangerouslySetInnerHTML={{ __html: problem.extraSvg }}
         />
       )}
