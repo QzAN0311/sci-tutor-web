@@ -106,7 +106,7 @@ export function PracticeWorkspace({
       : 0;
 
   return (
-    <div className="space-y-6">
+    <div data-testid="practice-workspace" className="space-y-6">
       {/* Controls & Set Selector */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -115,6 +115,7 @@ export function PracticeWorkspace({
               <button
                 key={setItem.id}
                 type="button"
+                data-testid={`problem-set-tab-${setItem.id}`}
                 onClick={() => {
                   setActiveSetId(setItem.id);
                   setSelectedGroupId("all");

@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Pause, Play, RotateCcw, Zap } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
 
 export function RollerCoasterEnergyLab() {
   const [mass, setMass] = useState(2); // kg
@@ -60,23 +63,13 @@ export function RollerCoasterEnergyLab() {
   void phase;
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
-            <Zap className="h-4 w-4" />
-          </span>
-          <div>
-            <h3 className="text-base font-bold text-slate-900">
-              ห้องทดลองเสมือน: กฎอนุรักษ์พลังงานกล (Eₚ + Eₖ = คงตัว)
-            </h3>
-            <p className="text-xs text-slate-500">
-              สังเกตการเปลี่ยนรูปพลังงานศักย์โน้มถ่วงและพลังงานจลน์ตลอดรางโค้งไร้แรงเสียดทาน
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5">
+    <LabShell
+      accent="sky"
+      icon={<Zap className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: กฎอนุรักษ์พลังงานกล (Eₚ + Eₖ = คงตัว)"
+      subtitle="สังเกตการเปลี่ยนรูปพลังงานศักย์โน้มถ่วงและพลังงานจลน์ตลอดรางโค้งไร้แรงเสียดทาน"
+      actions={
+        <>
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
@@ -105,42 +98,29 @@ export function RollerCoasterEnergyLab() {
             <RotateCcw className="h-3.5 w-3.5" />
             รีเซ็ต
           </button>
-        </div>
-      </div>
+        </>
+      }
+      controls={
+        <div className="space-y-4 text-xs">
+          <LabSlider
+            label="ความสูงเริ่มต้น (h₀)"
+            valueLabel={`${initialHeight} m`}
+            min={4}
+            max={20}
+            value={initialHeight}
+            onChange={setInitialHeight}
+            accent="sky"
+          />
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4 text-xs">
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>ความสูงเริ่มต้น (h₀)</span>
-              <span className="text-sky-700">{initialHeight} m</span>
-            </div>
-            <input
-              type="range"
-              min={4}
-              max={20}
-              step={1}
-              value={initialHeight}
-              onChange={(e) => setInitialHeight(Number(e.target.value))}
-              className="mt-1.5 w-full accent-sky-600"
-            />
-          </div>
-
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>มวลวัตถุ (m)</span>
-              <span className="text-sky-700">{mass} kg</span>
-            </div>
-            <input
-              type="range"
-              min={1}
-              max={10}
-              step={1}
-              value={mass}
-              onChange={(e) => setMass(Number(e.target.value))}
-              className="mt-1.5 w-full accent-sky-600"
-            />
-          </div>
+          <LabSlider
+            label="มวลวัตถุ (m)"
+            valueLabel={`${mass} kg`}
+            min={1}
+            max={10}
+            value={mass}
+            onChange={setMass}
+            accent="sky"
+          />
 
           {/* Live Energy Bars */}
           <div className="space-y-2.5 border-t border-slate-200 pt-3">
@@ -171,29 +151,28 @@ export function RollerCoasterEnergyLab() {
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
-              <div className="rounded-lg bg-white p-2">
-                <span className="text-slate-500">ความสูง h</span>
-                <p className="font-bold text-slate-900">
-                  {currentHeight.toFixed(1)} m
-                </p>
-              </div>
-              <div className="rounded-lg bg-white p-2">
-                <span className="text-slate-500">อัตราเร็ว v</span>
-                <p className="font-bold text-emerald-700">
-                  {speed.toFixed(1)} m/s
-                </p>
-              </div>
-              <div className="col-span-2 rounded-lg bg-sky-50 p-2">
-                <span className="text-sky-700">พลังงานกลรวม (E_total)</span>
-                <p className="text-sm font-bold text-sky-950">
-                  {totalEnergy.toFixed(0)} J (คงตัวตลอดการเคลื่อนที่)
-                </p>
-              </div>
+              <LabMetricCard
+                label="ความสูง h"
+                value={`${currentHeight.toFixed(1)} m`}
+              />
+              <LabMetricCard
+                label="อัตราเร็ว v"
+                value={`${speed.toFixed(1)} m/s`}
+                valueClassName="text-emerald-700"
+              />
+              <LabMetricCard
+                label="พลังงานกลรวม (E_total)"
+                value={`${totalEnergy.toFixed(0)} J (คงตัวตลอดการเคลื่อนที่)`}
+                tone="sky"
+                className="col-span-2"
+                valueClassName="text-sm text-sky-950"
+              />
             </div>
           </div>
         </div>
-
-        {/* Curved Track SVG */}
+      }
+    >
+      {/* Curved Track SVG */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 480 210"
@@ -258,7 +237,6 @@ export function RollerCoasterEnergyLab() {
             </text>
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

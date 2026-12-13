@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Thermometer } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
+import { computeColligative } from "@/lib/sim-math/colligative";
 
 const SOLUTE_DOTS = Array.from({ length: 18 }, (_, i) => ({
   id: i,
@@ -24,80 +28,55 @@ export function ColligativeLab() {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  // Water constants: Kb = 0.51 °C/m, Kf = 1.86 °C/m
-  const deltaTb = 0.51 * molality;
-  const deltaTf = 1.86 * molality;
-  const boilingPoint = 100 + deltaTb;
-  const freezingPoint = 0 - deltaTf;
-  const soluteCount = Math.round((molality / 4) * SOLUTE_DOTS.length);
-
-  // Thermometer mercury heights (scale -10°C .. 110°C across 130px)
-  const boilFillH = Math.min(130, 90 + deltaTb * 10);
-  const freezeFillH = Math.max(12, 40 - deltaTf * 4);
+  const {
+    deltaTb,
+    deltaTf,
+    boilingPoint,
+    freezingPoint,
+    soluteCount,
+    boilFillH,
+    freezeFillH,
+  } = computeColligative({ molality, maxDots: SOLUTE_DOTS.length });
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
-          <Thermometer className="h-4 w-4" />
-        </span>
-        <div>
-          <h3 className="text-base font-bold text-slate-900">
-            ห้องทดลองเสมือน: สมบัติคอลลิเกทีฟของสารละลาย (ΔT_b และ ΔT_f)
-          </h3>
-          <p className="text-xs text-slate-500">
-            ปรับความเข้มข้นโมแลล (m) ของตัวละลายไม่แตกตัวในน้ำ (Kb = 0.51, Kf = 1.86 °C·kg/mol)
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4 text-xs">
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>ความเข้มข้นโมแลล (m)</span>
-              <span className="text-emerald-700">
-                {molality.toFixed(1)} mol/kg
-              </span>
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={4.0}
-              step={0.2}
-              value={molality}
-              onChange={(e) => setMolality(Number(e.target.value))}
-              className="mt-1.5 w-full accent-emerald-600"
-            />
-          </div>
+    <LabShell
+      accent="emerald"
+      icon={<Thermometer className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: สมบัติคอลลิเกทีฟของสารละลาย (ΔT_b และ ΔT_f)"
+      subtitle="ปรับความเข้มข้นโมแลล (m) ของตัวละลายไม่แตกตัวในน้ำ (Kb = 0.51, Kf = 1.86 °C·kg/mol)"
+      controls={
+        <>
+          <LabSlider
+            label="ความเข้มข้นโมแลล (m)"
+            valueLabel={`${molality.toFixed(1)} mol/kg`}
+            min={0}
+            max={4.0}
+            step={0.2}
+            value={molality}
+            onChange={setMolality}
+            accent="emerald"
+          />
 
           <div className="space-y-2 border-t border-slate-200 pt-3">
-            <div className="rounded-lg bg-rose-50 p-2.5">
-              <span className="text-rose-800">
-                จุดเดือดสารละลาย (100 + ΔT_b)
-              </span>
-              <p className="text-base font-bold text-rose-950">
-                {boilingPoint.toFixed(2)} °C{" "}
-                <span className="text-xs font-medium">
-                  (+{deltaTb.toFixed(2)} °C)
-                </span>
-              </p>
-            </div>
-            <div className="rounded-lg bg-sky-50 p-2.5">
-              <span className="text-sky-800">
-                จุดเยือกแข็งสารละลาย (0 − ΔT_f)
-              </span>
-              <p className="text-base font-bold text-sky-950">
-                {freezingPoint.toFixed(2)} °C{" "}
-                <span className="text-xs font-medium">
-                  (−{deltaTf.toFixed(2)} °C)
-                </span>
-              </p>
-            </div>
+            <LabMetricCard
+              label="จุดเดือดสารละลาย (100 + ΔT_b)"
+              value={`${boilingPoint.toFixed(2)} °C`}
+              subValue={`(+${deltaTb.toFixed(2)} °C)`}
+              tone="rose"
+              valueClassName="text-base text-rose-950"
+            />
+            <LabMetricCard
+              label="จุดเยือกแข็งสารละลาย (0 − ΔT_f)"
+              value={`${freezingPoint.toFixed(2)} °C`}
+              subValue={`(−${deltaTf.toFixed(2)} °C)`}
+              tone="sky"
+              valueClassName="text-base text-sky-950"
+            />
           </div>
-        </div>
-
-        {/* Beaker + Dual Thermometers SVG */}
+        </>
+      }
+    >
+      {/* Beaker + Dual Thermometers SVG */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 430 210"
@@ -228,7 +207,6 @@ export function ColligativeLab() {
             </text>
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

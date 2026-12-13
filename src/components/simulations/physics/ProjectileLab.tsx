@@ -2,6 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Pause, Play, RotateCcw, Sliders } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
+import {
+  computeProjectileInstant,
+  computeProjectileMetrics,
+} from "@/lib/sim-math/projectile";
 
 export function ProjectileLab() {
   const [speed, setSpeed] = useState(20); // m/s
@@ -10,52 +17,10 @@ export function ProjectileLab() {
   const [elapsed, setElapsed] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
-  const metrics = useMemo(() => {
-    const rad = (angleDeg * Math.PI) / 180;
-    const ux = speed * Math.cos(rad);
-    const uy = speed * Math.sin(rad);
-    const totalTime = (2 * uy) / gravity;
-    const maxHeight = (uy * uy) / (2 * gravity);
-    const range = ux * totalTime;
-
-    const originX = 40;
-    const originY = 190;
-    const maxPlotX = 450;
-    const maxPlotY = 155;
-    const scaleX = maxPlotX / 260;
-    const scaleY = maxPlotY / 130;
-
-    const points: string[] = [];
-    const steps = 40;
-    for (let i = 0; i <= steps; i++) {
-      const t = (totalTime * i) / steps;
-      const x = ux * t;
-      const y = uy * t - 0.5 * gravity * t * t;
-      const px = originX + x * scaleX;
-      const py = originY - Math.max(0, y) * scaleY;
-      points.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-    }
-
-    const peakX = originX + (range / 2) * scaleX;
-    const peakY = originY - maxHeight * scaleY;
-    const endX = originX + range * scaleX;
-
-    return {
-      ux,
-      uy,
-      totalTime,
-      maxHeight,
-      range,
-      polyline: points.join(" "),
-      peakX,
-      peakY,
-      endX,
-      originX,
-      originY,
-      scaleX,
-      scaleY,
-    };
-  }, [speed, angleDeg, gravity]);
+  const metrics = useMemo(
+    () => computeProjectileMetrics({ speed, angleDeg, gravity }),
+    [speed, angleDeg, gravity]
+  );
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -76,37 +41,17 @@ export function ProjectileLab() {
     return () => cancelAnimationFrame(rafId);
   }, [isPlaying, metrics.totalTime]);
 
-  const activeT = Math.min(elapsed, metrics.totalTime);
-  const currX = metrics.ux * activeT;
-  const currY = Math.max(
-    0,
-    metrics.uy * activeT - 0.5 * gravity * activeT * activeT
-  );
-  const currVy = metrics.uy - gravity * activeT;
-  const ballPx = metrics.originX + currX * metrics.scaleX;
-  const ballPy = metrics.originY - currY * metrics.scaleY;
-
-  const vxVecLen = Math.min(45, metrics.ux * 1.1);
-  const vyVecLen = Math.max(-45, Math.min(45, currVy * 1.1));
+  const { activeT, currVy, ballPx, ballPy, vxVecLen, vyVecLen } =
+    computeProjectileInstant(metrics, gravity, elapsed);
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
-            <Sliders className="h-4 w-4" />
-          </span>
-          <div>
-            <h3 className="text-base font-bold text-slate-900">
-              ห้องทดลองเสมือน: การเคลื่อนที่แบบโพรเจกไทล์
-            </h3>
-            <p className="text-xs text-slate-500">
-              ปรับความเร็วต้น (u) มุมยิง (θ) และค่า g พร้อมเวกเตอร์ความเร็ว vₓ, vᵧ แบบเรียลไทล์
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5">
+    <LabShell
+      accent="sky"
+      icon={<Sliders className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: การเคลื่อนที่แบบโพรเจกไทล์"
+      subtitle="ปรับความเร็วต้น (u) มุมยิง (θ) และค่า g พร้อมเวกเตอร์ความเร็ว vₓ, vᵧ แบบเรียลไทล์"
+      actions={
+        <>
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
@@ -135,49 +80,35 @@ export function ProjectileLab() {
             <RotateCcw className="h-3.5 w-3.5" />
             ยิงใหม่
           </button>
-        </div>
-      </div>
+        </>
+      }
+      controls={
+        <>
+          <LabSlider
+            label="ความเร็วต้น (u)"
+            valueLabel={`${speed} m/s`}
+            min={5}
+            max={50}
+            value={speed}
+            onChange={(val) => {
+              setSpeed(val);
+              setElapsed(0);
+            }}
+            accent="sky"
+          />
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[260px_1fr]">
-        {/* Sliders */}
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4">
-          <div>
-            <div className="flex justify-between text-xs font-semibold text-slate-700">
-              <span>ความเร็วต้น (u)</span>
-              <span className="text-sky-700">{speed} m/s</span>
-            </div>
-            <input
-              type="range"
-              min={5}
-              max={50}
-              step={1}
-              value={speed}
-              onChange={(e) => {
-                setSpeed(Number(e.target.value));
-                setElapsed(0);
-              }}
-              className="mt-1.5 w-full accent-sky-600"
-            />
-          </div>
-
-          <div>
-            <div className="flex justify-between text-xs font-semibold text-slate-700">
-              <span>มุมยิง (θ)</span>
-              <span className="text-sky-700">{angleDeg}°</span>
-            </div>
-            <input
-              type="range"
-              min={10}
-              max={85}
-              step={1}
-              value={angleDeg}
-              onChange={(e) => {
-                setAngleDeg(Number(e.target.value));
-                setElapsed(0);
-              }}
-              className="mt-1.5 w-full accent-sky-600"
-            />
-          </div>
+          <LabSlider
+            label="มุมยิง (θ)"
+            valueLabel={`${angleDeg}°`}
+            min={10}
+            max={85}
+            value={angleDeg}
+            onChange={(val) => {
+              setAngleDeg(val);
+              setElapsed(0);
+            }}
+            accent="sky"
+          />
 
           <div>
             <span className="block text-xs font-semibold text-slate-700">
@@ -204,41 +135,38 @@ export function ProjectileLab() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 text-xs">
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">vₓ (คงตัว)</span>
-              <p className="font-bold text-slate-900">
-                {metrics.ux.toFixed(1)} m/s
-              </p>
-            </div>
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">vᵧ ณ t={activeT.toFixed(1)}s</span>
-              <p className="font-bold text-rose-700">
-                {currVy.toFixed(1)} m/s
-              </p>
-            </div>
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">เวลาทั้งหมด (T)</span>
-              <p className="font-bold text-indigo-700">
-                {metrics.totalTime.toFixed(2)} s
-              </p>
-            </div>
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">จุดสูงสุด (H)</span>
-              <p className="font-bold text-emerald-700">
-                {metrics.maxHeight.toFixed(1)} m
-              </p>
-            </div>
-            <div className="col-span-2 rounded-lg bg-sky-50 p-2">
-              <span className="text-sky-700">ระยะตกไกลสุด (R)</span>
-              <p className="text-sm font-bold text-sky-900">
-                {metrics.range.toFixed(1)} เมตร
-              </p>
-            </div>
+          <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
+            <LabMetricCard
+              label="vₓ (คงตัว)"
+              value={`${metrics.ux.toFixed(1)} m/s`}
+            />
+            <LabMetricCard
+              label={`vᵧ ณ t=${activeT.toFixed(1)}s`}
+              value={`${currVy.toFixed(1)} m/s`}
+              valueClassName="text-rose-700"
+            />
+            <LabMetricCard
+              label="เวลาทั้งหมด (T)"
+              value={`${metrics.totalTime.toFixed(2)} s`}
+              valueClassName="text-indigo-700"
+            />
+            <LabMetricCard
+              label="จุดสูงสุด (H)"
+              value={`${metrics.maxHeight.toFixed(1)} m`}
+              valueClassName="text-emerald-700"
+            />
+            <LabMetricCard
+              label="ระยะตกไกลสุด (R)"
+              value={`${metrics.range.toFixed(1)} เมตร`}
+              tone="sky"
+              className="col-span-2"
+              valueClassName="text-sm text-sky-900"
+            />
           </div>
-        </div>
-
-        {/* SVG Trajectory */}
+        </>
+      }
+    >
+      {/* SVG Trajectory */}
         <div className="flex flex-col justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 520 220"
@@ -343,7 +271,6 @@ export function ProjectileLab() {
             </text>
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

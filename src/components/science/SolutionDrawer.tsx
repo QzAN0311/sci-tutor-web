@@ -11,7 +11,10 @@ export function SolutionDrawer({ problem }: SolutionDrawerProps) {
   const hasCompletedTable = Boolean(problem.tableData);
 
   return (
-    <div className="mt-4 space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-slate-800">
+    <div
+      data-testid={`solution-drawer-${problem.id}`}
+      className="mt-4 space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-slate-800"
+    >
       {/* Chemistry completed table (highlights previously blank cells) */}
       {hasCompletedTable && problem.tableData && (
         <div className="space-y-1.5">
@@ -97,7 +100,10 @@ export function SolutionDrawer({ problem }: SolutionDrawerProps) {
       {!problem.solutionHtml &&
         !hasChemistrySubSolutions &&
         !hasCompletedTable && (
-          <div className="space-y-2.5 rounded-xl border border-emerald-200/90 bg-white p-4">
+          <div
+            data-testid="physics-solution-unified"
+            className="space-y-2.5 rounded-xl border border-emerald-200/90 bg-white p-4"
+          >
             {problem.givenHtml && (
               <div className="leading-relaxed text-slate-800">
                 <span className="font-semibold text-slate-600">

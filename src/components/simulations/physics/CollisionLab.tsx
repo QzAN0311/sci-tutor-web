@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeftRight, Pause, Play, RotateCcw } from "lucide-react";
-
-type CollisionMode = "elastic" | "inelastic";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import {
+  computeCollisionState,
+  type CollisionMode,
+} from "@/lib/sim-math/collision";
 
 export function CollisionLab() {
   const [mode, setMode] = useState<CollisionMode>("elastic");
@@ -33,60 +37,27 @@ export function CollisionLab() {
     return () => cancelAnimationFrame(rafId);
   }, [isPlaying]);
 
-  // Physics calculations (collision happens at t = 1.6 s)
-  const tCollide = 1.6;
-  const v1After =
-    mode === "elastic"
-      ? ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2)
-      : (m1 * u1 + m2 * u2) / (m1 + m2);
-  const v2After =
-    mode === "elastic"
-      ? (2 * m1 * u1 + (m2 - m1) * u2) / (m1 + m2)
-      : v1After;
-
-  const pBefore = m1 * u1 + m2 * u2;
-  const pAfter = m1 * v1After + m2 * v2After;
-  const ekBefore = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
-  const ekAfter = 0.5 * m1 * v1After * v1After + 0.5 * m2 * v2After * v2After;
-
-  // Cart positions along SVG x (track 30..450, collision point around x=240)
-  const pxPerMeter = 16;
-  const collideX = 240;
-  let x1 = collideX - 24;
-  let x2 = collideX + 24;
-
-  if (time < tCollide) {
-    const dtBefore = tCollide - time;
-    x1 = collideX - 24 - u1 * dtBefore * pxPerMeter;
-    x2 = collideX + 24 - u2 * dtBefore * pxPerMeter;
-  } else {
-    const dtAfter = time - tCollide;
-    x1 = collideX - 24 + v1After * dtAfter * pxPerMeter;
-    x2 = collideX + 24 + v2After * dtAfter * pxPerMeter;
-  }
-
-  const clampedX1 = Math.max(35, Math.min(410, x1));
-  const clampedX2 = Math.max(35, Math.min(435, x2));
-  const isPost = time >= tCollide;
+  const {
+    v1After,
+    v2After,
+    pBefore,
+    pAfter,
+    ekBefore,
+    ekAfter,
+    clampedX1,
+    clampedX2,
+    isPost,
+  } = computeCollisionState({ mode, m1, u1, m2, u2, time });
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
-            <ArrowLeftRight className="h-4 w-4" />
-          </span>
-          <div>
-            <h3 className="text-base font-bold text-slate-900">
-              ห้องทดลองเสมือน: การชนและกฎอนุรักษ์โมเมนตัม (Σp ก่อน = Σp หลัง)
-            </h3>
-            <p className="text-xs text-slate-500">
-              เปรียบเทียบการชนแบบยืดหยุ่นสมบูรณ์และการชนแบบไม่ยืดหยุ่น (ติดกันไป)
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5">
+    <LabShell
+      accent="sky"
+      sidebarWidth="270"
+      icon={<ArrowLeftRight className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: การชนและกฎอนุรักษ์โมเมนตัม (Σp ก่อน = Σp หลัง)"
+      subtitle="เปรียบเทียบการชนแบบยืดหยุ่นสมบูรณ์และการชนแบบไม่ยืดหยุ่น (ติดกันไป)"
+      actions={
+        <>
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
@@ -115,11 +86,10 @@ export function CollisionLab() {
             <RotateCcw className="h-3.5 w-3.5" />
             ชนใหม่
           </button>
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-6 lg:grid-cols-[270px_1fr]">
-        <div className="space-y-3 rounded-xl bg-slate-50 p-4 text-xs">
+        </>
+      }
+      controls={
+        <div className="space-y-3 text-xs">
           <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-200 p-1 font-semibold">
             <button
               type="button"
@@ -158,6 +128,7 @@ export function CollisionLab() {
             </div>
             <input
               type="range"
+              aria-label="มวลรถ A"
               min={1}
               max={10}
               step={1}
@@ -170,6 +141,7 @@ export function CollisionLab() {
             />
             <input
               type="range"
+              aria-label="ความเร็วต้นรถ A"
               min={2}
               max={10}
               step={1}
@@ -189,6 +161,7 @@ export function CollisionLab() {
             </div>
             <input
               type="range"
+              aria-label="มวลรถ B"
               min={1}
               max={10}
               step={1}
@@ -201,6 +174,7 @@ export function CollisionLab() {
             />
             <input
               type="range"
+              aria-label="ความเร็วต้นรถ B"
               min={-4}
               max={3}
               step={1}
@@ -214,32 +188,31 @@ export function CollisionLab() {
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">v₁ หลังชน</span>
-              <p className="font-bold text-sky-700">{v1After.toFixed(2)} m/s</p>
-            </div>
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">v₂ หลังชน</span>
-              <p className="font-bold text-emerald-700">
-                {v2After.toFixed(2)} m/s
-              </p>
-            </div>
-            <div className="rounded-lg bg-indigo-50 p-2">
-              <span className="text-indigo-700">Σp (kg·m/s)</span>
-              <p className="font-bold text-indigo-950">
-                {pBefore.toFixed(1)} → {pAfter.toFixed(1)}
-              </p>
-            </div>
-            <div className="rounded-lg bg-amber-50 p-2">
-              <span className="text-amber-700">ΣEₖ (J)</span>
-              <p className="font-bold text-amber-950">
-                {ekBefore.toFixed(0)} → {ekAfter.toFixed(0)}
-              </p>
-            </div>
+            <LabMetricCard
+              label="v₁ หลังชน"
+              value={`${v1After.toFixed(2)} m/s`}
+              valueClassName="text-sky-700"
+            />
+            <LabMetricCard
+              label="v₂ หลังชน"
+              value={`${v2After.toFixed(2)} m/s`}
+              valueClassName="text-emerald-700"
+            />
+            <LabMetricCard
+              label="Σp (kg·m/s)"
+              value={`${pBefore.toFixed(1)} → ${pAfter.toFixed(1)}`}
+              tone="indigo"
+            />
+            <LabMetricCard
+              label="ΣEₖ (J)"
+              value={`${ekBefore.toFixed(0)} → ${ekAfter.toFixed(0)}`}
+              tone="amber"
+            />
           </div>
         </div>
-
-        {/* 1D Track Animation */}
+      }
+    >
+      {/* 1D Track Animation */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 480 180"
@@ -339,7 +312,6 @@ export function CollisionLab() {
             </g>
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

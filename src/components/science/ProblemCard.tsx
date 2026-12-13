@@ -26,7 +26,10 @@ export function ProblemCard({
   const hasNumericAnswer = typeof problem.expectedAnswer === "number";
 
   return (
-    <article className="sci-problem-card rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+    <article
+      data-testid={`problem-card-${problem.id}`}
+      className="sci-problem-card rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-indigo-600 px-2 text-xs font-bold text-white">
@@ -57,6 +60,7 @@ export function ProblemCard({
             <input
               type="text"
               inputMode="decimal"
+              data-testid={`problem-answer-input-${problem.id}`}
               value={checkState?.input ?? ""}
               onChange={(e) => onInputChange(e.target.value)}
               placeholder="พิมพ์คำตอบตัวเลข"
@@ -70,6 +74,7 @@ export function ProblemCard({
             )}
             <button
               type="submit"
+              data-testid={`problem-check-btn-${problem.id}`}
               className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-sky-700"
             >
               ตรวจคำตอบ
@@ -92,6 +97,7 @@ export function ProblemCard({
 
         <button
           type="button"
+          data-testid={`problem-toggle-solution-${problem.id}`}
           onClick={onToggleReveal}
           className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
         >

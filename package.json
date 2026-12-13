@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "extract": "node scripts/extract-legacy-content.mjs",
-    "generate-pdfs": "node scripts/generate-lesson-pdfs.mjs"
+    "generate-pdfs": "node scripts/generate-lesson-pdfs.mjs",
+    "verify:content": "node scripts/verify-content-integrity.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

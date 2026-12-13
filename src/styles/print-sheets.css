@@ -1,0 +1,220 @@
+@page {
+  size: A4 portrait;
+  margin: 10mm 11mm 11mm 11mm;
+}
+
+.sci-section-card,
+.sci-lesson-header,
+.sci-callout-block,
+.sci-problem-card,
+.sci-phys-problem-slot,
+.sci-answer-key-item,
+.sci-mdx-block > blockquote,
+.sci-notes-prose .formula-box,
+.sci-notes-prose .formula-grid,
+.sci-notes-prose .note-tip,
+.sci-notes-prose .info-callout,
+.sci-notes-prose .condition-grid,
+.sci-notes-prose .cond-box,
+.sci-notes-prose .atomic-mass-card,
+.sci-notes-prose .table-wrap,
+.sci-notes-prose table,
+.sci-notes-prose tr,
+.sci-notes-prose .svg-wrap,
+.sci-notes-prose .hub-diagram-wrap,
+.katex-display {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sci-section-header,
+.sci-group-heading,
+.sci-mdx-block h2,
+.sci-mdx-block h3,
+h1,
+h2,
+h3 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.sci-page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+.sci-phys-ex-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.sci-phys-problem-slot {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sci-blank-workspace {
+  flex: 1 1 auto;
+  min-height: 90px;
+}
+
+/* Guardrail: 2-problems-per-A4-page Physics worksheets require height: 264mm + box-sizing: border-box and min-height: 0 on .sci-phys-problem-slot and .sci-blank-workspace so pages never overflow or overlap. */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .sci-lesson-header {
+    box-shadow: none !important;
+    padding: 0.6rem 0.9rem !important;
+    margin-bottom: 0.55rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-section-card,
+  .sci-mdx-block {
+    box-shadow: none !important;
+    padding: 0.65rem 0.9rem !important;
+    margin-bottom: 0.55rem !important;
+    border-radius: 0.6rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-section-card .sci-section-header {
+    margin-bottom: 0.45rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  .sci-section-card .sci-section-header h2 {
+    margin-top: 0.2rem !important;
+    font-size: 1rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .sci-notes-prose {
+    font-size: 0.84rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .sci-notes-prose p {
+    margin: 0.3rem 0 !important;
+  }
+
+  .sci-notes-prose .note-grid {
+    gap: 0.45rem !important;
+  }
+
+  .sci-notes-prose .note-list,
+  .sci-notes-prose .var-list {
+    margin: 0.2rem 0 !important;
+    gap: 0.22rem !important;
+  }
+
+  .sci-notes-prose .formula-grid {
+    gap: 0.45rem !important;
+    margin: 0.35rem 0 !important;
+  }
+
+  .sci-notes-prose .formula-box {
+    margin: 0.35rem 0 !important;
+    padding: 0.5rem 0.75rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-notes-prose .formula-legend {
+    margin-top: 0.35rem !important;
+    padding-top: 0.3rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sci-notes-prose .note-tip,
+  .sci-notes-prose .info-callout {
+    padding: 0.45rem 0.7rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .sci-notes-prose .condition-grid {
+    gap: 0.4rem !important;
+    margin: 0.35rem 0 !important;
+  }
+
+  .sci-notes-prose .cond-box {
+    padding: 0.45rem 0.6rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sci-notes-prose .atomic-mass-card {
+    padding: 0.45rem 0.65rem !important;
+  }
+
+  .sci-notes-prose .atomic-mass-grid {
+    font-size: 0.75rem !important;
+    gap: 0.2rem 0.45rem !important;
+  }
+
+  .sci-notes-prose .mini-ref-table th,
+  .sci-notes-prose .mini-ref-table td,
+  .sci-notes-prose .compare-table th,
+  .sci-notes-prose .compare-table td,
+  .sci-notes-prose .factor-table th,
+  .sci-notes-prose .factor-table td {
+    padding: 0.25rem 0.45rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sci-problem-card {
+    box-shadow: none !important;
+    padding: 0.65rem 0.9rem !important;
+    margin-bottom: 0.55rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-phys-ex-page {
+    height: 264mm;
+    min-height: 264mm;
+    box-sizing: border-box;
+    gap: 4mm;
+    margin-bottom: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sci-phys-ex-page-last {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .sci-phys-problem-slot {
+    min-height: 0;
+    box-shadow: none !important;
+    padding: 0.65rem 0.9rem !important;
+    overflow: visible !important;
+  }
+
+  .sci-blank-workspace {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .sci-notes-prose .table-wrap,
+  .sci-notes-prose .hub-diagram-wrap,
+  .katex-display {
+    overflow: visible !important;
+    margin: 0.25rem 0 !important;
+  }
+}

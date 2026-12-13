@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { Sliders } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
 
 export function ForceEquilibriumLab() {
   const [mass, setMass] = useState(10); // kg
@@ -31,76 +34,56 @@ export function ForceEquilibriumLab() {
   const compY = Math.min(75, ty * scale * 0.6);
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
-          <Sliders className="h-4 w-4" />
-        </span>
-        <div>
-          <h3 className="text-base font-bold text-slate-900">
-            ห้องทดลองเสมือน: สมดุลต่อการเลื่อนที่ (ΣF = 0)
-          </h3>
-          <p className="text-xs text-slate-500">
-            ปรับมวลแขวน (m) และมุมเชือกกับเพดาน (θ) เพื่อสังเกตการแตกแรง T cos θ และ T sin θ
-          </p>
-        </div>
-      </div>
+    <LabShell
+      accent="sky"
+      icon={<Sliders className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: สมดุลต่อการเลื่อนที่ (ΣF = 0)"
+      subtitle="ปรับมวลแขวน (m) และมุมเชือกกับเพดาน (θ) เพื่อสังเกตการแตกแรง T cos θ และ T sin θ"
+      controls={
+        <>
+          <LabSlider
+            label="มวลวัตถุ (m)"
+            valueLabel={`${mass} kg`}
+            min={1}
+            max={20}
+            value={mass}
+            onChange={setMass}
+            accent="sky"
+          />
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4">
-          <div>
-            <div className="flex justify-between text-xs font-semibold text-slate-700">
-              <span>มวลวัตถุ (m)</span>
-              <span className="text-sky-700">{mass} kg</span>
-            </div>
-            <input
-              type="range"
-              min={1}
-              max={20}
-              step={1}
-              value={mass}
-              onChange={(e) => setMass(Number(e.target.value))}
-              className="mt-1.5 w-full accent-sky-600"
+          <LabSlider
+            label="มุมเชือกกับเพดาน (θ)"
+            valueLabel={`${angleDeg}°`}
+            min={15}
+            max={75}
+            value={angleDeg}
+            onChange={setAngleDeg}
+            accent="sky"
+          />
+
+          <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
+            <LabMetricCard
+              label="น้ำหนัก (mg)"
+              value={`${weight.toFixed(0)} N`}
+              valueClassName="text-rose-700"
+            />
+            <LabMetricCard
+              label="2T sin θ"
+              value={`${(2 * ty).toFixed(0)} N`}
+              valueClassName="text-emerald-700"
+            />
+            <LabMetricCard
+              label="แรงตึงเชือกแต่ละเส้น (T₁ = T₂)"
+              value={`${tension.toFixed(1)} N`}
+              tone="sky"
+              className="col-span-2"
+              valueClassName="text-base text-sky-950"
             />
           </div>
-
-          <div>
-            <div className="flex justify-between text-xs font-semibold text-slate-700">
-              <span>มุมเชือกกับเพดาน (θ)</span>
-              <span className="text-sky-700">{angleDeg}°</span>
-            </div>
-            <input
-              type="range"
-              min={15}
-              max={75}
-              step={1}
-              value={angleDeg}
-              onChange={(e) => setAngleDeg(Number(e.target.value))}
-              className="mt-1.5 w-full accent-sky-600"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 text-xs">
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">น้ำหนัก (mg)</span>
-              <p className="font-bold text-rose-700">{weight.toFixed(0)} N</p>
-            </div>
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">2T sin θ</span>
-              <p className="font-bold text-emerald-700">
-                {(2 * ty).toFixed(0)} N
-              </p>
-            </div>
-            <div className="col-span-2 rounded-lg bg-sky-50 p-2.5">
-              <span className="text-sky-800">แรงตึงเชือกแต่ละเส้น (T₁ = T₂)</span>
-              <p className="text-base font-bold text-sky-950">
-                {tension.toFixed(1)} N
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* SVG Force Diagram */}
+        </>
+      }
+    >
+      {/* SVG Force Diagram */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 440 245"
@@ -254,7 +237,6 @@ export function ForceEquilibriumLab() {
             </text>
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

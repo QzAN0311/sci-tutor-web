@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PrintAnswerKey } from "@/components/print/PrintAnswerKey";
+import { PrintProblemBadge } from "@/components/print/PrintProblemBadge";
+import { PrintStudentHeader } from "@/components/print/PrintStudentHeader";
 import { ProblemBody } from "@/components/science/ProblemBody";
 import { SUBJECTS, type SubjectId } from "@/data/curriculum";
 import {
@@ -103,23 +106,14 @@ export default async function PrintExerciseSetPage({
               className={`sci-phys-ex-page ${isLastPage ? "sci-phys-ex-page-last" : ""}`}
             >
               {isFirstPage && (
-                <div className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
-                    <span>
-                      วิชา{subjectInfo.title} ({bundle.gradeLevel}) •{" "}
-                      {bundle.chapterCode} {bundle.title}
-                    </span>
-                    <span>
-                      {problemSet.label} • จำนวน {allProblems.length} ข้อ
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-1.5 text-[11px] text-slate-600">
-                    <span>
-                      ชื่อ–นามสกุล: ____________________________________
-                    </span>
-                    <span>ชั้น / วันที่: _________________________</span>
-                  </div>
-                </div>
+                <PrintStudentHeader
+                  compact
+                  subjectTitle={subjectInfo.title}
+                  gradeLevel={bundle.gradeLevel}
+                  chapterCode={bundle.chapterCode}
+                  lessonTitle={bundle.title}
+                  rightMeta={`${problemSet.label} • จำนวน ${allProblems.length} ข้อ`}
+                />
               )}
 
               {pair.map((problem) => (
@@ -127,16 +121,7 @@ export default async function PrintExerciseSetPage({
                   key={problem.id}
                   className="sci-phys-problem-slot rounded-xl border border-slate-200 bg-white p-4"
                 >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-slate-900 px-2 text-xs font-bold text-white">
-                      ข้อ {problem.num}
-                    </span>
-                    {problem.badge && (
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
-                        {problem.badge}
-                      </span>
-                    )}
-                  </div>
+                  <PrintProblemBadge num={problem.num} badge={problem.badge} />
 
                   <div className="mt-2">
                     <ProblemBody problem={problem} />
@@ -154,33 +139,7 @@ export default async function PrintExerciseSetPage({
           );
         })}
 
-        {answerKeyItems.length > 0 && (
-          <section className="sci-page-break rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="sci-group-heading border-b border-slate-200 pb-2 text-base font-bold text-slate-900">
-              เฉลยคำตอบย่อท้ายชุด — {problemSet.label}
-            </h2>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {answerKeyItems.map((item) => (
-                <div
-                  key={`ans-${item.id}`}
-                  className="sci-answer-key-item flex items-baseline justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-1.5 text-xs"
-                >
-                  <span className="font-semibold text-slate-700">
-                    ข้อ {item.num}
-                  </span>
-                  <span
-                    className="font-medium text-emerald-800"
-                    dangerouslySetInnerHTML={{
-                      __html:
-                        item.finalAnswer ??
-                        `${item.expectedAnswer} ${item.unit ?? ""}`,
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <PrintAnswerKey setLabel={problemSet.label} items={answerKeyItems} />
       </div>
     );
   }
@@ -188,27 +147,15 @@ export default async function PrintExerciseSetPage({
   // Chemistry worksheets: compact no-split cards with clean blank workspace (no lines)
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-4 sm:px-6">
-      <div className="sci-lesson-header rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-          <span>
-            วิชา{subjectInfo.title} ({bundle.gradeLevel}) • {bundle.chapterCode}{" "}
-            {bundle.title}
-          </span>
-          <span>จำนวน {allProblems.length} ข้อ</span>
-        </div>
-
-        <h1 className="mt-1.5 text-xl font-bold text-slate-900">
-          แบบฝึกหัด: {bundle.title} — {problemSet.label}
-        </h1>
-        {problemSet.badge && (
-          <p className="mt-0.5 text-xs text-slate-500">{problemSet.badge}</p>
-        )}
-
-        <div className="mt-3 grid gap-2 border-t border-slate-200 pt-2.5 text-xs text-slate-600 sm:grid-cols-2">
-          <div>ชื่อ–นามสกุล: __________________________________________</div>
-          <div>ชั้น / วันที่: ___________________________________________</div>
-        </div>
-      </div>
+      <PrintStudentHeader
+        subjectTitle={subjectInfo.title}
+        gradeLevel={bundle.gradeLevel}
+        chapterCode={bundle.chapterCode}
+        lessonTitle={bundle.title}
+        rightMeta={`จำนวน ${allProblems.length} ข้อ`}
+        heading={`แบบฝึกหัด: ${bundle.title} — ${problemSet.label}`}
+        subtitle={problemSet.badge}
+      />
 
       {problemSet.groups.map((group, gIdx) => (
         <section key={group.sectionId ?? `g-${gIdx}`} className="space-y-2.5">
@@ -224,16 +171,7 @@ export default async function PrintExerciseSetPage({
                 key={problem.id}
                 className="sci-problem-card rounded-xl border border-slate-200 bg-white p-4"
               >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-slate-900 px-2 text-xs font-bold text-white">
-                    ข้อ {problem.num}
-                  </span>
-                  {problem.badge && (
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
-                      {problem.badge}
-                    </span>
-                  )}
-                </div>
+                <PrintProblemBadge num={problem.num} badge={problem.badge} />
 
                 <div className="mt-2">
                   <ProblemBody problem={problem} />

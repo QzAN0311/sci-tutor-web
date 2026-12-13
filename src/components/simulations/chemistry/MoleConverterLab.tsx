@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { FlaskConical } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
 
 const GAS_OPTIONS = [
   { formula: "CO₂", name: "คาร์บอนไดออกไซด์", molarMass: 44, color: "#0284c7" },
@@ -50,23 +53,14 @@ export function MoleConverterLab() {
   const pistonY = cylBottom - gasHeight;
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
-          <FlaskConical className="h-4 w-4" />
-        </span>
-        <div>
-          <h3 className="text-base font-bold text-slate-900">
-            ห้องทดลองเสมือน: โมล มวล อนุภาค และปริมาตรแก๊สที่ STP (22.4 dm³/mol)
-          </h3>
-          <p className="text-xs text-slate-500">
-            เลือกชนิดแก๊สและปรับจำนวนโมล (n) เพื่อดูปริมาตรลูกสูบและจำนวนอนุภาคที่เปลี่ยนแปลง
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-6 lg:grid-cols-[270px_1fr]">
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4 text-xs">
+    <LabShell
+      accent="emerald"
+      sidebarWidth="270"
+      icon={<FlaskConical className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: โมล มวล อนุภาค และปริมาตรแก๊สที่ STP (22.4 dm³/mol)"
+      subtitle="เลือกชนิดแก๊สและปรับจำนวนโมล (n) เพื่อดูปริมาตรลูกสูบและจำนวนอนุภาคที่เปลี่ยนแปลง"
+      controls={
+        <div className="space-y-4 text-xs">
           <div>
             <span className="block font-semibold text-slate-700">
               เลือกแก๊สที่ต้องการศึกษา
@@ -89,49 +83,39 @@ export function MoleConverterLab() {
             </div>
           </div>
 
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>จำนวนโมล (n)</span>
-              <span className="text-emerald-700">{moles.toFixed(1)} mol</span>
-            </div>
-            <input
-              type="range"
-              min={0.2}
-              max={4.0}
-              step={0.2}
-              value={moles}
-              onChange={(e) => setMoles(Number(e.target.value))}
-              className="mt-1.5 w-full accent-emerald-600"
-            />
-          </div>
+          <LabSlider
+            label="จำนวนโมล (n)"
+            valueLabel={`${moles.toFixed(1)} mol`}
+            min={0.2}
+            max={4.0}
+            step={0.2}
+            value={moles}
+            onChange={setMoles}
+            accent="emerald"
+          />
 
           <div className="space-y-2 border-t border-slate-200 pt-3">
-            <div className="rounded-lg bg-white p-2.5">
-              <span className="text-slate-500">
-                มวลของ {gas.name} (g = n × M)
-              </span>
-              <p className="text-sm font-bold text-slate-900">
-                {massG.toFixed(1)} g
-              </p>
-            </div>
-            <div className="rounded-lg bg-white p-2.5">
-              <span className="text-slate-500">จำนวนโมเลกุล (N = n × Nₐ)</span>
-              <p className="text-sm font-bold text-indigo-700">
-                {particlesCoeff} × 10²³ โมเลกุล
-              </p>
-            </div>
-            <div className="rounded-lg bg-emerald-50 p-2.5">
-              <span className="text-emerald-800">
-                ปริมาตรที่ STP (V = 22.4 × n)
-              </span>
-              <p className="text-base font-bold text-emerald-950">
-                {volumeStp.toFixed(2)} dm³ (L)
-              </p>
-            </div>
+            <LabMetricCard
+              label={`มวลของ ${gas.name} (g = n × M)`}
+              value={`${massG.toFixed(1)} g`}
+              valueClassName="text-sm text-slate-900"
+            />
+            <LabMetricCard
+              label="จำนวนโมเลกุล (N = n × Nₐ)"
+              value={`${particlesCoeff} × 10²³ โมเลกุล`}
+              valueClassName="text-sm text-indigo-700"
+            />
+            <LabMetricCard
+              label="ปริมาตรที่ STP (V = 22.4 × n)"
+              value={`${volumeStp.toFixed(2)} dm³ (L)`}
+              tone="emerald"
+              valueClassName="text-base text-emerald-950"
+            />
           </div>
         </div>
-
-        {/* Animated Gas Piston SVG */}
+      }
+    >
+      {/* Animated Gas Piston SVG */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 400 210"
@@ -221,7 +205,6 @@ export function MoleConverterLab() {
             </text>
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

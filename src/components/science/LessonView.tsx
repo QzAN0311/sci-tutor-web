@@ -153,6 +153,7 @@ export function LessonView({
           <button
             type="button"
             role="tab"
+            data-testid="lesson-tab-notes"
             aria-selected={activeTab === "notes"}
             onClick={() => setActiveTab("notes")}
             className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${
@@ -170,6 +171,7 @@ export function LessonView({
           <button
             type="button"
             role="tab"
+            data-testid="lesson-tab-practice"
             aria-selected={activeTab === "practice"}
             onClick={() => setActiveTab("practice")}
             className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${
@@ -187,6 +189,7 @@ export function LessonView({
           <button
             type="button"
             role="tab"
+            data-testid="lesson-tab-lab"
             aria-selected={activeTab === "lab"}
             onClick={() => setActiveTab("lab")}
             className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-indigo-600 ${

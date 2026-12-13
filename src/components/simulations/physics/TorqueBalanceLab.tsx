@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { Scale } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
 
 export function TorqueBalanceLab() {
   const [m1, setM1] = useState(4); // kg (left)
@@ -37,21 +40,13 @@ export function TorqueBalanceLab() {
   const rightX = cx + d2 * 42;
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
-            <Scale className="h-4 w-4" />
-          </span>
-          <div>
-            <h3 className="text-base font-bold text-slate-900">
-              ห้องทดลองเสมือน: โมเมนต์และความสมดุลต่อการหมุน (ΣM = 0)
-            </h3>
-            <p className="text-xs text-slate-500">
-              ปรับมวลและระยะห่างจากจุดหมุน เพื่อสังเกตโมเมนต์ทวนเข็มและตามเข็มนาฬิกา
-            </p>
-          </div>
-        </div>
+    <LabShell
+      accent="sky"
+      sidebarWidth="270"
+      icon={<Scale className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: โมเมนต์และความสมดุลต่อการหมุน (ΣM = 0)"
+      subtitle="ปรับมวลและระยะห่างจากจุดหมุน เพื่อสังเกตโมเมนต์ทวนเข็มและตามเข็มนาฬิกา"
+      actions={
         <button
           type="button"
           onClick={autoBalance}
@@ -59,79 +54,67 @@ export function TorqueBalanceLab() {
         >
           จัดให้สมดุลอัตโนมัติ
         </button>
-      </div>
-
-      <div className="mt-5 grid gap-6 lg:grid-cols-[270px_1fr]">
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4 text-xs">
+      }
+      controls={
+        <div className="space-y-4 text-xs">
           <div className="space-y-2 rounded-lg bg-white p-3">
             <p className="font-bold text-sky-800">ฝั่งซ้าย (ทวนเข็มนาฬิกา)</p>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>มวล m₁</span>
-              <span>{m1} kg</span>
-            </div>
-            <input
-              type="range"
+            <LabSlider
+              label="มวล m₁"
+              valueLabel={`${m1} kg`}
               min={1}
               max={10}
-              step={1}
               value={m1}
-              onChange={(e) => setM1(Number(e.target.value))}
-              className="w-full accent-sky-600"
+              onChange={setM1}
+              accent="sky"
             />
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>ระยะ r₁</span>
-              <span>{d1.toFixed(1)} m</span>
-            </div>
-            <input
-              type="range"
+            <LabSlider
+              label="ระยะ r₁"
+              valueLabel={`${d1.toFixed(1)} m`}
               min={0.5}
               max={4.0}
               step={0.5}
               value={d1}
-              onChange={(e) => setD1(Number(e.target.value))}
-              className="w-full accent-sky-600"
+              onChange={setD1}
+              accent="sky"
             />
           </div>
 
           <div className="space-y-2 rounded-lg bg-white p-3">
             <p className="font-bold text-amber-800">ฝั่งขวา (ตามเข็มนาฬิกา)</p>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>มวล m₂</span>
-              <span>{m2} kg</span>
-            </div>
-            <input
-              type="range"
+            <LabSlider
+              label="มวล m₂"
+              valueLabel={`${m2} kg`}
               min={1}
               max={10}
-              step={1}
               value={m2}
-              onChange={(e) => setM2(Number(e.target.value))}
-              className="w-full accent-amber-600"
+              onChange={setM2}
+              accent="amber"
             />
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>ระยะ r₂</span>
-              <span>{d2.toFixed(2)} m</span>
-            </div>
-            <input
-              type="range"
+            <LabSlider
+              label="ระยะ r₂"
+              valueLabel={`${d2.toFixed(2)} m`}
               min={0.5}
               max={4.0}
               step={0.25}
               value={d2}
-              onChange={(e) => setD2(Number(e.target.value))}
-              className="w-full accent-amber-600"
+              onChange={setD2}
+              accent="amber"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-sky-50 p-2">
-              <span className="text-sky-700">M ทวนเข็ม</span>
-              <p className="font-bold text-sky-950">{torqueLeft.toFixed(1)} N·m</p>
-            </div>
-            <div className="rounded-lg bg-amber-50 p-2">
-              <span className="text-amber-700">M ตามเข็ม</span>
-              <p className="font-bold text-amber-950">{torqueRight.toFixed(1)} N·m</p>
-            </div>
+            <LabMetricCard
+              label="M ทวนเข็ม"
+              value={`${torqueLeft.toFixed(1)} N·m`}
+              tone="sky"
+              valueClassName="text-sky-950"
+            />
+            <LabMetricCard
+              label="M ตามเข็ม"
+              value={`${torqueRight.toFixed(1)} N·m`}
+              tone="amber"
+            />
             <div
               className={`col-span-2 rounded-lg p-2.5 font-bold ${
                 isBalanced
@@ -147,8 +130,9 @@ export function TorqueBalanceLab() {
             </div>
           </div>
         </div>
-
-        {/* Animated Seesaw SVG */}
+      }
+    >
+      {/* Animated Seesaw SVG */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 480 220"
@@ -244,7 +228,6 @@ export function TorqueBalanceLab() {
             <circle cx={cx} cy={cy} r="5" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }

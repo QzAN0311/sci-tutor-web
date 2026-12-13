@@ -1,52 +1,27 @@
-export type SubjectId = "physics" | "chemistry";
-export type GradeLevel = "ม.4" | "ม.5" | "ม.6";
-export type SimulationKey =
-  | "force-equilibrium-lab"
-  | "torque-balance-lab"
-  | "roller-coaster-energy-lab"
-  | "collision-lab"
-  | "projectile-lab"
-  | "circular-motion-lab"
-  | "mole-converter-lab"
-  | "dilution-lab"
-  | "colligative-lab";
+import {
+  findLesson,
+  findTrack,
+  isLessonReady,
+} from "@/lib/curriculum-queries";
+import type {
+  GradeLevel,
+  LessonItem,
+  SimulationKey,
+  SubjectId,
+  SubjectInfo,
+  Track,
+} from "@/types/curriculum";
 
-export interface LessonItem {
-  slug: string;
-  trackSlug: string;
-  subjectId: SubjectId;
-  title: string;
-  summary: string;
-  gradeLevel: GradeLevel;
-  tags: string[];
-  hasMdxContent: boolean;
-  hasExtractedContent?: boolean;
-  isPlaceholder?: boolean;
-  problemCount?: number;
-  hasSimulation?: boolean;
-  simulationKey?: SimulationKey;
-  simulationKeys?: SimulationKey[];
-  sheetPdfPath?: string;
-}
+export type {
+  GradeLevel,
+  LessonItem,
+  SimulationKey,
+  SubjectId,
+  SubjectInfo,
+  Track,
+};
 
-export interface Track {
-  slug: string;
-  subjectId: SubjectId;
-  title: string;
-  englishTitle: string;
-  gradeRange: string;
-  description: string;
-  order: number;
-}
-
-export interface SubjectInfo {
-  id: SubjectId;
-  title: string;
-  englishTitle: string;
-  description: string;
-  totalTracks: number;
-  totalChaptersPlanned: number;
-}
+export { isLessonReady };
 
 export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
   physics: {
@@ -425,14 +400,8 @@ export const FILTER_TAGS = [
   "#พื้นฐานแน่น",
 ] as const;
 
-export function isLessonReady(lesson: LessonItem): boolean {
-  return Boolean(lesson.hasMdxContent || lesson.hasExtractedContent);
-}
-
 export function getTrack(subjectId: SubjectId, trackSlug: string): Track | undefined {
-  return TRACKS.find(
-    (t) => t.subjectId === subjectId && t.slug === trackSlug
-  );
+  return findTrack(TRACKS, subjectId, trackSlug);
 }
 
 export function getLesson(
@@ -440,10 +409,5 @@ export function getLesson(
   trackSlug: string,
   lessonSlug: string
 ): LessonItem | undefined {
-  return LESSONS.find(
-    (l) =>
-      l.subjectId === subjectId &&
-      l.trackSlug === trackSlug &&
-      l.slug === lessonSlug
-  );
+  return findLesson(LESSONS, subjectId, trackSlug, lessonSlug);
 }

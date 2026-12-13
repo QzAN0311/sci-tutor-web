@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Pause, Play, RefreshCw } from "lucide-react";
+import { LabMetricCard } from "@/components/simulations/shared/LabMetricCard";
+import { LabShell } from "@/components/simulations/shared/LabShell";
+import { LabSlider } from "@/components/simulations/shared/LabSlider";
 
 export function CircularMotionLab() {
   const [mass, setMass] = useState(2); // kg
@@ -48,22 +51,12 @@ export function CircularMotionLab() {
   const fyEnd = objY - fLen * Math.sin(theta);
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
-            <RefreshCw className="h-4 w-4" />
-          </span>
-          <div>
-            <h3 className="text-base font-bold text-slate-900">
-              ห้องทดลองเสมือน: การเคลื่อนที่แบบวงกลม (Fc = mv²/R)
-            </h3>
-            <p className="text-xs text-slate-500">
-              สังเกตทิศทางของเวกเตอร์ความเร็วเชิงเส้น (v) ที่ตั้งฉากกับแรงสู่ศูนย์กลาง (Fc) เสมอ
-            </p>
-          </div>
-        </div>
-
+    <LabShell
+      accent="sky"
+      icon={<RefreshCw className="h-4 w-4" />}
+      title="ห้องทดลองเสมือน: การเคลื่อนที่แบบวงกลม (Fc = mv²/R)"
+      subtitle="สังเกตทิศทางของเวกเตอร์ความเร็วเชิงเส้น (v) ที่ตั้งฉากกับแรงสู่ศูนย์กลาง (Fc) เสมอ"
+      actions={
         <button
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
@@ -81,77 +74,55 @@ export function CircularMotionLab() {
             </>
           )}
         </button>
-      </div>
+      }
+      controls={
+        <>
+          <LabSlider
+            label="มวลวัตถุ (m)"
+            valueLabel={`${mass} kg`}
+            min={1}
+            max={10}
+            value={mass}
+            onChange={setMass}
+            accent="sky"
+          />
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="space-y-4 rounded-xl bg-slate-50 p-4 text-xs">
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>มวลวัตถุ (m)</span>
-              <span className="text-sky-700">{mass} kg</span>
-            </div>
-            <input
-              type="range"
-              min={1}
-              max={10}
-              step={1}
-              value={mass}
-              onChange={(e) => setMass(Number(e.target.value))}
-              className="mt-1.5 w-full accent-sky-600"
-            />
-          </div>
+          <LabSlider
+            label="อัตราเร็วเชิงเส้น (v)"
+            valueLabel={`${speed} m/s`}
+            min={2}
+            max={12}
+            value={speed}
+            onChange={setSpeed}
+            accent="emerald"
+          />
 
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>อัตราเร็วเชิงเส้น (v)</span>
-              <span className="text-emerald-700">{speed} m/s</span>
-            </div>
-            <input
-              type="range"
-              min={2}
-              max={12}
-              step={1}
-              value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
-              className="mt-1.5 w-full accent-emerald-600"
-            />
-          </div>
-
-          <div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>รัศมีวงโคจร (R)</span>
-              <span className="text-indigo-700">{radius} m</span>
-            </div>
-            <input
-              type="range"
-              min={1}
-              max={5}
-              step={0.5}
-              value={radius}
-              onChange={(e) => setRadius(Number(e.target.value))}
-              className="mt-1.5 w-full accent-indigo-600"
-            />
-          </div>
+          <LabSlider
+            label="รัศมีวงโคจร (R)"
+            valueLabel={`${radius} m`}
+            min={1}
+            max={5}
+            step={0.5}
+            value={radius}
+            onChange={setRadius}
+            accent="indigo"
+          />
 
           <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">a_c = v²/R</span>
-              <p className="font-bold text-slate-900">{ac.toFixed(1)} m/s²</p>
-            </div>
-            <div className="rounded-lg bg-white p-2">
-              <span className="text-slate-500">คาบ (T)</span>
-              <p className="font-bold text-slate-900">{period.toFixed(2)} s</p>
-            </div>
-            <div className="col-span-2 rounded-lg bg-rose-50 p-2.5">
-              <span className="text-rose-800">แรงสู่ศูนย์กลาง (Fc)</span>
-              <p className="text-base font-bold text-rose-950">
-                {fc.toFixed(1)} N
-              </p>
-            </div>
+            <LabMetricCard label="a_c = v²/R" value={`${ac.toFixed(1)} m/s²`} />
+            <LabMetricCard label="คาบ (T)" value={`${period.toFixed(2)} s`} />
+            <LabMetricCard
+              label="แรงสู่ศูนย์กลาง (Fc)"
+              value={`${fc.toFixed(1)} N`}
+              tone="rose"
+              className="col-span-2"
+              valueClassName="text-base text-rose-950"
+            />
           </div>
-        </div>
-
-        {/* Orbit SVG */}
+        </>
+      }
+    >
+      {/* Orbit SVG */}
         <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <svg
             viewBox="0 0 380 230"
@@ -232,7 +203,6 @@ export function CircularMotionLab() {
             />
           </svg>
         </div>
-      </div>
-    </div>
+      </LabShell>
   );
 }
